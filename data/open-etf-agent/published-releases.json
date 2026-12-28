@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v2.3.0",
+    "commit": "e64886dffd607101b44da59d99fc56b2f84645ba",
+    "publishedAt": "2026-12-28T13:39:35Z",
+    "title": "Household cash flow, fund allocation and editable scheduled research with revision history",
+    "zh": "家庭现金流与资金分配，定时研究支持编辑、归档和追溯历史版本"
+  },
+  {
     "tag": "v2.2.2",
     "commit": "3db704a74bb53e78c37a81c3f034fb5c7f88b7d4",
     "publishedAt": "2026-12-25T00:25:20Z",

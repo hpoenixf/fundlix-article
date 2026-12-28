@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v2.3.0 · 家庭现金流与资金分配，定时研究支持编辑、归档和追溯历史版本](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.0)
 - [v2.2.2 · 同一 Owner 的记忆导入、家庭账本与更清晰的工作台证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.2)
 - [v2.2.1 · 自然使用研究工具、同一 Owner 记忆、授权链接原文及更清晰的定时意图](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
-- [v2.2.0 · 家庭现金流规划、研究恢复与原始证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/fundlix) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
