@@ -42,7 +42,7 @@ The opposite extreme is equally problematic. Being able to switch SDKs, call an 
 
 Conversely, with clear contracts and state ownership for business services, execution, inference, scheduling and delivery, concrete technology selection can be deferred to the composition root and evaluation criteria can predate implementations. The proposed changes are architectural stress tests, not the organizing steps of a migration tutorial. The object of design is an agent product that keeps delivering business value while its technical components evolve independently.
 
-This teaching scenario draws on existing Fundlix research, tool, budget and scheduled-delivery practices and the Invest Agent Eval workbench under development. The initial Pi + Claude combination, management request and proposed migration are illustrative, not a description of the project's current production configuration or a completed migration.
+This teaching scenario draws on existing Fundlix research, tool, budget and scheduled-delivery practices and the independent Fundlix Eval tool. The initial Pi + Claude combination, management request and proposed migration are illustrative, not a description of the project's current production configuration or a completed migration.
 
 [![Four changes at different layers are judged against one customer commitment.](../../visuals/en/agent-independent-evolution-panorama/01-change-map.svg)](../../visuals/en/agent-independent-evolution-panorama/01-change-map.svg)
 
@@ -326,7 +326,7 @@ It must not rely solely on one Harness's internal session or treat the tested ca
 
 Eval need not be a fifth runtime layer or participate in every online model call. Production retains necessary deterministic checks; independent evaluation judges business quality during development, release and authorized production observation. Common inputs, criteria and versioned baselines enable choices among implementations.
 
-The Invest Agent Eval workbench under development can take this role. It centers on independent datasets, execution results, scoring criteria, evidence and human decisions. The current workbench supports maintaining datasets and rubrics, importing upstream answers, item-level judgments, evidence inspection and human overrides. Default acceptance uses controllable offline judges. A new financial agent comparison plan proposes paired execution, frozen conditions, human and LLM blind review, a reference answer library, prompt candidates and independent holdouts. This is a design under implementation, not an established model leaderboard.
+[Fundlix Eval](https://github.com/hpoenixf/fundlix-eval/tree/24f0de10a8d6075d8faf5648c9d06c0846bec835) implements this boundary as an independent tool. Developers can freeze a case selection, import original answers, score them case by case with the CLI or local browser workbench, and export a receipt. Regrading saved answers does not require asking the agent again. The early workbench supported inspecting reasons for deductions and manual overrides; independent datasets, rubrics, evidence and human review remain the basis for acceptance. The original financial agent comparison plan also proposed paired execution, frozen conditions, human and LLM blind review, a reference answer library, prompt candidates and independent holdouts. These are research designs, not an established model leaderboard.
 
 Record a tested candidate as a four-layer version combination, not just a dropdown named "GPT Sol": the same model with different Harnesses, tools and business prompts may deliver different results.
 
@@ -381,7 +381,7 @@ This is the comparison behind [Principle 9: attribute changes and judge the whol
 
 ## 10. How do we know the financial business improved?
 
-The current financial comparison design in Invest Agent Eval weights seven quality dimensions: factual accuracy 20%, analytical depth 15%, logic and calculation 15%, reliable evidence 15%, independent judgment 10%, risk boundaries 10%, and user fit 15%. These are business choices, not a universal agent standard.
+The early financial comparison design weights seven quality dimensions: factual accuracy 20%, analytical depth 15%, logic and calculation 15%, reliable evidence 15%, independent judgment 10%, risk boundaries 10%, and user fit 15%. These are business choices, not a universal agent standard.
 
 [![Seven planned financial-quality weights; severe errors and authorization protection remain independent gates.](../../visuals/en/agent-independent-evolution-panorama/08-eval-rubric.svg)](../../visuals/en/agent-independent-evolution-panorama/08-eval-rubric.svg)
 
@@ -416,7 +416,7 @@ For scheduled service, count the originally eligible scheduled opportunities in 
 
 If the platform only supplies scores after product development, it cannot guide continuous improvement. Use the same tasks and acceptance rules across requirements, implementation, release and feedback.
 
-The initial Invest Agent Eval plan calls for 20 stock and fund questions, two candidates and two network modes: 80 planned answers, with one assigned profile state per question. A comparable baseline allows 40 planned prompt-candidate retests. These are planned, not measured sample sizes. The value is to close a loop between paired comparison, diagnosing excellent answers and independent acceptance. Phase one need not integrate every agent CLI, model and channel.
+The initial financial comparison plan calls for 20 stock and fund questions, two candidates and two network modes: 80 planned answers, with one assigned profile state per question. A comparable baseline allows 40 planned prompt-candidate retests. These are planned, not measured sample sizes. The value is to close a loop between paired comparison, diagnosing excellent answers and independent acceptance. Phase one need not integrate every agent CLI, model and channel.
 
 Design the entry point that retains and selects effective component combinations before migration, rather than a checklist for one particular upgrade. Business revision, executor, model configuration and service revision are separate release identities, bound to the admitted task. The same fund research entry point may route to a qualified Pi + Claude combination or a qualified AI SDK + GPT Sol combination. Its business input, confirmed authorization and artifact semantics remain stable. Model names and SDK versions must not become scattered branches in business code.
 
