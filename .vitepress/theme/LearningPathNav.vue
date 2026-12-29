@@ -11,7 +11,7 @@ const navigation = computed(() => learningPathNavigation(page.value.relativePath
 </script>
 
 <template>
-  <nav v-if="navigation" class="learning-path-nav" :aria-label="t('Learning path', '学习路线', '學習路線')">
+  <nav v-if="navigation" class="learning-path-nav" :lang="uiLocale === 'zh' ? 'zh-CN' : uiLocale" :aria-label="t('Learning path', '学习路线', '學習路線')">
     <p class="learning-path-heading">{{ t('READING PATH', '学习路线', '學習路線') }}</p>
     <ol class="learning-path-steps">
       <li v-for="step in navigation.steps" :key="step.slug">

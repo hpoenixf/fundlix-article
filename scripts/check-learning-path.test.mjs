@@ -292,6 +292,7 @@ test('all stops SSR-render bilingual navigation with one current page and links 
       assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1)
       assert.equal((html.match(/<a\b[^>]*class="learning-path-step"/g) ?? []).length, learningPathSlugs.length - 1)
       assert.ok(html.includes('aria-label="' + (prefix ? 'Learning path' : '学习路线') + '"'))
+      assert.ok(html.includes('class="learning-path-nav" lang="' + (prefix ? 'en' : 'zh-CN') + '"'))
       const nav = learningPathNavigation(globalThis.__learningPathSSRPath)
       for (const step of nav.steps) {
         assert.ok(html.includes(step.label))
