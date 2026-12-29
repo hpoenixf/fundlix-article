@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-29 · Updated · [Building Agent Evaluation Sets Across Development and Acceptance](en/articles/agent-evaluation-set-for-iteration.md)
+- 2026-12-29 · Updated · [Agent Evaluation Panorama: From Green Tests to Real Task Value](en/articles/honest-agent-evaluation.md)
 - 2026-12-28 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
-- 2026-12-26 · Updated · [BABA and 09988 Are Both Alibaba. Why Recreate the Task?](en/articles/editing-recurring-task-identity.md)
-- 2026-12-25 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

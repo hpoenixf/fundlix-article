@@ -68,6 +68,62 @@ The project exposes question selection and execution commands such as questions:
 
 <div><a id="minimal-workflow-freeze-run-investigate-review"></a><a id="first-prove-that-the-injected-fault-really-happened"></a></div>
 
+### How can a holdout leak when every question is different? {#holdout-leakage}
+
+Imagine a March correction notice covering two funds. The new purchase fee takes effect on April 1 for Fund A and April 8 for Fund B. During development, the assistant keeps giving the publication date. You add a worked example to the prompt, quoting the clause for Fund A and spelling out April 1.
+
+A colleague then draws a question from the holdout, the cases set aside before debugging.
+
+> A client bought Fund A on April 2. On what date did the new purchase fee take effect?
+
+The assistant gets it right. It could have read the clause or copied the example. **If both paths earn full credit, this case cannot distinguish finding a date from remembering one.** The team introduced the answer during development. The model need never have seen the notice during training.
+
+[Fundlix Eval’s ID check](https://github.com/hpoenixf/fundlix-eval/pull/293) finds zero collisions between development case `dev-a` and holdout case `test-a`. We then ran the [cross-split wording check](https://github.com/hpoenixf/fundlix-eval/pull/291) four times on synthetic inputs. The development question asks when the purchase fee changes under Fund A’s March correction. Both cases share a source digest. Only the holdout wording changes. The table translates the Chinese inputs used in the experiment.
+
+| Holdout edit | Compared / planned | Tool output | What the notice tells us |
+| --- | --- | --- | --- |
+| Remove the opening “please” | 1/1 | Review suggested | The example gives the answer |
+| Use the client’s wording above | 1/1 | No lexical signal | Copying April 1 still works |
+| Replace Fund A with Fund B | 1/1 | Review suggested | Copying fails. B has its own date |
+| Shorten to “Effective when?” | 0/1 | Coverage incomplete | Too short to compare. Restore the context |
+
+Rows two and three reverse the intuition. The checker takes sets of consecutive three-character sequences from normalized text and divides the intersection size by the union size. A one-character edit preserves most sequences. A paraphrase can lose nearly all of them. This version flags scores of at least 0.72, or 0.55 with matching source-manifest digests. Lowering the threshold changes the review queue. It tells us nothing about which date belongs to which fund.
+
+<details>
+<summary>Reproduce the four rows with Node.js and no model calls</summary>
+
+Run from the root of [this Fundlix Eval revision](https://github.com/hpoenixf/fundlix-eval/tree/99f5aa7338bde579cfc11fa0a687b715b609864a). Keep the Chinese strings intact. This synthetic fixture computes its digest inline. For an actual review, the coordinator should independently freeze the casebook digest beforehand.
+
+```sh
+node --input-type=module <<'EOF'
+import { example } from './calibration/example.mjs'
+import { auditHoldoutOverlap } from './calibration/overlap.mjs'
+import { digest } from './pilot/freeze.mjs'
+
+const { plan } = example()
+const [d, , h] = plan.items
+plan.items = [d, h]
+h.sourcesSha256 = d.sourcesSha256
+const prompt = '请根据甲基金三月的更正公告，说明申购费率从哪一天开始调整。'
+for (const q of [
+  prompt.replace('请根据', '根据'),
+  '客户四月二日买入甲基金，想知道新申购费生效的具体日期。',
+  prompt.replace('甲基金', '乙基金'),
+  '何时生效？'
+]) {
+  const book = [{ id: d.id, prompt }, { id: h.id, prompt: q }]
+  const r = auditHoldoutOverlap(plan, book, digest(book))
+  console.log(r.coverage.comparedPairs, r.status, r.findings[0]?.reason)
+}
+EOF
+```
+
+</details>
+
+Choose the split to match the claim. Row two is a useful regression test for paraphrases. Row three tests whether the assistant can find another fund’s date in a familiar notice. None of the four tests generalization to unseen notices. For that claim, group each notice with its revision history before debugging and reserve an entire different group, including all derived questions.
+
+Before freezing the split, record the source, clause, target fact and answers already visible in examples. Hide the source and try answering from development examples alone. If that works, label the narrower capability the case can still test. If you discover overlap after scoring, preserve the report, identify affected cases and denominators, and rerun on independent material. Removing high scorers after the fact cannot recreate a holdout chosen in advance.
+
 ## 3. Why a Runner Must Exercise the Actual Agent, Not Just the Model
 
 For a tool-using Agent, a polished answer from a direct model call does not demonstrate that the actual product read market data, checked a share class, used the right calculation, respected permissions, or saved a report. Testing only the text model can be useful for prompt experiments, but it is not the same task as evaluating the application.
