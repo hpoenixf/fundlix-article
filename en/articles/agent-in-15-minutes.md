@@ -134,7 +134,7 @@ You now have a useful mental model: **the user sets a goal, AI chooses the next 
 
 Read [Prompt, Context, RAG and Memory](./prompt-context-rag-memory.md) first to distinguish requirements, original text and lasting preferences in the same comparison. Then [Ten Core Modules](./agent-ten-modules.md) connects those capabilities to working code.
 
-**The eight steps are Introduction → Input and knowledge → Intermediate → Tools and methods → Memory and continuity → Deep dive → Workshop → Panorama.** The three concept guides explain information, actions and continuity. After [Deep Dive](./open-etf-agent-v010-system-design.md), use the [Workshop](./open-etf-agent-research-project-workshop.md) with your own documents, then return to the full architecture.
+The later workshops put a saved report to work. When a source changes, can you still tell what yesterday’s report used? If a colleague approves the report, can the reader actually open it? Run the example above first, then follow the reading path at the top. There is no need to memorize the whole architecture now.
 
 You have already met three movements of the [six-layer responsibility map](./017-prompt-to-answer-six-layer-panorama-v3.md): **L1 accepts the task, L3 decides the next action, and L4 uses tools**. L4 means “tools and domain capabilities”: tools actually read, calculate, or save after the model proposes an action; an answer alone cannot establish that it happened. Intermediate adds ownership and context (L2); Deep Dive follows how results are saved and actually delivered (L5/L6). You do not need to memorize the numbers yet—just keep following the task.
 

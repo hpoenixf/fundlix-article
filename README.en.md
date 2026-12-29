@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-28 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
-- 2026-12-26 · Updated · [BABA and 09988 Are Both Alibaba. Why Recreate the Task?](en/articles/editing-recurring-task-identity.md)
-- 2026-12-25 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
+- 2026-12-29 · Updated · [Agents in 15 Minutes](en/articles/agent-in-15-minutes.md)
+- 2026-12-29 · Updated · [Why a Research Report Must Become an Asset Before an Agent Can Reuse It](en/articles/agent-research-assets-identity-version-lifecycle.md)
+- 2026-12-29 · Updated · [History, Context, Memory and Checkpoints — How Does an Agent Continue?](en/articles/conversation-context-memory-checkpoints.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

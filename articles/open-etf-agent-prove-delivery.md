@@ -170,6 +170,6 @@ npm run -s eval -- compare-replay "$d/baseline.json" "$d/candidate.json"
 
 [固定版本 CLI 指南](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3afb571750c7cecd6f08a68c6e22299/docs/evaluation-cli.md)还提供了全量和基线比较入口。想继续看如何评价已交付文本中的结论，可以读[《Agent 测评全景》](./honest-agent-evaluation.md)。
 
-换一个场景：[用本地样例读一张发布回执](https://hpoenixf.com/fundlix/zh-CN/suite/#suite-commands)。先找它具体指哪份产物，再判断它有没有证明生产已经切换；示例成功不等于完成了一次真实发布。
+**能读回，不等于答得好，也不等于可以发布。** 这节练习核对的是「读者拿到的是不是那一份」。如果你的工作是决定一个版本能否发布，可以选读[《从十道真题到一次发版》](./fundlix-eval-release-evidence-panorama.md)：拿到另一个团队交来的结果，先对候选版本、题目和原答，再看评分。第一次跟路线做练习，不必先装 Eval，直接去下一站部署即可。
 
 接着读：[从零上线 Fundlix](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/fundlix)。
