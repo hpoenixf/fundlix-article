@@ -7,7 +7,7 @@ import { isEnglishSitePath, localizedSitePath, sharedEnglishCatalogPath } from '
 type Language = 'zh' | 'en'
 const route = useRoute()
 import { useUi } from './use-ui'
-const { t } = useUi()
+const { t, uiLocale } = useUi()
 const selected = ref<Language>(useData().lang.value.startsWith('en') ? 'en' : 'zh')
 const unavailable = ref(false)
 const sharedCatalog = ref<string | null>(null)
@@ -82,14 +82,14 @@ watch(() => route.path, () => { if (typeof window !== 'undefined') sync() })
 </script>
 
 <template>
-  <div class="language-pref" :aria-label="t('Article edition','正文语言','正文語言')" @keydown.esc="dismissOnEscape">
+  <div class="language-pref" :lang="uiLocale === 'zh' ? 'zh-CN' : uiLocale" :aria-label="t('Article edition','正文语言','正文語言')" @keydown.esc="dismissOnEscape">
     <span class="edition-label">{{ t('Edition','正文','正文') }}</span>
     <button type="button" :class="{ active: selected === 'zh' }" lang="zh-CN" @click="choose('zh')" :aria-pressed="selected === 'zh'">简体中文</button>
     <span aria-hidden="true">/</span>
     <button ref="englishButton" type="button" :class="{ active: selected === 'en' }" lang="en" @click="choose('en')" :aria-pressed="selected === 'en'" :aria-describedby="sharedCatalog ? 'language-shared-status' : undefined">English</button>
     <div v-if="sharedCatalog" class="language-shared-fallback">
-      <span id="language-shared-status" role="status" lang="en">{{ t('No separate English page.','此页没有独立英文版。','此頁沒有獨立英文版。') }}</span>
-      <a :href="withBase(sharedCatalog)" lang="en">{{ t('English catalog →','英文目录 →','英文目錄 →') }}</a>
+      <span id="language-shared-status" role="status">{{ t('No separate English page.','此页没有独立英文版。','此頁沒有獨立英文版。') }}</span>
+      <a :href="withBase(sharedCatalog)">{{ t('English catalog →','英文目录 →','英文目錄 →') }}</a>
       <button type="button" class="language-shared-dismiss" :aria-label="t('Dismiss English page notice','关闭提示','關閉提示')" @click="dismissSharedCatalog">×</button>
     </div>
     <span v-else-if="unavailable" class="language-unavailable" role="status" :title="t('Full English translation not published; showing the Chinese original','暂无英文版，正在阅读中文原文','暫無英文版，正在閱讀中文原文')">{{ t('Chinese original','中文原文','中文原文') }}</span>
