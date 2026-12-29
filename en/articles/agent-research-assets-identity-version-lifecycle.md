@@ -20,6 +20,8 @@ Last week, a research assistant read a synthetic fee sheet stating 0.30%. Today 
 
 Updating material selects a new basis for subsequent research; it does not rewrite yesterday's frozen facts. Follow that single synthetic example through the public module.
 
+Following the reading path? [Try changing a fee sheet first](#try-source-versions), then return to the distinction between a file, a material, and a version.
+
 ## 1. A file, a research asset, and a piece of evidence are different things
 
 | Object | Question it answers | What remains unproven |
@@ -103,9 +105,52 @@ To inspect reproducible behavior, read the [pinned CLI test](https://github.com/
 <span id="in-the-workspace-choosing-sources-is-not-starting-research"></span>
 <span id="take-this-habit-with-you-updating-does-not-rewrite-history"></span>
 
-## A zero-model version exercise: check history when 0.30% becomes 0.25%
+## A zero-model version exercise: check history when 0.30% becomes 0.25% {#try-source-versions}
 
 Use two entirely synthetic fee sheets with the same logical name: version one states 0.30%, version two 0.25%. Register version one as `fee-sheet`; explicitly select version one, capture manifest M1, and submit `fee-last-week`. Replace with expected revision 1, select version two, capture M2 and submit `fee-this-week`. Each Run's `sourceManifestSha256` must match its own manifest and M1≠M2. The two submitted Runs are `ready` with zero model/tool usage; that proves binding, not report generation. Trying to remove the material with stale revision 1 must return `MATERIAL_CONFLICT` rather than remove current revision 2.
+
+::: details Expand: create and inspect two local tasks (Bash)
+
+You need Git, Bash, and Node.js 26 (≥26.8.1, below 27). Open Bash in a fresh exercise directory. Install the public v0.33.0 used for this lesson; only downloading the code and dependencies requires a network connection.
+
+```bash
+git clone --depth 1 --branch v0.33.0 https://github.com/hpoenixf/fundlix.git fee-workshop
+cd fee-workshop
+npm ci --ignore-scripts --no-audit --no-fund
+```
+
+Stay in that directory and paste this block.
+
+```bash
+(
+set -eu -o pipefail
+LAB="$(mktemp -d "$PWD/fee-lab.XXXXXX")"
+printf '%s\n' '{"schemaVersion":"research-project@1","gateway":{"mode":"fixture","provider":"test","protocol":"fixture@1","model":"fixture"},"capabilities":["report"]}' > "$LAB/config.json"
+printf '%s\n' 'Which annual fee does this version state?' > "$LAB/question.txt"
+cli() { node src/research-cli.mjs "$@"; }
+fee() { local verb="$1"; shift; cli material "$verb" --project "$LAB/project" --id fee-sheet "$@"; }
+field() { node -e 'let v=JSON.parse(require("node:fs").readFileSync(0,"utf8"))[process.argv[1]];if(!/^[0-9a-f]{64}$/.test(v))process.exit(1);console.log(v)' "$1"; }
+bind() { cli run submit --project "$LAB/project" --run "$1" --question "$LAB/question.txt" --manifest "$2" > /dev/null; }
+read_run() { cli run inspect --project "$LAB/project" --run "$1" | field sourceManifestSha256; }
+cli project init --project "$LAB/project" --config "$LAB/config.json" > /dev/null
+
+printf '%s\n' 'Annual fee: 0.30%' > "$LAB/fee.txt"
+fee register --file "$LAB/fee.txt" > /dev/null
+first="$(fee select --version 1 | field manifestSha256)"; bind last-week "$first"
+printf '%s\n' 'Annual fee: 0.25%' > "$LAB/fee.txt"
+fee replace --revision 1 --file "$LAB/fee.txt" > /dev/null
+second="$(fee select --version 2 | field manifestSha256)"; bind this-week "$second"
+
+test "$first" != "$second"
+test "$(read_run last-week)" = "$first"
+test "$(read_run this-week)" = "$second"
+printf 'last-week: v1\nthis-week: v2\n'
+)
+```
+
+If the last two lines are `last-week: v1` and `this-week: v2`, each task retained its own source. If the identities match or a task points to the wrong version, the check stops before printing. No model is called, no report is generated, and you do not need any personal documents.
+
+:::
 
 The [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/open-etf-agent-material-version-workshop.md) retains complete terminal commands, synthetic inputs and the pinned v0.33 zero-model exercise. Current public test references are the [material CLI](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials-cli.test.mjs) and [interleaving/interruption tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials-interleaving.test.mjs). Freezing, approval and execution remain independent. The v1.3.4 workspace preflight was a bounded earlier path; freezing is not model authorization.
 

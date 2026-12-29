@@ -304,3 +304,25 @@ test('all stops SSR-render bilingual navigation with one current page and links 
   } finally { delete globalThis.__learningPathSSRPath }
   assert.deepEqual(compileStyle({ source: descriptor.styles[0].content, id: 'learning-path-ssr-test', scoped: true }).errors, [])
 })
+
+test('the guided readings do not require detours to hand off a preference, change a source or grade a release', () => {
+  const exercises = []
+  for (const prefix of ['', 'en/']) {
+    const article = slug => read(prefix + 'articles/' + slug + '.md')
+    const intro = article(learningPathSlugs[0])
+    assert.doesNotMatch(intro, /八站阅读路线|The eight steps are/i)
+    const memory = article('conversation-context-memory-checkpoints').split('<!-- introductory-series-links:start -->')[0]
+    assert.ok(memory.includes('(./switch-ai-assistants-memory-handoff.md)'))
+    assert.ok(memory.includes('(./agent-task-session-run-worker-schedule.md)'))
+    assert.ok(article('open-etf-agent-prove-delivery').includes('(./fundlix-eval-release-evidence-panorama.md)'))
+    const material = article('agent-research-assets-identity-version-lifecycle')
+    assert.ok(material.includes('](#try-source-versions)') && material.includes('{#try-source-versions}'))
+    const workshop = material.split('{#try-source-versions}')[1].split('\n## ')[0]
+    const cli = [...workshop.matchAll(/```bash\n([\s\S]*?)\n```/g)].map(match => match[1])
+    assert.equal(cli.length, 2, 'The current page has both a pinned setup and a local exercise')
+    assert.ok(cli[0].includes('--branch v0.33.0'))
+    assert.ok(cli[1].includes('read_run last-week') && cli[1].includes('read_run this-week'))
+    exercises.push(cli)
+  }
+  assert.deepEqual(...exercises, 'Both editions teach the same executable exercise')
+})

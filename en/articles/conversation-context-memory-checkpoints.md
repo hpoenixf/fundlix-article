@@ -190,7 +190,7 @@ Apply these observations by working backward from the user promise. Conversation
 
 When designing “remember me” or “continue,” make the promise concrete. Does the user need conversation review, a lasting preference, access to earlier material or the original execution position? That choice determines what to retain and how to verify its later use.
 
-Continue to [From One Report to Durable Execution and Specialists](./open-etf-agent-v010-system-design.md) to see these concepts participate in a complete design. [Current open-source project](https://github.com/hpoenixf/fundlix)
+**Switching assistants is not resuming a run.** To move a preference, try the optional [one-page handoff](./switch-ai-assistants-memory-handoff.md) with a made-up preference. To finish yesterday’s interrupted research, a preference is not enough. The [next stop on execution identity](./agent-task-session-run-worker-schedule.md) asks whether you are continuing the same task or the same run.
 
 
 <!-- introductory-series-links:start -->

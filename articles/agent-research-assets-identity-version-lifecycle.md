@@ -20,6 +20,8 @@ readingBrief:
 
 需要先分清一件事：**更新资料是为下一次研究选择新依据，并不是回头改写昨天已经冻结的事实。** 下面用同一个合成例说明公开模块的边界。
 
+跟学习路线读到这里？可以先[动手换一次费率表](#try-source-versions)，再回来看这套设计为什么要区分文件、资料和版本。
+
 ## 一、文件、研究资产和证据，不是一回事
 
 | 对象 | 解决的问题 | 仍不能说明 |
@@ -103,9 +105,52 @@ flowchart TD
 <span id="在工作台里-把选定资料与开始研究分开"></span>
 <span id="带走一个习惯-更新不等于改写"></span>
 
-## 零模型选版练习：从 0.30% 到 0.25% 仍能核对历史
+## 零模型选版练习：从 0.30% 到 0.25% 仍能核对历史 {#try-source-versions}
 
 用两份完全合成的同名费率表，第一版写 0.30%，第二版写 0.25%。将第一份登记为 `fee-sheet`，明确选 version 1 得到 manifest M1 并提交 Run `fee-last-week`；替换时携带预期修订 1，选择 version 2 得到 M2 并提交 Run `fee-this-week`。两次 Run 的 `sourceManifestSha256` 应分别等于 M1 和 M2，且 M1≠M2。两个提交处于 `ready`、模型与工具用量均为零，这只证明任务绑定，不等于已经生成报告。再次使用过期修订 1 停用必须得到 `MATERIAL_CONFLICT`，不能破坏当前修订 2。
+
+::: details 展开：在本机建立两次任务（Bash）
+
+需要 Git、Bash 和 Node.js 26（≥26.8.1，低于 27）。在空练习目录打开 Bash，先安装这堂课固定的公开 v0.33.0；只有下载代码和依赖需要联网。
+
+```bash
+git clone --depth 1 --branch v0.33.0 https://github.com/hpoenixf/fundlix.git fee-workshop
+cd fee-workshop
+npm ci --ignore-scripts --no-audit --no-fund
+```
+
+留在刚才的目录，粘贴下面这段。
+
+```bash
+(
+set -eu -o pipefail
+LAB="$(mktemp -d "$PWD/fee-lab.XXXXXX")"
+printf '%s\n' '{"schemaVersion":"research-project@1","gateway":{"mode":"fixture","provider":"test","protocol":"fixture@1","model":"fixture"},"capabilities":["report"]}' > "$LAB/config.json"
+printf '%s\n' 'Which annual fee does this version state?' > "$LAB/question.txt"
+cli() { node src/research-cli.mjs "$@"; }
+fee() { local verb="$1"; shift; cli material "$verb" --project "$LAB/project" --id fee-sheet "$@"; }
+field() { node -e 'let v=JSON.parse(require("node:fs").readFileSync(0,"utf8"))[process.argv[1]];if(!/^[0-9a-f]{64}$/.test(v))process.exit(1);console.log(v)' "$1"; }
+bind() { cli run submit --project "$LAB/project" --run "$1" --question "$LAB/question.txt" --manifest "$2" > /dev/null; }
+read_run() { cli run inspect --project "$LAB/project" --run "$1" | field sourceManifestSha256; }
+cli project init --project "$LAB/project" --config "$LAB/config.json" > /dev/null
+
+printf '%s\n' 'Annual fee: 0.30%' > "$LAB/fee.txt"
+fee register --file "$LAB/fee.txt" > /dev/null
+first="$(fee select --version 1 | field manifestSha256)"; bind last-week "$first"
+printf '%s\n' 'Annual fee: 0.25%' > "$LAB/fee.txt"
+fee replace --revision 1 --file "$LAB/fee.txt" > /dev/null
+second="$(fee select --version 2 | field manifestSha256)"; bind this-week "$second"
+
+test "$first" != "$second"
+test "$(read_run last-week)" = "$first"
+test "$(read_run this-week)" = "$second"
+printf 'last-week: v1\nthis-week: v2\n'
+)
+```
+
+如果最后两行是 `last-week: v1` 和 `this-week: v2`，说明两次任务分别保留了自己的依据。两个身份意外相同或回读错版时，检查会在打印前失败。这里没有调用模型、没有生成报告；也不需要上传自己的资料。
+
+:::
 
 完整终端命令、合成费率表和固定 v0.33 离线练习保留在[已合并的历史全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/open-etf-agent-material-version-workshop.md)；现行公开测试定位为 [material CLI](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials-cli.test.mjs) 与 [交错与中止](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials-interleaving.test.mjs)。任务冻结、确认与执行三件事分别判断。历史 v1.3.4 工作台材料预检是另一固定版本的受限路径；不把冻结视为调用授权。
 

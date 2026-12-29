@@ -190,7 +190,7 @@ node --test --test-concurrency=1 test/durable-runtime.test.mjs
 
 下一次设计“记住我”或“继续”时，先把承诺说具体。用户需要回看交流、携带偏好、重新取得材料，还是接着原执行位置工作？选定需要，才知道该保存哪些信息，以及怎样检验它真的生效。
 
-接下来进入[《Agent 深入：从一份报告到持续执行与专家协作》](./open-etf-agent-v010-system-design.md)，沿完整任务看这些概念怎样落到系统设计。[当前开源项目入口](https://github.com/hpoenixf/fundlix)
+**换助手和接着跑，是两件事。** 如果你只是想把一条偏好交给另一个 AI，选读[《换个 AI，难道又要从头介绍自己？》](./switch-ai-assistants-memory-handoff.md)，用虚构偏好做一页交接单。若要让昨天没完成的研究今天继续，光有偏好不够：下一站[《Agent 运行身份全景》](./agent-task-session-run-worker-schedule.md)会问，今天接的是同一个任务，还是同一次执行？
 
 
 <!-- introductory-series-links:start -->
