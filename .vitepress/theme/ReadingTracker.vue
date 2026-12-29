@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 
@@ -38,7 +40,7 @@ watch(() => route.path, () => { void nextTick(remember) })
 </script>
 
 <template>
-  <div v-if="visible" class="reading-progress" role="progressbar" aria-label="阅读进度" :aria-valuenow="Math.round(progress)" aria-valuemin="0" aria-valuemax="100">
+  <div v-if="visible" class="reading-progress" role="progressbar" :aria-label="t('Reading progress','阅读进度','閱讀進度')" :aria-valuenow="Math.round(progress)" aria-valuemin="0" aria-valuemax="100">
     <div :style="{ width: progress + '%' }" />
   </div>
 </template>

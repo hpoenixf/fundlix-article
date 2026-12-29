@@ -1,0 +1,487 @@
+[
+  [
+    "All articles",
+    "全部文章",
+    "全部文章"
+  ],
+  [
+    "About",
+    "关于",
+    "關於"
+  ],
+  [
+    "Fundlix",
+    "Fundlix",
+    "Fundlix"
+  ],
+  [
+    "Tag topics",
+    "标签专题",
+    "標籤專題"
+  ],
+  [
+    "Finance",
+    "金融",
+    "金融"
+  ],
+  [
+    "Open source · Fundlix",
+    "开源 · Fundlix",
+    "開源 · Fundlix"
+  ],
+  [
+    "Panorama",
+    "全景",
+    "全景"
+  ],
+  [
+    "More pages",
+    "独立页面",
+    "獨立頁面"
+  ],
+  [
+    "Architecture Gallery",
+    "架构图册",
+    "架構圖冊"
+  ],
+  [
+    "Financial Research Backlog",
+    "金融研究清单",
+    "金融研究清單"
+  ],
+  [
+    "Blog",
+    "博客",
+    "博客"
+  ],
+  [
+    "Runnable code",
+    "可运行源码",
+    "可運行源碼"
+  ],
+  [
+    "Related reading · canonical entry elsewhere",
+    "关联阅读 · 主目录收录在别处",
+    "關聯閱讀 · 主目錄收錄在別處"
+  ],
+  [
+    "Article categories",
+    "文章分类",
+    "文章分類"
+  ],
+  [
+    "Getting started",
+    "入门",
+    "入門"
+  ],
+  [
+    "Article directory",
+    "文章目录",
+    "文章目錄"
+  ],
+  [
+    "Site created",
+    "本站创建",
+    "本站創建"
+  ],
+  [
+    "Updated",
+    "更新",
+    "更新"
+  ],
+  [
+    "Unknown",
+    "未知",
+    "未知"
+  ],
+  [
+    "Chinese original",
+    "中文原文",
+    "中文原文"
+  ],
+  [
+    "Read",
+    "阅读",
+    "閱讀"
+  ],
+  [
+    "Getting started",
+    "入门",
+    "入門"
+  ],
+  [
+    "Architecture",
+    "架构进阶",
+    "架構進階"
+  ],
+  [
+    "Engineering practice",
+    "研发实践",
+    "研發實踐"
+  ],
+  [
+    "Deployment & Operations",
+    "部署运维",
+    "部署運維"
+  ],
+  [
+    "Finance",
+    "金融",
+    "金融"
+  ],
+  [
+    "Panorama",
+    "全景",
+    "全景"
+  ],
+  [
+    "Open source",
+    "开源",
+    "開源"
+  ],
+  [
+    "Module Deep Dives",
+    "模块维度",
+    "模組維度"
+  ],
+  [
+    "Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.",
+    "沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。",
+    "沿六層請求鏈閱讀模組的對象、介面、生命週期與邊界；跨模組專題另列關聯閱讀。"
+  ],
+  [
+    "L1 · Task Input and Triggers",
+    "L1 · 任务输入与触发",
+    "L1 · 任務輸入與觸發"
+  ],
+  [
+    "Scheduled tasks and other authorized triggers start work; input does not replace research decisions.",
+    "工作从定时任务或其他获准触发开始；输入不代替后续研究决策。",
+    "工作從定時任務或其他獲准觸發開始；輸入不代替後續研究決策。"
+  ],
+  [
+    "L2 · Identity, Sessions and Context",
+    "L2 · 身份、会话与上下文",
+    "L2 · 身份、會話與上下文"
+  ],
+  [
+    "Identity, capability admission, context and durable interactions follow their primary Owners across layers.",
+    "按原 Owner 主层阅读身份、能力准入、上下文和持久交互；跨层参与不改变事实归属。",
+    "按原 Owner 主層閱讀身份、能力准入、上下文和持久交互；跨層參與不改變事實歸屬。"
+  ],
+  [
+    "L3 · Agent Decisions and Execution",
+    "L3 · Agent 决策与运行",
+    "L3 · Agent 決策與運行"
+  ],
+  [
+    "Entry, Main, Child, Provider, tool presentation and budgets support bounded execution.",
+    "Entry 与 Main 选择研究动作，Child、Provider、工具表面和预算支撑有边界的执行。",
+    "Entry 與 Main 選擇研究動作，Child、Provider、工具表面和預算支撐有邊界的執行。"
+  ],
+  [
+    "L4 · Tools and Domain Capabilities",
+    "L4 · 工具与领域能力",
+    "L4 · 工具與領域能力"
+  ],
+  [
+    "Controlled reading, isolated computation, MCP, market time and investment facts; receipts are not conclusions.",
+    "受控读取、隔离计算、MCP、市场时间与投资事实；工具回执不自动成为研究结论。",
+    "受控讀取、隔離計算、MCP、市場時間與投資事實；工具回執不自動成為研究結論。"
+  ],
+  [
+    "L5 · Result Publication and Delivery",
+    "L5 · 结果发布与交付",
+    "L5 · 結果發佈與交付"
+  ],
+  [
+    "Separate accepted content, committed revisions, conversation delivery and feedback facts.",
+    "区分正文接纳、版本提交、会话交付与用户反馈事实。",
+    "區分正文接納、版本提交、會話交付與使用者反饋事實。"
+  ],
+  [
+    "L6 · User Interface",
+    "L6 · 用户界面",
+    "L6 · 使用者介面"
+  ],
+  [
+    "Visible answers, progress and correct Run attribution; reading placement does not imply exclusive frontend ownership.",
+    "围绕客户端实际可见的回答、进度与正确 Run 归属阅读；不等同于独占前端 Owner。",
+    "圍繞客戶端實際可見的回答、進度與正確 Run 歸屬閱讀；不等同於獨佔前端 Owner。"
+  ],
+  [
+    "Architecture and Systems Thinking",
+    "架构设计与系统思考",
+    "架構設計與系統思考"
+  ],
+  [
+    "System boundaries, responsibility, reliability and change.",
+    "跨模块看 Owner、边界、可靠性、演化与真实用户价值。",
+    "跨模組看 Owner、邊界、可靠性、演化與真實使用者價值。"
+  ],
+  [
+    "Deep and Continuous Research",
+    "深度持续研究",
+    "深度持續研究"
+  ],
+  [
+    "Long-running background research, staged delivery, recovery and continuity of investment theses.",
+    "后台异步研究、阶段交付、持久恢复和历史论点连续性：让复杂研究跨时间真正完成。",
+    "後臺異步研究、階段交付、持久恢復和歷史論點連續性：讓複雜研究跨時間真正完成。"
+  ],
+  [
+    "Subagents and Experts",
+    "Subagent 与专家",
+    "Subagent 與專家"
+  ],
+  [
+    "Investment perspectives, bounded peer dialogues and collaboration across expert agents.",
+    "从多视角研究和有界对抗，到专业化协作、独立交接与 Main 综合。",
+    "從多視角研究和有界對抗，到專業化協作、獨立交接與 Main 綜合。"
+  ],
+  [
+    "Financial Research and Business Accountability",
+    "金融研究与业务责任",
+    "金融研究與業務責任"
+  ],
+  [
+    "Financial data and calculation semantics, research-service boundaries and investment-business responsibilities.",
+    "金融数据与计算口径、投研服务边界，以及投资业务的真实责任。",
+    "金融數據與計算口徑、投研服務邊界，以及投資業務的真實責任。"
+  ],
+  [
+    "Architecture Learning Path",
+    "架构学习路线",
+    "架構學習路線"
+  ],
+  [
+    "An ordered getting-started series: concepts, execution, system design, hands-on research, roles, review and the six-layer architecture.",
+    "从入门、进阶到深入机制；用自己的资料练手，再展开六层全景。",
+    "從入門、進階到深入機制；用自己的資料練手，再展開六層全景。"
+  ],
+  [
+    "System Boundaries and Evolution",
+    "系统边界与演进",
+    "系統邊界與演進"
+  ],
+  [
+    "Cross-module evidence, responsibility, failure attribution, reliability and long-term architecture evolution.",
+    "跨模块证据关系、职责边界、故障归因、可靠性与长期架构演化。",
+    "跨模組證據關係、職責邊界、故障歸因、可靠性與長期架構演化。"
+  ],
+  [
+    "AI Agent Engineering Practice",
+    "AI Agent 研发工程实践",
+    "AI Agent 研發工程實踐"
+  ],
+  [
+    "From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.",
+    "从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。",
+    "從 Coding Agent 輔助開發到 Agent Runtime 的真實驗證，圍繞規範、測試、協議、故障復盤與任務收斂持續改進系統。"
+  ],
+  [
+    "Specs, Evidence and Engineering Memory",
+    "Spec、证据与工程记忆",
+    "Spec、證據與工程記憶"
+  ],
+  [
+    "From specifications to execution evidence and durable project history.",
+    "从规范到真实执行证据，再到按需加载的长期工程历史。",
+    "從規範到真實執行證據，再到按需加載的長期工程歷史。"
+  ],
+  [
+    "Real Validation and Task Convergence",
+    "真实验证与任务收敛",
+    "真實驗證與任務收斂"
+  ],
+  [
+    "Testing runtime protocols, tracing, specialist handoffs and research quality beyond local green checks.",
+    "核对 Runtime 协议、追踪、专家交接与研究质量，区分局部测试通过、运行完成和最终任务价值。",
+    "核對 Runtime 協議、追蹤、專家交接與研究質量，區分局部測試通過、運行完成和最終任務價值。"
+  ],
+  [
+    "Deployment & Operations",
+    "部署运维",
+    "部署運維"
+  ],
+  [
+    "From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery.",
+    "从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。",
+    "從個人 Agent 到可長期運行的應用：部署、後端、持久化、外部服務與多模態交付。"
+  ],
+  [
+    "Deployment and Persistence",
+    "部署与持久化",
+    "部署與持久化"
+  ],
+  [
+    "From minimal self-hosting to durable jobs and recovery.",
+    "从最小自托管到后台任务与可靠恢复。",
+    "從最小自託管到後臺任務與可靠恢復。"
+  ],
+  [
+    "External Services and Multimodal Delivery",
+    "外部服务与多模态交付",
+    "外部服務與多模態交付"
+  ],
+  [
+    "Messaging channels, image generation and trustworthy research artifacts.",
+    "消息渠道、图片生成与可信研究产物。",
+    "消息渠道、圖片生成與可信研究產物。"
+  ],
+  [
+    "Identity, Authorization and Business Writes",
+    "身份、权限与业务写入",
+    "身份、權限與業務寫入"
+  ],
+  [
+    "Preserve existing accounts, sessions and business data; constrain the adoption of AI candidates.",
+    "保住既有账号、会话和业务数据，约束 AI 候选结果的采用。",
+    "保住既有賬號、會話和業務數據，約束 AI 候選結果的採用。"
+  ],
+  [
+    "Getting started",
+    "新人入门",
+    "新人入門"
+  ],
+  [
+    "From the first example to the six-layer panorama.",
+    "从第一个例子到六层全景。",
+    "從第一個例子到六層全景。"
+  ],
+  [
+    "Architecture",
+    "架构进阶",
+    "架構進階"
+  ],
+  [
+    "Architecture, design decisions and system thinking.",
+    "架构设计与系统思考。",
+    "架構設計與系統思考。"
+  ],
+  [
+    "Finance",
+    "金融研究",
+    "金融研究"
+  ],
+  [
+    "Research and practice from the finance tag.",
+    "金融标签下的研究与实践。",
+    "金融標籤下的研究與實踐。"
+  ],
+  [
+    "Engineering",
+    "研发实践",
+    "研發實踐"
+  ],
+  [
+    "From requirements and implementation to testing and delivery.",
+    "从需求、实现到测试与交付。",
+    "從需求、實現到測試與交付。"
+  ],
+  [
+    "Deployment & Ops",
+    "部署运维",
+    "部署運維"
+  ],
+  [
+    "Deploy on one host, recover from failures, then add messaging and image generation.",
+    "从单机部署到故障恢复，再接入通知和图片生成。",
+    "從單機部署到故障恢復，再接入通知和圖片生成。"
+  ],
+  [
+    "Module mechanisms",
+    "模块维度",
+    "模組維度"
+  ],
+  [
+    "Architecture and decisions",
+    "架构设计与系统思考",
+    "架構設計與系統思考"
+  ],
+  [
+    "Engineering practice",
+    "AI Agent 研发工程实践",
+    "AI Agent 研發工程實踐"
+  ],
+  [
+    "Deployment & Operations",
+    "部署运维",
+    "部署運維"
+  ],
+  [
+    "Introduction",
+    "入门",
+    "入門"
+  ],
+  [
+    "Input and knowledge",
+    "输入与知识",
+    "輸入與知識"
+  ],
+  [
+    "Intermediate",
+    "进阶",
+    "進階"
+  ],
+  [
+    "Tools and methods",
+    "工具与方法",
+    "工具與方法"
+  ],
+  [
+    "Memory and continuity",
+    "记忆与接续",
+    "記憶與接續"
+  ],
+  [
+    "Tasks and execution",
+    "任务与执行",
+    "任務與執行"
+  ],
+  [
+    "Deep dive",
+    "深入",
+    "深入"
+  ],
+  [
+    "Workshop",
+    "练手",
+    "練手"
+  ],
+  [
+    "Delegation and review",
+    "分工与审阅",
+    "分工與審閱"
+  ],
+  [
+    "Report review workshop",
+    "报告复核实作",
+    "報告複核實作"
+  ],
+  [
+    "Source version workshop",
+    "资料换版实作",
+    "資料換版實作"
+  ],
+  [
+    "Evidence and readback",
+    "查证与回读",
+    "查證與回讀"
+  ],
+  [
+    "Delivery checks",
+    "交付测评",
+    "交付測評"
+  ],
+  [
+    "Deployment workshop",
+    "部署练习",
+    "部署練習"
+  ],
+  [
+    "Panorama",
+    "全景",
+    "全景"
+  ]
+]

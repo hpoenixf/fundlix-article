@@ -278,7 +278,7 @@ test('all stops SSR-render bilingual navigation with one current page and links 
   const compiled = compileScript(descriptor, { id: 'learning-path-ssr-test', inlineTemplate: true }).content
   const bundle = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: resolve('.vitepress/theme') }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'learning-path-test-data', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'learning-path-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'learning-path-test' }, () => ({ contents: 'import { ref } from "vue"; export const useData = () => ({ page: ref({ relativePath: globalThis.__learningPathSSRPath }) }); export const withBase = p => "/fundlix-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'learning-path-test' }, () => ({ contents: 'import { ref } from "vue"; export const useData = () => ({ page: ref({ relativePath: globalThis.__learningPathSSRPath }), lang: ref(globalThis.__learningPathSSRPath.startsWith("en/") ? "en" : "zh-CN") }); export const withBase = p => "/fundlix-article" + p;' }))
   } }] })
   mkdirSync(resolve('.vitepress/cache'), { recursive: true })
   const fixture = resolve('.vitepress/cache/learning-path-render-fixture.mjs')

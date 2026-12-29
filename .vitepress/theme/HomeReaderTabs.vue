@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { readingRoutes, categoryLinks } from '../../home-reading-routes.mjs'
@@ -8,7 +11,7 @@ const locale = computed(() => lang.value.startsWith('en') ? 'en' : 'zh')
 const en = computed(() => locale.value === 'en')
 const active = ref('catalog')
 const routes = computed(() => readingRoutes(locale.value, tagData))
-const tabs = computed(() => [{ id: 'catalog', label: en.value ? 'Categories & tags' : '分类与标签' }, ...routes.value])
+const tabs = computed(() => [{ id: 'catalog', label: t('Categories & tags', '分类与标签', '分類與標籤') }, ...routes.value])
 const activeIndex = computed(() => tabs.value.findIndex(tab => tab.id === active.value))
 const tabIcons: Record<string, string> = {
   catalog: 'M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h6v6h-6z',
@@ -29,21 +32,21 @@ function navigate(event: KeyboardEvent, index: number) {
 }
 </script>
 <template>
-<section class="reader-home" :aria-label="en ? 'Find your next read' : '选择你的下一篇阅读'">
-  <div class="reader-heading"><p>{{ en ? 'READ WITH A PURPOSE' : '从你的问题出发' }}</p><h2>{{ en ? 'Find your next read' : '找到适合你的阅读入口' }}</h2></div>
-  <div class="reader-tabs-scroll"><div class="reader-tabs" :style="{ '--active-tab': activeIndex, '--tab-count': tabs.length }" role="tablist" :aria-label="en ? 'Reading interests' : '阅读方向'">
+<section class="reader-home" :aria-label="t('Find your next read', '选择你的下一篇阅读', '選擇你的下一篇閱讀')">
+  <div class="reader-heading"><p>{{ t('READ WITH A PURPOSE', '从你的问题出发', '從你的問題出發') }}</p><h2>{{ t('Find your next read', '找到适合你的阅读入口', '找到適合你的閱讀入口') }}</h2></div>
+  <div class="reader-tabs-scroll"><div class="reader-tabs" :style="{ '--active-tab': activeIndex, '--tab-count': tabs.length }" role="tablist" :aria-label="t('Reading interests', '阅读方向', '閱讀方向')">
     <span class="reader-tab-slider" aria-hidden="true"></span>
-    <button v-for="(tab, index) in tabs" :id="`reader-tab-${tab.id}`" :key="tab.id" role="tab" :aria-selected="active === tab.id" :aria-controls="`reader-panel-${tab.id}`" :tabindex="active === tab.id ? 0 : -1" @click="active = tab.id" @keydown="navigate($event, index)"><svg class="reader-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="tabIcons[tab.id]" /></svg><span>{{ tab.label }}</span></button>
+    <button v-for="(tab, index) in tabs" :id="`reader-tab-${tab.id}`" :key="tab.id" role="tab" :aria-selected="active === tab.id" :aria-controls="`reader-panel-${tab.id}`" :tabindex="active === tab.id ? 0 : -1" @click="active = tab.id" @keydown="navigate($event, index)"><svg class="reader-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="tabIcons[tab.id]" /></svg><span>{{ uiLabel(uiLocale,tab.label) }}</span></button>
   </div></div>
   <div id="reader-panel-catalog" role="tabpanel" aria-labelledby="reader-tab-catalog" :hidden="active !== 'catalog'" tabindex="0">
-    <p class="reader-goal">{{ en ? 'Browse by category, or choose a topic above.' : '按分类查找，或切换上方专题直接选读。' }}</p>
-    <div class="reader-categories"><a v-for="item in categories" :key="item.id" :href="withBase(item.href)"><img :src="withBase(item.image)" alt="" width="360" height="152"><strong>{{ item.title }}</strong><span aria-hidden="true"> ↗</span></a></div>
+    <p class="reader-goal">{{ t('Browse by category, or choose a topic above.', '按分类查找，或切换上方专题直接选读。', '按分類查找，或切換上方專題直接選讀。') }}</p>
+    <div class="reader-categories"><a v-for="item in categories" :key="item.id" :href="withBase(item.href)"><img :src="withBase(item.image)" alt="" width="360" height="152"><strong>{{ uiLabel(uiLocale,item.title) }}</strong><span aria-hidden="true"> ↗</span></a></div>
 
   </div>
   <div v-for="route in routes" :id="`reader-panel-${route.id}`" :key="route.id" role="tabpanel" :aria-labelledby="`reader-tab-${route.id}`" :hidden="active !== route.id" tabindex="0">
-    <p class="reader-goal">{{ route.goal }}</p>
+    <p class="reader-goal">{{ uiLabel(uiLocale,route.goal) }}</p>
 
-    <ol class="reader-route"><li v-for="(article, index) in route.articles" :key="article.slug"><a :href="withBase(article.href)"><span class="reader-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span><strong>{{ article.title }}</strong><span class="reader-arrow" aria-hidden="true">↗</span></a></li><li class="reader-view-all"><a :href="withBase(route.href)"><span><strong>{{ en ? 'View all' : '查看全部' }}</strong><small>{{ en ? `${route.total} articles in this topic` : `本专题共 ${route.total} 篇` }}</small></span><span class="reader-arrow" aria-hidden="true">→</span></a></li></ol>
+    <ol class="reader-route"><li v-for="(article, index) in route.articles" :key="article.slug"><a :href="withBase(article.href)"><span class="reader-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span><strong>{{ article.title }}</strong><span class="reader-arrow" aria-hidden="true">↗</span></a></li><li class="reader-view-all"><a :href="withBase(route.href)"><span><strong>{{ t('View all', '查看全部', '查看全部') }}</strong><small>{{ t(`${route.total} articles in this topic`, `本专题共 ${route.total} 篇`, `本專題共 ${route.total} 篇`) }}</small></span><span class="reader-arrow" aria-hidden="true">→</span></a></li></ol>
   </div>
 </section>
 </template>

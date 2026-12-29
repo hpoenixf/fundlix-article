@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 import EvidenceScope from './EvidenceScope.vue'
@@ -16,7 +18,7 @@ const visible = computed(() => Boolean(articleEvidence(frontmatter.value)
 
 <template>
   <details v-if="visible" :key="page.relativePath" class="article-context">
-    <summary>{{ english ? 'Evidence, tags & source code' : '证据、标签与源码' }}</summary>
+    <summary>{{ t('Evidence, tags & source code', '证据、标签与源码', '證據、標籤與源碼') }}</summary>
     <div class="article-context__content">
       <EvidenceScope />
       <ArticleTopicTags />

@@ -184,7 +184,9 @@ test('SSR bylines render only verified metadata, including date-only and legacy 
     const { descriptor } = parse(source)
     let script = compileScript(descriptor, { id: 'provenance-fixture', inlineTemplate: true }).content
     const fixture = { page: { relativePath, title: 'Visible article title' }, frontmatter: { articleMetadata: metadata }, lang: english ? 'en' : 'zh-CN' }
-    script = script.replace("import { useData } from 'vitepress'", `import { ref } from 'vue'; const useData = () => Object.fromEntries(Object.entries(${JSON.stringify(fixture)}).map(([key, value]) => [key, ref(value)]))`)
+    script = script.replace("import { useUi } from './use-ui'", "import { uiString } from '" + new URL('../.vitepress/theme/ui-locale.mjs', import.meta.url).href + "'; const useUi = () => ({uiLocale: "+JSON.stringify(english?'en':'zh')+", t: (en, zh, hant) => uiString("+JSON.stringify(english?'en':'zh')+",en,zh,hant)})")
+      .replace("import { useData } from 'vitepress'",  `import { ref } from 'vue'; const useData = () => Object.fromEntries(Object.entries(${JSON.stringify(fixture)}).map(([key, value]) => [key, ref(value)]))`)
+      .replaceAll("'./ui-theme.mjs'", JSON.stringify(new URL('../.vitepress/theme/ui-theme.mjs', import.meta.url).href))
       .replaceAll("'../../seo-content.mjs'", JSON.stringify(new URL('../seo-content.mjs', import.meta.url).href))
       .replaceAll(/(['"])vue\1/g, JSON.stringify(import.meta.resolve('vue')))
     const { code } = await transform(script, { loader: 'ts', format: 'esm' })

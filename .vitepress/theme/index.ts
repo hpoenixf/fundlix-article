@@ -1,4 +1,5 @@
-import EnglishEdition from './EnglishEdition.vue'
+import UiLayout from './UiLayout.vue'
+import UiLocaleSelect from './UiLocaleSelect.vue'
 import HomeCatalogAction from './HomeCatalogAction.vue'
 import RecommendedReading from './RecommendedReading.vue'
 import GettingStartedTopic from './GettingStartedTopic.vue'
@@ -38,14 +39,14 @@ import './navigation-layout.css'
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, {
-    'home-hero-info-after': () => h(HomeCatalogAction),
-    'nav-bar-content-after': () => [h(DirectoryMenu), h(LanguagePreference), h(StarLink, { class: 'nav-star-link' })],
+  Layout: () => h(UiLayout, null, { default: () => h(DefaultTheme.Layout, null, {
+    'home-hero-info-after': () => [h(HomeCatalogAction), h(LanguagePreference)],
+    'nav-bar-content-after': () => [h(DirectoryMenu), h(UiLocaleSelect), h(StarLink, { class: 'nav-star-link' })],
     'nav-screen-content-before': () => h(ReadingDirectory),
-    'doc-before': () => [h(EnglishEdition), h(ArticleProvenance), h(ArticleContext)],
+    'doc-before': () => [h(LanguagePreference), h(ArticleProvenance), h(ArticleContext)],
     'doc-footer-before': () => [h(ArticleStar), h(WeChatFollow, { articleOnly: true })],
     'layout-bottom': () => [h(ReadingTracker), h(SiteAnalytics), h(DiagramZoom)]
-  }),
+  }) }),
   enhanceApp({ app }) {
     app.component('GettingStartedTopic', GettingStartedTopic)
     app.component('ArchitectureGallery', ArchitectureGallery)

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as descriptionData } from './article-descriptions.data'
@@ -12,19 +14,19 @@ const entries = computed(() => english.value ? data.en : data.zh)
 <template>
   <section :data-history="data.available ? 'available' : 'unavailable'" class="recent-articles" aria-labelledby="recent-articles-heading">
     <div class="recent-heading">
-      <h2 id="recent-articles-heading">{{ english ? 'Recently added & updated' : '最近更新' }}</h2>
-      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ english ? 'All articles →' : '全部文章 →' }}</a>
+      <h2 id="recent-articles-heading">{{ t('Recently added & updated', '最近更新', '最近更新') }}</h2>
+      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ t('All articles →', '全部文章 →', '全部文章 →') }}</a>
     </div>
-    <p v-if="entries.length" class="recent-note">{{ english ? 'New articles and content changes, based on source history. Prose whitespace-only edits are skipped. Dates: UTC+8.' : '根据源码历史自动汇总新增与内容更新；忽略正文空白、换行调整。日期为北京时间。' }}</p>
-    <p v-else class="recent-note">{{ english ? 'Recent updates cannot be confirmed here. All articles remain available in the catalogue.' : '暂无法确认最近更新，仍可从完整目录继续阅读。' }}</p>
+    <p v-if="entries.length" class="recent-note">{{ t('New articles and content changes, based on source history. Prose whitespace-only edits are skipped. Dates: UTC+8.', '根据源码历史自动汇总新增与内容更新；忽略正文空白、换行调整。日期为北京时间。', '根據源碼歷史自動彙總新增與內容更新；忽略正文空白、換行調整。日期為北京時間。') }}</p>
+    <p v-else class="recent-note">{{ t('Recent updates cannot be confirmed here. All articles remain available in the catalogue.', '暂无法确认最近更新，仍可从完整目录继续阅读。', '暫無法確認最近更新，仍可從完整目錄繼續閱讀。') }}</p>
     <ol v-if="entries.length">
       <li v-for="entry in entries" :key="entry.slug">
         <a :href="withBase(entry.href)" :aria-describedby="'recent-description-' + entry.slug"><span class="recent-title">{{ entry.title }}</span><span aria-hidden="true">↗</span></a>
         <p :id="'recent-description-' + entry.slug" class="article-list-description" :data-description-for="entry.href" :title="descriptionForArticle(descriptionData.articles, entry.href)">{{ descriptionForArticle(descriptionData.articles, entry.href) }}</p>
-        <div class="recent-meta"><span class="recent-kind" :class="entry.kind">{{ entry.kind === 'new' ? (english ? 'New' : '新增') : (english ? 'Updated' : '更新') }}</span><time :datetime="entry.timestamp">{{ entry.date }}</time></div>
+        <div class="recent-meta"><span class="recent-kind" :class="entry.kind">{{ entry.kind === 'new' ? (t('New', '新增', '新增')) : (t('Updated', '更新', '更新')) }}</span><time :datetime="entry.timestamp">{{ entry.date }}</time></div>
       </li>
       <li class="recent-all">
-        <a :href="withBase(english ? '/en/catalog' : '/catalog')"><span class="recent-all-title">{{ english ? 'View all articles' : '查看全部文章' }} <span aria-hidden="true">→</span></span><span class="recent-all-note">{{ english ? 'Explore the complete catalogue' : '探索完整文章目录' }}</span></a>
+        <a :href="withBase(english ? '/en/catalog' : '/catalog')"><span class="recent-all-title">{{ t('View all articles', '查看全部文章', '查看全部文章') }} <span aria-hidden="true">→</span></span><span class="recent-all-note">{{ t('Explore the complete catalogue', '探索完整文章目录', '探索完整文章目錄') }}</span></a>
       </li>
     </ol>
   </section>

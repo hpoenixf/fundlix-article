@@ -114,7 +114,7 @@ const languageDescriptor = parse(readFileSync(resolve(theme, 'LanguagePreference
 const languageBundle = await build({ stdin: { contents: compileScript(languageDescriptor, { id: 'catalog-language-test', inlineTemplate: true }).content, loader: 'ts', resolveDir: theme },
   bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'language-test-router', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'language-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'language-test' }, () => ({ contents: 'export const useRoute = () => ({ path: "/catalog" }); export const withBase = p => "/fundlix-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'language-test' }, () => ({ contents: 'export const useRoute = () => ({ path: "/catalog" }); export const useData = () => ({lang:{value:"zh-CN"}}); export const withBase = p => "/fundlix-article" + p;' }))
   } }] })
 const languageModulePath = resolve(cache, 'catalog-language-fixture.mjs'); writeFileSync(languageModulePath, languageBundle.outputFiles[0].text)
 const LanguageComponent = (await import(pathToFileURL(languageModulePath))).default
@@ -349,15 +349,15 @@ test('mounted catalogue restores URL, history and language routes without writes
 test('actual language switch and preference redirect preserve catalogue and Fundlix guide query/hash without a lang redirect loop', async () => {
   const originalWindow = globalThis.window
   const cases = [
-    { url: '/fundlix-article/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', saved: 'en', expected: '/fundlix-article/en/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', operation: 'replace' },
+    { url: '/fundlix-article/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', saved: 'en', operation: null },
     { url: '/fundlix-article/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'history' },
     { url: '/fundlix-article/en/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'replace' },
-    { url: '/fundlix-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' },
+    { url: '/fundlix-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'English', expected: '/fundlix-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' },
     { url: '/fundlix-article/open-etf-agent?lang=en&from=legacy&next=source#module-map', saved: 'zh', expected: '/fundlix-article/en/fundlix?from=legacy&next=source#module-map', operation: 'replace' },
     { url: '/fundlix-article/en/open-etf-agent?lang=zh&from=legacy&next=source#module-map', saved: 'en', expected: '/fundlix-article/fundlix?from=legacy&next=source#module-map', operation: 'replace' },
     { url: '/fundlix-article/fundlix?lang=zh&from=legacy#module-map', saved: 'en', expected: '/fundlix-article/fundlix?from=legacy#module-map', operation: 'history' },
-    { url: '/fundlix-article/fundlix?from=reading&next=source#module-map', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/fundlix?from=reading&next=source#module-map', operation: 'assign' },
-    { url: '/fundlix-article/articles/017-prompt-to-answer-six-layer-panorama-v3?from=old#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/articles/017-prompt-to-answer-six-layer-panorama-v3#keep', operation: 'assign' }
+    { url: '/fundlix-article/fundlix?from=reading&next=source#module-map', saved: 'zh', choose: 'English', expected: '/fundlix-article/en/fundlix?from=reading&next=source#module-map', operation: 'assign' },
+    { url: '/fundlix-article/articles/017-prompt-to-answer-six-layer-panorama-v3?from=old#keep', saved: 'zh', choose: 'English', expected: '/fundlix-article/en/articles/017-prompt-to-answer-six-layer-panorama-v3#keep', operation: 'assign' }
   ]
   try {
     for (const item of cases) {
@@ -373,7 +373,7 @@ test('actual language switch and preference redirect preserve catalogue and Fund
       const app = renderer.createApp(LanguageComponent); app.mount(root); await nextTick()
       try {
         if (item.choose) { find(n => n.tag === 'button' && text(n) === item.choose).props.onClick(); await nextTick() }
-        assert.deepEqual(calls, [[item.operation, item.expected]])
+        assert.deepEqual(calls, item.operation ? [[item.operation, item.expected]] : [])
       } finally { app.unmount() }
     }
   } finally { if (originalWindow === undefined) delete globalThis.window; else globalThis.window = originalWindow }

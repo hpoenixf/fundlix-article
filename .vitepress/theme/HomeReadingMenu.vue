@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { learningPathNavigation } from './learning-path-nav.mjs'
@@ -57,10 +59,10 @@ onBeforeUnmount(() => {
   <div class="home-reading-actions">
     <details ref="disclosure" class="home-reading-menu" @toggle="fit">
       <summary>
-        <span>{{ english ? 'Keep reading' : '继续阅读' }}<small>{{ english ? 'Concepts and hands-on guides' : '概念串讲与实作进阶' }}</small></span>
+        <span>{{ t('Keep reading', '继续阅读', '繼續閱讀') }}<small>{{ t('Concepts and hands-on guides', '概念串讲与实作进阶', '概念串講與實作進階') }}</small></span>
         <svg class="home-reading-menu__chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </summary>
-      <nav :aria-label="english ? 'Continue the learning path' : '继续阅读路线'" class="home-reading-menu__links">
+      <nav :aria-label="t('Continue the learning path', '继续阅读路线', '繼續閱讀路線')" class="home-reading-menu__links">
         <a v-for="step in steps" :key="step.slug" :href="withBase(step.href)" @click="close()">
           <span><strong>{{ step.label }}</strong><small>{{ step.description }}</small></span>
           <span aria-hidden="true">→</span>

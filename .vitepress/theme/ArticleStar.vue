@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { useData } from 'vitepress'
 import { computed } from 'vue'
 import StarLink from './StarLink.vue'
@@ -12,13 +14,13 @@ const feedbackUrl = computed(() => 'https://github.com/hpoenixf/fundlix-article/
 </script>
 
 <template>
-  <aside v-if="isArticle" class="article-star" :aria-label="lang.startsWith('en') ? 'Support this library' : '支持工程手记'">
+  <aside v-if="isArticle" class="article-star" :aria-label="t('Support this library', '支持工程手记', '支持工程手記')">
     <div>
-      <strong>{{ lang.startsWith('en') ? 'Found this useful?' : '这篇笔记对你有帮助吗？' }}</strong>
-      <p>{{ lang.startsWith('en') ? 'Star the repository on GitHub to support more engineering articles.' : '欢迎到 GitHub 点个 Star，支持我们继续分享 Agent 的工程实践。' }}</p>
+      <strong>{{ t('Found this useful?', '这篇笔记对你有帮助吗？', '這篇筆記對你有幫助嗎？') }}</strong>
+      <p>{{ t('Star the repository on GitHub to support more engineering articles.', '欢迎到 GitHub 点个 Star，支持我们继续分享 Agent 的工程实践。', '歡迎到 GitHub 點個 Star，支持我們繼續分享 Agent 的工程實踐。') }}</p>
     </div>
     <div class="article-star__actions">
-      <a :href="feedbackUrl" target="_blank" rel="noopener noreferrer">{{ lang.startsWith('en') ? 'Report unclear or incorrect content ↗' : '哪里没讲清 / 发现错误 ↗' }}</a>
+      <a :href="feedbackUrl" target="_blank" rel="noopener noreferrer">{{ t('Report unclear or incorrect content ↗', '哪里没讲清 / 发现错误 ↗', '哪裡沒講清 / 發現錯誤 ↗') }}</a>
       <StarLink />
     </div>
   </aside>
