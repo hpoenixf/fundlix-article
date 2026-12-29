@@ -203,7 +203,7 @@ A practical check is to apply the same criterion to deliberately varied answers.
 
 If the grader consistently favors the second answer's length or cannot distinguish the helpfulness of the last two, revise the evaluation first. Further optimization against that score could keep rewarding the wrong preference.
 
-Repeated development use also exposes a case's content. The nine current detailed criteria records are marked for development use and support debugging and analysis of task performance. Estimating performance on unseen tasks requires independent cases or genuinely new feedback, with evaluation conditions established before seeing results. Changing a few numbers in the same template can preserve the original solution cues.
+Repeated development use also exposes a case's content. The nine current detailed criteria records are marked for development use and support debugging and analysis of task performance. Estimating performance on unseen tasks requires independent cases or genuinely new feedback, with evaluation conditions established before seeing results. Changing a few numbers in the same template can preserve the original solution cues. See [four ways to test for overlap using one notice](./honest-agent-evaluation#holdout-leakage).
 
 This affects expansion of the set. A new report should first identify the uncovered condition, then motivate a new case or wording variant. Failure-focused samples help locate gaps. Estimating the product's overall failure rate needs sampling related to actual usage distribution.
 

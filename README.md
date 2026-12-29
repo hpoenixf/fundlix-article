@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-29 · 更新 · [怎样建立贯穿研发与验收的 Agent 评测集](articles/agent-evaluation-set-for-iteration.md)
+- 2026-12-29 · 更新 · [Agent 测评全景：从测试绿灯到真实任务价值](articles/honest-agent-evaluation.md)
 - 2026-12-29 · 更新 · [定时研究：会话结束后继续](articles/agent-autonomous-scheduled-research.md)
-- 2026-12-29 · 更新 · [十五分钟入门 Agent](articles/agent-in-15-minutes.md)
-- 2026-12-29 · 更新 · [一份研究报告，为什么需要先变成「资产」？](articles/agent-research-assets-identity-version-lifecycle.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
