@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 
@@ -12,17 +14,17 @@ const english = computed(() => lang.value.startsWith('en'))
 <template>
   <aside v-if="brief && minutes" class="article-reading-brief" aria-labelledby="article-reading-brief-title">
     <div class="reading-brief-heading">
-      <strong id="article-reading-brief-title">{{ english ? 'Key takeaways' : '本文结论' }}</strong>
-      <span class="reading-brief-time">{{ english ? `Estimated ${minutes} min read` : `预计阅读 ${minutes} 分钟` }}</span>
+      <strong id="article-reading-brief-title">{{ t('Key takeaways', '本文结论', '本文結論') }}</strong>
+      <span class="reading-brief-time">{{ t(`Estimated ${minutes} min read`, `预计阅读 ${minutes} 分钟`, `預計閱讀 ${minutes} 分鐘`) }}</span>
     </div>
     <ul class="reading-brief-takeaways">
       <li v-for="item in brief.takeaways" :key="item">{{ item }}</li>
     </ul>
     <details :key="page.relativePath" class="reading-brief-boundaries">
-      <summary>{{ english ? 'Who this is for — and who it is not for' : '适用与不适用' }}</summary>
+      <summary>{{ t('Who this is for — and who it is not for', '适用与不适用', '適用與不適用') }}</summary>
       <dl class="reading-brief-fit">
-        <div><dt>{{ english ? 'Useful for' : '适用' }}</dt><dd v-for="item in brief.appliesTo" :key="item">{{ item }}</dd></div>
-        <div><dt>{{ english ? 'Not for' : '不适用' }}</dt><dd v-for="item in brief.notFor" :key="item">{{ item }}</dd></div>
+        <div><dt>{{ t('Useful for', '适用', '適用') }}</dt><dd v-for="item in brief.appliesTo" :key="item">{{ item }}</dd></div>
+        <div><dt>{{ t('Not for', '不适用', '不適用') }}</dt><dd v-for="item in brief.notFor" :key="item">{{ item }}</dd></div>
       </dl>
     </details>
   </aside>

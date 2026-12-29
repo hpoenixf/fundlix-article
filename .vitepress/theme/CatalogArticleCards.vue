@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { englishArticlePath } from '../../book.en.mjs'
@@ -17,13 +20,13 @@ const categoryFor = (id: string) => (isEnglish.value ? '/en/' : '/') + id
 <template>
   <ol class="catalog-article-list" :aria-label="label">
     <li v-for="entry in entries" :key="entry.slug" :data-article="entry.slug">
-      <a class="catalog-date-title" :href="withBase(pathFor(entry.slug))" :aria-describedby="idPrefix + entry.slug">{{ entry.title }} <span v-if="isEnglish && !pathFor(entry.slug).startsWith('/en/')" class="article-original-label">(Chinese original)</span><span aria-hidden="true">↗</span></a>
+      <a class="catalog-date-title" :href="withBase(pathFor(entry.slug))" :aria-describedby="idPrefix + entry.slug">{{ entry.title }} <span v-if="isEnglish && !pathFor(entry.slug).startsWith('/en/')" class="article-original-label">({{ t('Chinese original','中文原文','中文原文') }})</span><span aria-hidden="true">↗</span></a>
       <p :id="idPrefix + entry.slug" class="article-list-description" :data-description-for="pathFor(entry.slug)" :title="descriptionForArticle(descriptionData.articles, pathFor(entry.slug))">{{ descriptionForArticle(descriptionData.articles, pathFor(entry.slug)) }}</p>
       <div class="catalog-entry-meta">
-      <a class="catalog-date-category" :href="withBase(categoryFor(entry.categoryId))">{{ entry.categoryTitle }}</a>
+      <a class="catalog-date-category" :href="withBase(categoryFor(entry.categoryId))">{{ uiLabel(uiLocale, entry.categoryTitle) }}</a>
       <dl class="catalog-dates">
-        <div><dt>{{ isEnglish ? 'Site created' : '本站创建' }}</dt><dd><time v-if="entry.created" :datetime="entry.created.timestamp">{{ entry.created.date }}</time><span v-else>{{ isEnglish ? 'Unknown' : '未知' }}</span></dd></div>
-        <div><dt>{{ isEnglish ? 'Updated' : '更新' }}</dt><dd><time v-if="entry.updated" :datetime="entry.updated.timestamp">{{ entry.updated.date }}</time><span v-else>{{ isEnglish ? 'Unknown' : '未知' }}</span></dd></div>
+        <div><dt>{{ t('Site created', '本站创建', '本站創建') }}</dt><dd><time v-if="entry.created" :datetime="entry.created.timestamp">{{ entry.created.date }}</time><span v-else>{{ t('Unknown', '未知', '未知') }}</span></dd></div>
+        <div><dt>{{ t('Updated', '更新', '更新') }}</dt><dd><time v-if="entry.updated" :datetime="entry.updated.timestamp">{{ entry.updated.date }}</time><span v-else>{{ t('Unknown', '未知', '未知') }}</span></dd></div>
       </dl>
       </div>
     </li>

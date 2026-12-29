@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import { computed, inject } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { collections } from '../../book.mjs'
@@ -14,7 +17,7 @@ const entries = computed(() => {
   const en = lang.value.startsWith('en')
   const configured = theme.value.sidebar
   const sidebar = Array.isArray(configured) ? configured : (configured?.[en ? '/en/' : '/'] ?? [])
-  return groupTopCategories(sidebar, (en ? englishCollections : collections).map(c => c.title), en ? 'Article categories' : '文章分类')
+  return groupTopCategories(sidebar, (en ? englishCollections : collections).map(c => uiLabel(uiLocale.value,c.title)), t('Article categories', '文章分类', '文章分類'))
 })
 const closeScreen = inject<() => void>('close-screen', () => {})
 function choose(event: MouseEvent) {
@@ -25,7 +28,7 @@ function choose(event: MouseEvent) {
 </script>
 
 <template>
-  <nav class="reading-directory" :class="{ nested }" :aria-label="nested ? undefined : (lang.startsWith('en') ? 'Article directory' : '文章目录')" :key="route.path">
+  <nav class="reading-directory" :class="{ nested }" :aria-label="nested ? undefined : (t('Article directory', '文章目录', '文章目錄'))" :key="route.path">
     <template v-for="entry in entries" :key="entry.text">
       <details v-if="entry.items?.length" class="directory-group">
         <summary>{{ entry.text }}</summary>

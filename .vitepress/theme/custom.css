@@ -137,6 +137,15 @@
 .article-original-label { color: var(--vp-c-text-3); font-size: 0.8em; }
 @media (max-width: 640px) { .language-pref { margin-right: 4px; } .language-unavailable { display: none; } }
 
+
+.language-pref { margin: 0 0 1rem; gap: 6px; }
+.language-pref button { min-width:44px; min-height:44px; }
+.edition-label {color:var(--vp-c-text-2); font-size:.78rem}
+/* VitePress layout:page has its own slot, separate from doc and home. */
+.reader-page-edition { width: min(1184px, 100%); margin: 0 auto; padding: 12px 24px 0; }
+.reader-page-edition .language-pref { margin-bottom: 0; }
+@media (max-width: 640px) { .reader-page-edition { padding-inline: 16px; } }
+
 /* Static diagrams remain legible in print, without JS, and in dark mode. */
 .article-architecture-figure { margin: 22px 0 30px; padding: 14px; border: 1px solid var(--vp-c-border); border-radius: 14px; background: #fbfcfa; }
 .article-architecture-figure img { display: block; width: 100%; height: auto; max-height: 650px; object-fit: contain; }

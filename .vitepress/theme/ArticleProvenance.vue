@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 import { articleBreadcrumbs, editorialMetadata } from '../../seo-content.mjs'
@@ -12,19 +15,19 @@ const metadata = computed(() => breadcrumbs.value.length ? editorialMetadata(fro
 
 <template>
   <div v-if="breadcrumbs.length" class="article-provenance">
-    <nav class="article-breadcrumbs" :aria-label="english ? 'Breadcrumb' : '面包屑导航'">
+    <nav class="article-breadcrumbs" :aria-label="t('Breadcrumb', '面包屑导航', '麵包屑導航')">
       <ol>
         <li v-for="(item, index) in breadcrumbs" :key="item.url">
           <span v-if="index" class="article-breadcrumbs__separator" aria-hidden="true">/</span>
           <span v-if="index === breadcrumbs.length - 1" aria-current="page">{{ item.name }}</span>
-          <a v-else :href="item.url">{{ item.name }}</a>
+          <a v-else :href="item.url">{{ uiLabel(uiLocale,item.name) }}</a>
         </li>
       </ol>
     </nav>
     <div v-if="metadata.author || metadata.datePublished || metadata.dateModified" class="article-byline">
-      <span v-if="metadata.author" class="article-byline__author">{{ english ? 'Author: ' : '作者：' }}<a :href="metadata.author.url" rel="author">{{ metadata.author.name }}</a></span>
-      <span v-if="metadata.datePublished" class="article-byline__published">{{ english ? 'Published: ' : '发布于：' }}<time :datetime="metadata.datePublished">{{ metadata.datePublished }}</time></span>
-      <span v-if="metadata.dateModified" class="article-byline__modified">{{ english ? 'Updated: ' : '更新于：' }}<time :datetime="metadata.dateModified">{{ metadata.dateModified }}</time></span>
+      <span v-if="metadata.author" class="article-byline__author">{{ t('Author: ', '作者：', '作者：') }}<a :href="metadata.author.url" rel="author">{{ metadata.author.name }}</a></span>
+      <span v-if="metadata.datePublished" class="article-byline__published">{{ t('Published: ', '发布于：', '發佈於：') }}<time :datetime="metadata.datePublished">{{ metadata.datePublished }}</time></span>
+      <span v-if="metadata.dateModified" class="article-byline__modified">{{ t('Updated: ', '更新于：', '更新於：') }}<time :datetime="metadata.dateModified">{{ metadata.dateModified }}</time></span>
     </div>
   </div>
 </template>

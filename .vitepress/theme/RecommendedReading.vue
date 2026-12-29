@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { recommendedReading } from '../../recommended-reading.mjs'
@@ -12,20 +14,18 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.art
 <template>
   <div class="recommended-reader">
     <header class="recommended-header">
-      <p class="recommended-kicker">{{ english ? 'EDITOR’S READING LIST' : '编辑精选 · 阅读路线' }}</p>
-      <h1>{{ english ? 'Recommended reading' : '必读推荐' }}</h1>
-      <p class="recommended-intro">{{ english
-        ? 'If you only have time for a handful of articles, start here. These selections connect the core engineering questions behind a reliable research agent: how it works, continues, produces evidence, and improves.'
-        : '如果只能读少量文章，建议从这里开始。这份精选串起值得反复思考的工程问题：Agent 怎样运行、接续工作、形成可信结论，以及怎样证明它真的变好了。' }}</p>
+      <p class="recommended-kicker">{{ t('EDITOR’S READING LIST', '编辑精选 · 阅读路线', '編輯精選 · 閱讀路線') }}</p>
+      <h1>{{ t('Recommended reading', '必读推荐', '必讀推薦') }}</h1>
+      <p class="recommended-intro">{{ t('If you only have time for a handful of articles, start here. These selections connect the core engineering questions behind a reliable research agent: how it works, continues, produces evidence, and improves.', '如果只能读少量文章，建议从这里开始。这份精选串起值得反复思考的工程问题：Agent 怎样运行、接续工作、形成可信结论，以及怎样证明它真的变好了。', '如果只能讀少量文章，建議從這裡開始。這份精選串起值得反覆思考的工程問題：Agent 怎樣運行、接續工作、形成可信結論，以及怎樣證明它真的變好了。') }}</p>
       <div class="recommended-summary">
-        <span>{{ count }} {{ english ? 'selected articles' : '篇精选' }} · {{ groups.length }} {{ english ? 'reading themes' : '个阅读主题' }}</span>
-        <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ english ? 'Browse all articles' : '查看全部文章' }} <span aria-hidden="true">→</span></a>
+        <span>{{ count }} {{ t('selected articles', '篇精选', '篇精選') }} · {{ groups.length }} {{ t('reading themes', '个阅读主题', '個閱讀主題') }}</span>
+        <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ t('Browse all articles', '查看全部文章', '查看全部文章') }} <span aria-hidden="true">→</span></a>
       </div>
     </header>
-    <nav class="recommended-jump" :aria-label="english ? 'Reading themes' : '阅读主题'">
+    <nav class="recommended-jump" :aria-label="t('Reading themes', '阅读主题', '閱讀主題')">
       <a v-for="(group, index) in groups" :key="group.id" :href="'#' + group.id"><span aria-hidden="true">0{{ index + 1 }}</span>{{ group.title }}</a>
     </nav>
-    <p class="recommended-hint">{{ english ? 'Follow the sequence for a complete path, or choose the theme relevant to your current work.' : '可按顺序阅读，也可以直接选择当前最关心的主题。' }}</p>
+    <p class="recommended-hint">{{ t('Follow the sequence for a complete path, or choose the theme relevant to your current work.', '可按顺序阅读，也可以直接选择当前最关心的主题。', '可按順序閱讀，也可以直接選擇當前最關心的主題。') }}</p>
     <section v-for="group in groups" :key="group.id" :id="group.id" class="recommended-group" :aria-labelledby="group.id + '-heading'">
       <div class="recommended-group-heading">
         <h2 :id="group.id + '-heading'">{{ group.title }}</h2>
@@ -45,8 +45,8 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.art
       </ol>
     </section>
     <footer class="recommended-footer">
-      <p>{{ english ? 'The full library also includes module deep dives, development practices, and deployment and operations.' : '完整文库还保留模块机制、研发工程与部署运维等专题，适合按具体问题深入阅读。' }}</p>
-      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ english ? 'Explore the full library' : '探索完整文库' }} <span aria-hidden="true">→</span></a>
+      <p>{{ t('The full library also includes module deep dives, development practices, and deployment and operations.', '完整文库还保留模块机制、研发工程与部署运维等专题，适合按具体问题深入阅读。', '完整文庫還保留模組機制、研發工程與部署運維等專題，適合按具體問題深入閱讀。') }}</p>
+      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ t('Explore the full library', '探索完整文库', '探索完整文庫') }} <span aria-hidden="true">→</span></a>
     </footer>
   </div>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { onMounted, ref } from 'vue'
 import { withBase, useData } from 'vitepress'
 import { englishArticleSlugs, historicalEnglishArticleSlugs } from '../../book.en.mjs'
@@ -17,6 +19,6 @@ onMounted(() => {
 
 <template>
   <a v-if="last" class="resume-reading" :href="withBase((lang.startsWith('en') && (englishArticleSlugs.includes(last.slug) || historicalEnglishArticleSlugs.includes(last.slug)) ? '/en' : '') + '/articles/' + last.slug)">
-    <span>↗ {{ lang.startsWith('en') ? 'Last read' : '上次读到' }}</span> <strong>{{ last.title }}</strong> <span>{{ lang.startsWith('en') ? 'Continue →' : '继续阅读 →' }}</span>
+    <span>↗ {{ t('Last read', '上次读到', '上次讀到') }}</span> <strong>{{ last.title }}</strong> <span>{{ t('Continue →', '继续阅读 →', '繼續閱讀 →') }}</span>
   </a>
 </template>

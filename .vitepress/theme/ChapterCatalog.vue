@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import CatalogArticleCards from './CatalogArticleCards.vue'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { data as descriptionData } from './article-descriptions.data'
@@ -93,63 +96,63 @@ onUnmounted(() => { if (mounted) window.removeEventListener('popstate', restoreL
 <template>
   <div class="reader-catalog" :class="{ 'reader-catalog--index': canSort }">
   <header v-if="canSort" class="catalog-page-heading">
-    <h1 :id="isEnglish ? 'article-catalog' : '全部文章'">{{ isEnglish ? 'Article Catalog' : '全部文章' }}</h1>
-    <div class="catalog-heading-summary"><span>{{ isEnglish ? 'ARTICLE CATALOG' : '文章目录' }}</span><strong>{{ primaryCategoryCount }} {{ isEnglish ? 'categories' : '大类' }} · {{ view.articleCount }} {{ isEnglish ? 'articles' : '篇文章' }}</strong></div>
+    <h1 :id="isEnglish ? 'article-catalog' : '全部文章'">{{ t('Article Catalog', '全部文章', '全部文章') }}</h1>
+    <div class="catalog-heading-summary"><span>{{ t('ARTICLE CATALOG', '文章目录', '文章目錄') }}</span><strong>{{ primaryCategoryCount }} {{ t('categories', '大类', '大類') }} · {{ view.articleCount }} {{ t('articles', '篇文章', '篇文章') }}</strong></div>
   </header>
   <div v-else class="catalog-headline">
-    <span>{{ category ? (isEnglish ? 'IN THIS CATEGORY' : '本类文章') : (isEnglish ? 'ARTICLE CATALOG' : '文章目录') }}</span>
-    <strong><template v-if="!category">{{ primaryCategoryCount }} {{ isEnglish ? 'categories' : '大类' }} · </template>{{ view.articleCount }} {{ isEnglish ? 'articles' : '篇文章' }}</strong>
+    <span>{{ category ? (t('IN THIS CATEGORY', '本类文章', '本類文章')) : (t('ARTICLE CATALOG', '文章目录', '文章目錄')) }}</span>
+    <strong><template v-if="!category">{{ primaryCategoryCount }} {{ t('categories', '大类', '大類') }} · </template>{{ view.articleCount }} {{ t('articles', '篇文章', '篇文章') }}</strong>
   </div>
-  <p v-if="category" class="catalog-history-note">{{ isEnglish ? 'Counts include articles in this category only; related reading is listed separately.' : '篇数仅计本类文章，关联阅读另列，不重复计数。' }}</p>
+  <p v-if="category" class="catalog-history-note">{{ t('Counts include articles in this category only; related reading is listed separately.', '篇数仅计本类文章，关联阅读另列，不重复计数。', '篇數僅計本類文章，關聯閱讀另列，不重複計數。') }}</p>
   <div v-if="canSort" class="catalog-intro"><slot name="intro" /></div>
   <div :class="canSort ? 'catalog-toolbar' : 'catalog-filters'">
-  <div class="catalog-tag-filter" :aria-label="isEnglish ? 'Filter by article tags; match all selected' : '按文章标签筛选，同时满足所选标签'">
-    <span>{{ canSort ? (isEnglish ? 'Tags' : '标签') : (isEnglish ? 'Tags · match all selected' : '标签 · 同时满足所选标签') }}</span>
-    <button v-for="tag in tagData.definitions" :key="tag.id" type="button" :aria-pressed="selectedTags.includes(tag.id)" @click="toggleTag(tag.id)">{{ isEnglish ? tag.en : tag.zh }}</button>
-    <button v-if="canSort || selectedTags.length" class="catalog-clear" type="button" :aria-label="isEnglish ? 'Clear filters' : '清除筛选'" :aria-disabled="canSort && !selectedTags.length ? true : undefined" @click="clearTags"><span v-if="canSort" aria-hidden="true">×</span><template v-else>{{ isEnglish ? 'Clear filters' : '清除筛选' }}</template></button>
+  <div class="catalog-tag-filter" :aria-label="t('Filter by article tags; match all selected', '按文章标签筛选，同时满足所选标签', '按文章標籤篩選，同時滿足所選標籤')">
+    <span>{{ canSort ? (t('Tags', '标签', '標籤')) : (t('Tags · match all selected', '标签 · 同时满足所选标签', '標籤 · 同時滿足所選標籤')) }}</span>
+    <button v-for="tag in tagData.definitions" :key="tag.id" type="button" :aria-pressed="selectedTags.includes(tag.id)" @click="toggleTag(tag.id)">{{ uiLabel(uiLocale, tag.zh) }}</button>
+    <button v-if="canSort || selectedTags.length" class="catalog-clear" type="button" :aria-label="t('Clear filters', '清除筛选', '清除篩選')" :aria-disabled="canSort && !selectedTags.length ? true : undefined" @click="clearTags"><span v-if="canSort" aria-hidden="true">×</span><template v-else>{{ t('Clear filters', '清除筛选', '清除篩選') }}</template></button>
   </div>
   <div v-if="canSort" class="catalog-sort">
-    <label for="catalog-sort-order">{{ isEnglish ? 'Sort' : '排序' }}</label>
+    <label for="catalog-sort-order">{{ t('Sort', '排序', '排序') }}</label>
     <div class="catalog-select-shell">
     <select id="catalog-sort-order" :value="sortOrder" @change="changeSort" aria-describedby="catalog-date-note">
-      <option value="category" :selected="sortOrder === 'category'">{{ isEnglish ? 'Catalogue order' : '目录顺序' }}</option>
-      <option value="created-desc" :selected="sortOrder === 'created-desc'">{{ isEnglish ? 'Created: newest first' : '创建时间：从新到旧' }}</option>
-      <option value="created-asc" :selected="sortOrder === 'created-asc'">{{ isEnglish ? 'Created: oldest first' : '创建时间：从旧到新' }}</option>
-      <option value="updated-desc" :selected="sortOrder === 'updated-desc'">{{ isEnglish ? 'Updated: newest first' : '更新时间：从新到旧' }}</option>
-      <option value="updated-asc" :selected="sortOrder === 'updated-asc'">{{ isEnglish ? 'Updated: oldest first' : '更新时间：从旧到新' }}</option>
+      <option value="category" :selected="sortOrder === 'category'">{{ t('Catalogue order', '目录顺序', '目錄順序') }}</option>
+      <option value="created-desc" :selected="sortOrder === 'created-desc'">{{ t('Created: newest first', '创建时间：从新到旧', '創建時間：從新到舊') }}</option>
+      <option value="created-asc" :selected="sortOrder === 'created-asc'">{{ t('Created: oldest first', '创建时间：从旧到新', '創建時間：從舊到新') }}</option>
+      <option value="updated-desc" :selected="sortOrder === 'updated-desc'">{{ t('Updated: newest first', '更新时间：从新到旧', '更新時間：從新到舊') }}</option>
+      <option value="updated-asc" :selected="sortOrder === 'updated-asc'">{{ t('Updated: oldest first', '更新时间：从旧到新', '更新時間：從舊到新') }}</option>
     </select>
     </div>
     <details class="catalog-help">
-      <summary :aria-label="isEnglish ? 'About filters and article dates' : '标签与文章日期说明'"><span aria-hidden="true">?</span></summary>
+      <summary :aria-label="t('About filters and article dates', '标签与文章日期说明', '標籤與文章日期說明')"><span aria-hidden="true">?</span></summary>
       <div class="catalog-help-content">
-        <p>{{ isEnglish ? 'Articles must match all selected tags. Changing tags or order returns to page 1.' : '文章同时满足所有已选标签；更改标签或排序后回到第1页。' }}</p>
-        <p id="catalog-date-note">{{ isEnglish ? 'Created means this language edition’s first recorded version on the site’s main branch, following Git-recognized renames—not the original writing date. Updated follows visible content changes. Dates: UTC+8; unknown dates sort last.' : '创建指本站当前语言版本首次进入主线的记录（追溯 Git 识别的重命名），不是原稿创作日期；更新按可见内容变化计算。日期为北京时间，缺失日期始终排在末尾。' }}</p>
+        <p>{{ t('Articles must match all selected tags. Changing tags or order returns to page 1.', '文章同时满足所有已选标签；更改标签或排序后回到第1页。', '文章同時滿足所有已選標籤；更改標籤或排序後回到第1頁。') }}</p>
+        <p id="catalog-date-note">{{ t('Created means this language edition’s first recorded version on the site’s main branch, following Git-recognized renames—not the original writing date. Updated follows visible content changes. Dates: UTC+8; unknown dates sort last.', '创建指本站当前语言版本首次进入主线的记录（追溯 Git 识别的重命名），不是原稿创作日期；更新按可见内容变化计算。日期为北京时间，缺失日期始终排在末尾。', '創建指本站當前語言版本首次進入主線的記錄（追溯 Git 識別的重命名），不是原稿創作日期；更新按可見內容變化計算。日期為北京時間，缺失日期始終排在末尾。') }}</p>
       </div>
     </details>
   </div>
   </div>
-  <p v-if="canSort && !chronologyData.available" class="catalog-history-note" role="status">{{ isEnglish ? 'Reliable source history is unavailable; dates remain unknown and the original article order is preserved.' : '暂无法读取可靠的源码历史；日期保留未知，文章按原目录顺序展示。' }}</p>
+  <p v-if="canSort && !chronologyData.available" class="catalog-history-note" role="status">{{ t('Reliable source history is unavailable; dates remain unknown and the original article order is preserved.', '暂无法读取可靠的源码历史；日期保留未知，文章按原目录顺序展示。', '暫無法讀取可靠的源碼歷史；日期保留未知，文章按原目錄順序展示。') }}</p>
   <div v-if="canSort" class="catalog-page-summary">
-    <p role="status" aria-live="polite" aria-atomic="true">{{ isEnglish ? `Showing ${pagination.start}–${pagination.end} of ${pagination.total} articles` : `显示 ${pagination.start}–${pagination.end} 篇，共 ${pagination.total} 篇` }}<template v-if="pagination.pageCount"> · {{ isEnglish ? `Page ${pagination.page} of ${pagination.pageCount}` : `第 ${pagination.page} / ${pagination.pageCount} 页` }}</template></p>
-    <a href="#catalog-results" @click="focusResults">{{ isEnglish ? 'Go to results' : '查看文章' }} ↓</a>
+    <p role="status" aria-live="polite" aria-atomic="true">{{ t(`Showing ${pagination.start}–${pagination.end} of ${pagination.total} articles`, `显示 ${pagination.start}–${pagination.end} 篇，共 ${pagination.total} 篇`, `顯示 ${pagination.start}–${pagination.end} 篇，共 ${pagination.total} 篇`) }}<template v-if="pagination.pageCount"> · {{ t(`Page ${pagination.page} of ${pagination.pageCount}`, `第 ${pagination.page} / ${pagination.pageCount} 页`, `第 ${pagination.page} / ${pagination.pageCount} 頁`) }}</template></p>
+    <a href="#catalog-results" @click="focusResults">{{ t('Go to results', '查看文章', '查看文章') }} ↓</a>
   </div>
-  <div ref="resultsRegion" :id="canSort ? 'catalog-results' : undefined" :role="canSort ? 'region' : undefined" :tabindex="canSort ? -1 : undefined" :aria-label="canSort ? (isEnglish ? 'Article results' : '文章结果') : undefined">
-  <p v-if="!selectedCollections.length" role="status">{{ isEnglish ? 'No articles match these tags. Clear a filter to see more.' : '暂无同时符合这些标签的文章，可取消部分筛选。' }}</p>
-  <CatalogArticleCards v-if="canSort && pagination.items.length" :entries="pagination.items" :label="isChronological ? (isEnglish ? 'Articles in date order' : '按日期排序的文章') : isGuidedOrder ? (isEnglish ? 'Articles in guided reading order' : '按入门路线排列的文章') : (isEnglish ? 'Articles in catalogue order' : '按目录顺序排列的文章')" />
+  <div ref="resultsRegion" :id="canSort ? 'catalog-results' : undefined" :role="canSort ? 'region' : undefined" :tabindex="canSort ? -1 : undefined" :aria-label="canSort ? (t('Article results', '文章结果', '文章結果')) : undefined">
+  <p v-if="!selectedCollections.length" role="status">{{ t('No articles match these tags. Clear a filter to see more.', '暂无同时符合这些标签的文章，可取消部分筛选。', '暫無同時符合這些標籤的文章，可取消部分篩選。') }}</p>
+  <CatalogArticleCards v-if="canSort && pagination.items.length" :entries="pagination.items" :label="isChronological ? (t('Articles in date order', '按日期排序的文章', '按日期排序的文章')) : isGuidedOrder ? (t('Articles in guided reading order', '按入门路线排列的文章', '按入門路線排列的文章')) : (t('Articles in catalogue order', '按目录顺序排列的文章', '按目錄順序排列的文章'))" />
   <template v-if="!canSort">
   <section v-for="(collection, collectionIndex) in selectedCollections" :key="collection.id" class="collection-block">
     <div v-if="!category" class="collection-header">
       <div>
         <div class="collection-label">{{ collection.label }}</div>
         <h2>
-          <a :href="withBase(categoryFor(collection.id))" :aria-label="(isEnglish ? 'Read ' : '阅读') + collection.title">
-            {{ String(collectionIndex + 1).padStart(2, '0') }} / {{ collection.title }}
+          <a :href="withBase(categoryFor(collection.id))" :aria-label="(t('Read ', '阅读', '閱讀')) + collection.title">
+            {{ String(collectionIndex + 1).padStart(2, '0') }} / {{ uiLabel(uiLocale, collection.title) }}
           </a>
         </h2>
-        <p>{{ collection.subtitle }}</p>
+        <p>{{ uiLabel(uiLocale, collection.subtitle) }}</p>
       </div>
       <a class="collection-all" :href="withBase(categoryFor(collection.id))">
-        {{ collection.chapters.reduce((n, chapter) => n + chapter.items.length, 0) }} {{ isEnglish ? 'articles' : '篇全文' }} →
+        {{ collection.chapters.reduce((n, chapter) => n + chapter.items.length, 0) }} {{ t('articles', '篇全文', '篇全文') }} →
       </a>
     </div>
     <div class="chapter-grid">
@@ -157,39 +160,39 @@ onUnmounted(() => { if (mounted) window.removeEventListener('popstate', restoreL
         <div class="chapter-index">
           {{ String(chapterIndex + 1).padStart(2, '0') }} / {{ String(collection.chapters.length).padStart(2, '0') }}
         </div>
-        <component :is="category ? 'h2' : 'h3'" class="chapter-title">{{ chapter.title }}</component>
-        <p>{{ chapter.desc }}</p>
+        <component :is="category ? 'h2' : 'h3'" class="chapter-title">{{ uiLabel(uiLocale, chapter.title) }}</component>
+        <p>{{ uiLabel(uiLocale, chapter.desc) }}</p>
         <ol v-if="chapter.items.length">
           <li v-for="([slug, label]) in (compact ? chapter.items.slice(0, 3) : chapter.items)" :key="slug" :data-article="canSort ? slug : undefined">
-            <a :href="withBase(pathFor(slug))">{{ label }} <span v-if="isEnglish && !pathFor(slug).startsWith('/en/')" class="article-original-label">(Chinese original)</span> <span aria-hidden="true">↗</span></a>
+            <a :href="withBase(pathFor(slug))">{{ label }} <span v-if="isEnglish && !pathFor(slug).startsWith('/en/')" class="article-original-label">({{ t('Chinese original','中文原文','中文原文') }})</span> <span aria-hidden="true">↗</span></a>
           </li>
         </ol>
         <div v-if="chapter.related?.length && (!compact || chapter.items.length < 3)" class="chapter-related">
-          <p class="chapter-related-label">{{ isEnglish ? 'Related reading · canonical entry elsewhere' : '关联阅读 · 主目录收录在别处' }}</p>
+          <p class="chapter-related-label">{{ t('Related reading · canonical entry elsewhere', '关联阅读 · 主目录收录在别处', '關聯閱讀 · 主目錄收錄在別處') }}</p>
           <ol>
             <li v-for="([slug, label]) in (compact ? chapter.related.slice(0, Math.max(0, 3 - chapter.items.length)) : chapter.related)" :key="slug">
-              <a :href="withBase(pathFor(slug))">{{ label }} <span v-if="isEnglish && !pathFor(slug).startsWith('/en/')" class="article-original-label">(Chinese original)</span> <span aria-hidden="true">↗</span></a>
+              <a :href="withBase(pathFor(slug))">{{ label }} <span v-if="isEnglish && !pathFor(slug).startsWith('/en/')" class="article-original-label">({{ t('Chinese original','中文原文','中文原文') }})</span> <span aria-hidden="true">↗</span></a>
             </li>
           </ol>
         </div>
         <a v-if="compact && chapter.items.length + (chapter.related?.length || 0) > 3" class="chapter-more" :href="withBase(categoryFor(collection.id))">
-          {{ isEnglish ? 'More articles →' : '查看本类其余文章 →' }}
+          {{ t('More articles →', '查看本类其余文章 →', '查看本類其餘文章 →') }}
         </a>
       </section>
     </div>
   </section>
   </template>
   </div>
-  <nav v-if="canSort && pagination.pageCount > 1" class="catalog-pagination" :aria-label="isEnglish ? 'Article catalogue pages' : '文章目录分页'">
-    <button type="button" :disabled="pagination.page === 1" aria-controls="catalog-results" @click="goToPage(pagination.page - 1)">{{ isEnglish ? 'Previous' : '上一页' }}</button>
+  <nav v-if="canSort && pagination.pageCount > 1" class="catalog-pagination" :aria-label="t('Article catalogue pages', '文章目录分页', '文章目錄分頁')">
+    <button type="button" :disabled="pagination.page === 1" aria-controls="catalog-results" @click="goToPage(pagination.page - 1)">{{ t('Previous', '上一页', '上一頁') }}</button>
     <div class="catalog-page-numbers">
-      <button v-for="number in pageNumbers" :key="number" type="button" :aria-current="pagination.page === number ? 'page' : undefined" :aria-label="isEnglish ? `Page ${number}` : `第 ${number} 页`" aria-controls="catalog-results" @click="goToPage(number)">{{ number }}</button>
+      <button v-for="number in pageNumbers" :key="number" type="button" :aria-current="pagination.page === number ? 'page' : undefined" :aria-label="t(`Page ${number}`, `第 ${number} 页`, `第 ${number} 頁`)" aria-controls="catalog-results" @click="goToPage(number)">{{ number }}</button>
     </div>
-    <button type="button" :disabled="pagination.page === pagination.pageCount" aria-controls="catalog-results" @click="goToPage(pagination.page + 1)">{{ isEnglish ? 'Next' : '下一页' }}</button>
+    <button type="button" :disabled="pagination.page === pagination.pageCount" aria-controls="catalog-results" @click="goToPage(pagination.page + 1)">{{ t('Next', '下一页', '下一頁') }}</button>
   </nav>
   <details v-if="canSort && allEntries.length" class="catalog-all-links">
-    <summary>{{ isEnglish ? `All ${allEntries.length} matching article links` : `全部 ${allEntries.length} 篇匹配文章链接` }}</summary>
-    <ul><li v-for="entry in allEntries" :key="entry.slug"><a :href="withBase(pathFor(entry.slug))">{{ entry.title }} <span v-if="isEnglish && !pathFor(entry.slug).startsWith('/en/')" class="article-original-label">(Chinese original)</span></a></li></ul>
+    <summary>{{ t(`All ${allEntries.length} matching article links`, `全部 ${allEntries.length} 篇匹配文章链接`, `全部 ${allEntries.length} 篇匹配文章連結`) }}</summary>
+    <ul><li v-for="entry in allEntries" :key="entry.slug"><a :href="withBase(pathFor(entry.slug))">{{ entry.title }} <span v-if="isEnglish && !pathFor(entry.slug).startsWith('/en/')" class="article-original-label">({{ t('Chinese original','中文原文','中文原文') }})</span></a></li></ul>
   </details>
   <div v-if="canSort" class="catalog-footnote"><slot name="footer" /></div>
   </div>

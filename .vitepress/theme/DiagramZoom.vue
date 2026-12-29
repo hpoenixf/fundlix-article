@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 
@@ -31,7 +33,7 @@ function fit() {
 async function open(image: HTMLImageElement, button: HTMLElement) {
   if (!dialog.value || opened.value) return
   source.value = image.currentSrc || image.src
-  label.value = image.alt || (english.value ? 'Article diagram' : '文章图表')
+  label.value = image.alt || (t('Article diagram', '文章图表', '文章圖表'))
   trigger = button
   previousOverflow = document.documentElement.style.overflow
   document.documentElement.style.overflow = 'hidden'
@@ -67,7 +69,7 @@ async function enhance() {
     if (!existing) {
       button.className = 'diagram-zoom-trigger'
       button.setAttribute('type', 'button')
-      button.textContent = english.value ? 'Enlarge diagram' : '放大查看图表'
+      button.textContent = t('Enlarge diagram', '放大查看图表', '放大查看圖表')
       ;(link || image).insertAdjacentElement('afterend', button)
       removeDecorations.push(() => button.remove())
     }
@@ -104,20 +106,20 @@ onBeforeUnmount(() => { observer?.disconnect(); close(); clearDecorations() })
   <Teleport v-if="mounted" to="body">
     <dialog ref="dialog" class="diagram-zoom-dialog" :aria-label="label" @cancel.prevent="close" @close="cleanup">
       <header class="diagram-zoom-toolbar">
-        <strong>{{ english ? 'Diagram detail' : '图表细节' }}</strong>
+        <strong>{{ t('Diagram detail', '图表细节', '圖表細節') }}</strong>
         <div class="diagram-zoom-controls">
-          <button type="button" :aria-label="english ? 'Zoom out' : '缩小'" :disabled="scale <= 0.25" @click="zoom(0.8)">−</button>
+          <button type="button" :aria-label="t('Zoom out', '缩小', '縮小')" :disabled="scale <= 0.25" @click="zoom(0.8)">−</button>
           <output aria-live="polite">{{ Math.round(scale * 100) }}%</output>
-          <button type="button" :aria-label="english ? 'Zoom in' : '放大'" :disabled="scale >= 8" @click="zoom(1.25)">+</button>
-          <button type="button" @click="fit">{{ english ? 'Fit screen' : '适应屏幕' }}</button>
-          <a :href="source" target="_blank" rel="noopener noreferrer">{{ english ? 'Open original' : '打开原图' }}</a>
-          <button type="button" autofocus @click="close">{{ english ? 'Close' : '关闭' }} ×</button>
+          <button type="button" :aria-label="t('Zoom in', '放大', '放大')" :disabled="scale >= 8" @click="zoom(1.25)">+</button>
+          <button type="button" @click="fit">{{ t('Fit screen', '适应屏幕', '適應屏幕') }}</button>
+          <a :href="source" target="_blank" rel="noopener noreferrer">{{ t('Open original', '打开原图', '打開原圖') }}</a>
+          <button type="button" autofocus @click="close">{{ t('Close', '关闭', '關閉') }} ×</button>
         </div>
       </header>
-      <div ref="stage" class="diagram-zoom-stage" tabindex="0" :aria-label="english ? 'Scroll enlarged diagram' : '滚动查看放大的图表'">
+      <div ref="stage" class="diagram-zoom-stage" tabindex="0" :aria-label="t('Scroll enlarged diagram', '滚动查看放大的图表', '滾動查看放大的圖表')">
         <img v-if="opened" ref="picture" :src="source" :alt="label" :style="{ width: `${fittedWidth * scale}px` }" @load="fit" />
       </div>
-      <p class="diagram-zoom-hint">{{ english ? 'Zoom, then scroll horizontally or vertically. Escape closes and returns focus.' : '放大后可横向、纵向滚动查看；Esc 关闭并返回原位置。' }}</p>
+      <p class="diagram-zoom-hint">{{ t('Zoom, then scroll horizontally or vertically. Escape closes and returns focus.', '放大后可横向、纵向滚动查看；Esc 关闭并返回原位置。', '放大後可橫向、縱向滾動查看；Esc 關閉並返回原位置。') }}</p>
     </dialog>
   </Teleport>
 </template>

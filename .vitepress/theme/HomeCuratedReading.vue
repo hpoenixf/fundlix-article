@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { featuredReading } from '../../home-curated-reading.mjs'
@@ -12,10 +14,10 @@ const articles = computed(() => featuredReading(english.value ? 'en' : 'zh'))
   <section class="curated-reading" aria-labelledby="curated-reading-heading">
     <div class="curated-heading">
       <div>
-        <h2 id="curated-reading-heading">{{ english ? 'Start with these six' : '先读这六篇' }}</h2>
-        <p>{{ english ? 'A focused route through agent fundamentals, recovery, evaluation, data, and delivery.' : '从入门到工程落地：六个问题，读懂 Agent 的能力、可靠性与真实交付。' }}</p>
+        <h2 id="curated-reading-heading">{{ t('Start with these six', '先读这六篇', '先讀這六篇') }}</h2>
+        <p>{{ t('A focused route through agent fundamentals, recovery, evaluation, data, and delivery.', '从入门到工程落地：六个问题，读懂 Agent 的能力、可靠性与真实交付。', '從入門到工程落地：六個問題，讀懂 Agent 的能力、可靠性與真實交付。') }}</p>
       </div>
-      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ english ? 'Reference library →' : '完整参考文库 →' }}</a>
+      <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ t('Reference library →', '完整参考文库 →', '完整參考文庫 →') }}</a>
     </div>
     <ol class="curated-list">
       <li v-for="article in articles" :key="article.slug">

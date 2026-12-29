@@ -1,4 +1,7 @@
 <script setup>
+import { useUi } from './use-ui'
+const { t, uiLocale } = useUi()
+import { uiLabel } from './ui-theme.mjs'
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { learningPathNavigation } from './learning-path-nav.mjs'
@@ -8,25 +11,25 @@ const navigation = computed(() => learningPathNavigation(page.value.relativePath
 </script>
 
 <template>
-  <nav v-if="navigation" class="learning-path-nav" :aria-label="navigation.english ? 'Learning path' : '学习路线'">
-    <p class="learning-path-heading">{{ navigation.english ? 'READING PATH' : '学习路线' }}</p>
+  <nav v-if="navigation" class="learning-path-nav" :lang="uiLocale === 'zh' ? 'zh-CN' : uiLocale" :aria-label="t('Learning path', '学习路线', '學習路線')">
+    <p class="learning-path-heading">{{ t('READING PATH', '学习路线', '學習路線') }}</p>
     <ol class="learning-path-steps">
       <li v-for="step in navigation.steps" :key="step.slug">
         <span v-if="step.current" class="learning-path-step is-current" aria-current="page">
           <span class="learning-path-number" aria-hidden="true">{{ step.number }}</span>
-          <span>{{ step.label }}<small>{{ navigation.english ? 'Current' : '当前' }}</small></span>
+          <span>{{ uiLabel(uiLocale,step.label) }}<small>{{ t('Current', '当前', '當前') }}</small></span>
         </span>
         <a v-else class="learning-path-step" :href="withBase(step.href)">
           <span class="learning-path-number" aria-hidden="true">{{ step.number }}</span>
-          <span>{{ step.label }}</span>
+          <span>{{ uiLabel(uiLocale,step.label) }}</span>
         </a>
       </li>
     </ol>
     <p v-if="navigation.next" class="learning-path-next">
-      {{ navigation.english ? 'Recommended next:' : '建议下一站：' }}
-      <a :href="withBase(navigation.next.href)">{{ navigation.next.label }} <span aria-hidden="true">→</span></a>
+      {{ t('Recommended next:', '建议下一站：', '建議下一站：') }}
+      <a :href="withBase(navigation.next.href)">{{ uiLabel(uiLocale,navigation.next.label) }} <span aria-hidden="true">→</span></a>
     </p>
-    <p v-else class="learning-path-next">{{ navigation.english ? 'All reading steps remain available above.' : '已到全景，可从上方返回任意一站。' }}</p>
+    <p v-else class="learning-path-next">{{ t('All reading steps remain available above.', '已到全景，可从上方返回任意一站。', '已到全景，可從上方返回任意一站。') }}</p>
   </nav>
 </template>
 

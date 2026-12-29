@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { collections } from '../../book.mjs'
@@ -14,12 +16,12 @@ const count = computed(() => catalogView(english.value ? englishCollections : co
 <template>
   <div class="home-catalog-action">
     <a :href="withBase(english ? '/en/catalog' : '/catalog')">
-      <span>{{ english ? 'View all articles' : '查看全部文章' }}</span>
-      <span class="home-catalog-action__count">{{ english ? `${count} articles` : `${count} 篇` }}</span>
+      <span>{{ t('View all articles', '查看全部文章', '查看全部文章') }}</span>
+      <span class="home-catalog-action__count">{{ t(`${count} articles`, `${count} 篇`, `${count} 篇`) }}</span>
       <span aria-hidden="true">→</span>
     </a>
     <a class="home-catalog-action__recommended" :href="withBase(english ? '/en/recommended' : '/recommended')">
-      <span>{{ english ? 'Recommended reading' : '必读推荐' }}</span>
+      <span>{{ t('Recommended reading', '必读推荐', '必讀推薦') }}</span>
       <span aria-hidden="true">→</span>
     </a>
   </div>

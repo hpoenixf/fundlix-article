@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUi } from './use-ui'
+const { t } = useUi()
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import ReadingDirectory from './ReadingDirectory.vue'
@@ -14,7 +16,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); do
 </script>
 <template>
   <details ref="menu" class="directory-menu">
-    <summary>{{ lang.startsWith('en') ? 'Directory' : '文章目录' }}</summary>
+    <summary>{{ t('Directory', '文章目录', '文章目錄') }}</summary>
     <div class="directory-menu-panel"><ReadingDirectory /></div>
   </details>
 </template>
