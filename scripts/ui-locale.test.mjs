@@ -18,3 +18,12 @@ test('three interface preferences are independent from the two real search index
   }
   assert.equal(uiLabel('zh-Hant','模块维度'),'模組維度')
 })
+
+import { readFileSync } from 'node:fs'
+test('native page, home and doc layout slots each own exactly one real edition switch', () => {
+  const theme=readFileSync(new URL('../.vitepress/theme/index.ts', import.meta.url),'utf8')
+  assert.match(theme, /'page-top':.*h\(LanguagePreference\)/)
+  assert.match(theme, /'home-hero-info-after':.*h\(LanguagePreference\)/)
+  assert.match(theme, /'doc-before':.*h\(LanguagePreference\)/)
+  assert.doesNotMatch(theme, /'nav-bar-content-after':.*LanguagePreference/)
+})

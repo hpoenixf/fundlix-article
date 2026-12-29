@@ -41,6 +41,7 @@ export default {
   extends: DefaultTheme,
   Layout: () => h(UiLayout, null, { default: () => h(DefaultTheme.Layout, null, {
     'home-hero-info-after': () => [h(HomeCatalogAction), h(LanguagePreference)],
+    'page-top': () => h('div', { class: 'reader-page-edition' }, [h(LanguagePreference)]),
     'nav-bar-content-after': () => [h(DirectoryMenu), h(UiLocaleSelect), h(StarLink, { class: 'nav-star-link' })],
     'nav-screen-content-before': () => h(ReadingDirectory),
     'doc-before': () => [h(LanguagePreference), h(ArticleProvenance), h(ArticleContext)],
