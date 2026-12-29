@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-28 · 更新 · [当模型、Agent 框架和服务都在变化，业务如何持续演进？](articles/agent-independent-evolution-panorama.md)
-- 2026-12-26 · 更新 · [BABA 和 09988 都是阿里，为什么要重建任务？](articles/editing-recurring-task-identity.md)
-- 2026-12-25 · 更新 · [Publication：为什么需要独立发布系统](articles/019-agent-answer-publication.md)
+- 2026-12-29 · 更新 · [十五分钟入门 Agent](articles/agent-in-15-minutes.md)
+- 2026-12-29 · 更新 · [一份研究报告，为什么需要先变成「资产」？](articles/agent-research-assets-identity-version-lifecycle.md)
+- 2026-12-29 · 更新 · [聊天记录、上下文、记忆、检查点，Agent 怎样接上过去？](articles/conversation-context-memory-checkpoints.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
