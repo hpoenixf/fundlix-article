@@ -1,15 +1,16 @@
 ---
-description: "以每周回顾和条件触发为例，拆开用户确认、日历机会、任务准入、研究与通知，说明后台任务怎样在重启和重试中保留原身份；公开示例分别展示独立 Worker 和一次确认的到期机会，不等同完整日程产品。"
+description: "以每周回顾和条件触发为例，拆开确认、执行机会、研究与通知；结合公开定时研究工作台和早期实验，理解原任务、问题修订、归档与待发提醒的区别。"
 readingBrief:
   takeaways:
     - "保存用户确认的时间、资料范围和预算，到期后再检查能否启动研究，不必让模型一直等待。"
     - "行情过期或读取失败应记为“未知”，不能当作“条件不满足”，否则可能重复触发研究。"
     - "个别来源确实读不到时，只交付剩余证据能支持的结论；核心依据缺失，就收窄结论。"
     - "重启后先查原任务和提交记录；通知已确定失败时，只处理通知，不重做研究。"
+    - "归档停止未来领取，不抹去既有研究；修改问题要区分当时的修订，不能让旧待发结果冒充新问题。"
   appliesTo:
     - "为 Agent 增加定时或条件触发任务，并处理重复触发、重启和通知失败。"
   notFor:
-    - "需要开箱即用的无人值守日程服务：公开示例仍需显式执行，未验证实时行情监控和长期运行效果。"
+    - "寻找完整部署教程、实时盯盘保证或长期无人值守服务可靠性证明的读者；文中的早期 CLI 实验是有限练习。"
 ---
 # Agent 不必一直在线思考：我们怎样让研究在对话结束后按时继续？
 
@@ -149,7 +150,7 @@ Task 可以根据明确的持久续接意图创建后继 Root Run，但所有 Ro
 
 ### 先把独立执行缩到一个可运行的例子
 
-如果只想理解“提交进程退出以后，谁继续执行原来的工作”，不必先部署整套日程系统。[Fundlix v0.9 的固定实现](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d)只提炼这一层：提交一个明确身份的 Run，另一进程拿到原 Session 的执行租约，再进入同一个 Runtime。本文前面的日历、条件触发、Task History 和通知仍是原 ETF Agent 的完整能力，不因这个小切片而一并成为公开版功能。
+如果只想理解“提交进程退出以后，谁继续执行原来的工作”，不必先部署整套日程系统。[Fundlix v0.9 的固定实现](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d)只提炼这一层：提交一个明确身份的 Run，另一进程拿到原 Session 的执行租约，再进入同一个 Runtime。本文前面的日历、条件触发、Task History 和通知并不由这个 v0.9 小切片证明；判断现行公开产品能力，要另看对应发行版本。
 
 使用 Node 26（README 声明的支持区间）在新目录中取代码后，可以运行下面的合成示例；[本次核对的稳定 main README](https://github.com/hpoenixf/open-etf-agent/blob/e888ee911ca784d6488f33def31abf225293719a/README.md)提供使用入口。
 
@@ -226,7 +227,7 @@ node src/session-cli.mjs schedule-publication --session runs/schedule-demo --sch
 
 公开版后续的 [v0.25 一次性 Scheduled Task](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/scheduled-tasks.md)，把另一个容易漏掉的竞态说得更清楚：调用者 A 在原 Session 事务中创建了 Run，却在交给 Worker 前中断；调用者 B 再扫到同一任务时，**查到已有 Run 不等于 B 可以接管它**。新宿主只有在本次事务确实新建 Run、取得新建观察时才启动 Worker；否则保留原身份、预留与可能未知的效果，等待检查后通过原 `run work` 显式恢复。[同版并发回归](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/test/scheduled-tasks-fresh.test.mjs)检验的正是这一差别：避免重复创建，并不自动授权重复派发。
 
-这仍不是无人值守的日程服务：v0.25 的 `run-due` 需要显式调用，只做有限扫描，不含 Cron、常驻守护进程、周期任务或未知工作的自动恢复。[同版验证记录](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/verification/v025-release.md)也把 Runtime 完成与模型正文质量分开。上面 v0.18 的 `schedule-wake` 和这里 v0.25 的 `run-due` 是不同版本的入口，不应混用命令。
+这堂 v0.25 的实验不是无人值守的日程服务：此版本的 `run-due` 需要显式调用，只做有限扫描，不含 Cron、常驻守护进程、周期任务或未知工作的自动恢复。[同版验证记录](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/verification/v025-release.md)也把 Runtime 完成与模型正文质量分开。上面 v0.18 的 `schedule-wake` 和这里 v0.25 的 `run-due` 是不同版本的入口，不应混用命令。
 
 ## 七、我们究竟验证到了哪里
 
@@ -238,7 +239,13 @@ node src/session-cli.mjs schedule-publication --session runs/schedule-demo --sch
 
 这些结果足以说明：**在指定应用装配与合成输入范围内，Schedule 能在会话之外启动有限任务，保留结果，并在重试中遵守原身份。**
 
-上述工程证据对应定时任务的调度基础；用户日程部署、外部行情接入及付费模型的长期可靠性还需各自验证。“重要变化”通知、论点多期修订和用户更正属于 Weekly Review 产品验收。
+如果今天想在公开产品中使用定时研究，不必把早期 CLI 实验当成唯一入口。[Fundlix v2.3.0 的公开发行说明](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.0)记录了工作台中的原研究问题、编译后的执行提示与显式确认，以及周期任务归档。这里说的是公开发行版的能力，不是上面几个不同版本实验的同一次结果。
+
+从用户操作出发，尤其要区分两个决定：修改研究问题时，v2.3.0 的工作台保存新的问题修订，旧执行仍保留原修订；普通待发邮件在交给渠道前，必须经过问题修订一致性检查。[固定保存逻辑](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/src/gui-host/daily-postgres.mts#L311-L335) · [发送资格检查](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/src/gui-host/daily-postgres.mts#L509-L525)。这防止旧问题的待发结果沿用新问题的身份；至于观察对象变了是否应重建任务，要另从[实体身份与配置的区别](./editing-recurring-task-identity.md)作判断。
+
+如果用户不再需要周期研究，归档应停止未来执行，而不是删除昨天的报告。[同一发行版的合成回归](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/test/local-gui-daily-watch.test.mjs#L408-L448)检查了未来任务不再被领取、原报告重新打开后仍对应同一个 Run，以及已认领但结果未知的执行不会被伪造成已完成。这是源码及测试断言定位，不是新一轮真实模型、邮件或生产长期运行验证。
+
+因此，现行产品的定时研究管理与早期 CLI 练习应分别理解。具体部署、外部行情接入及付费模型长期可靠性还需各自验证；“重要变化”通知、论点多期修订和用户更正也应按 Weekly Review 的实际产品范围验收。
 
 ## 结语：长期运行的应是约定，不是推理循环
 

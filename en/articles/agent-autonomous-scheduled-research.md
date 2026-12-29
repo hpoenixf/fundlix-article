@@ -1,16 +1,17 @@
 ---
 title: "Scheduled Agent Research Without an Always-Running Conversation"
-description: "Separate confirmation, due opportunities, research and notification to preserve identity across restarts; public Worker and single-occurrence examples remain smaller than the complete scheduling system."
+description: "Separate confirmation, execution opportunities, research and notices. Compare early exercises with the public research workbench to understand identity, revisions and archive."
 readingBrief:
   takeaways:
     - "Save the time, source scope and budget the user confirmed. Check permission to start when the task is due, rather than keeping a model running while it waits."
     - "Record stale or failed market-data reads as unknown, not false. Confusing the two can trigger the same research again."
     - "If a source is definitively unavailable, publish only claims that the remaining evidence supports. Narrow a conclusion if its key evidence is missing."
     - "After a restart, check the original task and commit records. Handle a confirmed notification failure without repeating the research."
+    - "Archiving stops future claims without erasing prior research; editing a question must not make an old pending result look like an answer to the new question."
   appliesTo:
     - "Adding scheduled or condition-triggered Agent tasks that handle duplicate triggers, restarts and failed notifications."
   notFor:
-    - "A ready-to-run unattended scheduling service: the public examples still require explicit execution and do not establish live-market monitoring or long-term reliability."
+    - "Readers seeking a complete deployment tutorial, live-market monitoring guarantees or long-term unattended-service evidence; the early CLI exercises are bounded demonstrations."
 ---
 
 # Agents Don't Need to Think Continuously: How Research Continues on Schedule After a Conversation Ends
@@ -160,7 +161,7 @@ Final notification has a separate outbox, delivery identity and retry rule. A fa
 
 ### Start with one independently executed Run
 
-To understand who continues the original work after its submitting process exits, you do not need to deploy a complete scheduling system. The [fixed Fundlix v0.9 implementation](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d) extracts just this layer: admit a Run with an explicit identity, then let another process acquire its original Session execution lease and enter the same Runtime. The calendars, conditional triggers, Task History and notices described above remain capabilities of the full ETF Agent system; this small public slice does not include them.
+To understand who continues the original work after its submitting process exits, you do not need to deploy a complete scheduling system. The [fixed Fundlix v0.9 implementation](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d) extracts just this layer: admit a Run with an explicit identity, then let another process acquire its original Session execution lease and enter the same Runtime. The calendars, conditional triggers, Task History and notices described above are not established by this small v0.9 public slice. Assess the capabilities of the current public product against its own release.
 
 With Node 26 in the range declared by the README, use a new directory to run this synthetic example. The [stable main README checked for this update](https://github.com/hpoenixf/open-etf-agent/blob/e888ee911ca784d6488f33def31abf225293719a/README.md) provides the usage entry point.
 
@@ -237,7 +238,7 @@ The [earlier real-request record](https://github.com/hpoenixf/open-etf-agent/blo
 
 The later public [v0.25 once Scheduled Task host](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/scheduled-tasks.md) clarifies another race. Caller A materializes a Run in the original Session transaction, then stops before Worker dispatch. Caller B encounters the same due task. **Finding an existing Run does not give B permission to take over its execution.** The new host enters Worker only when its own transaction actually inserted the Run and returned the fresh-materialization observation. Otherwise, the original identity, reservations, and possibly unknown effects remain intact; recovery requires inspection and explicit `run work` through the original Worker. The [concurrency regression at the same version](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/test/scheduled-tasks-fresh.test.mjs) tests this distinction: preventing duplicate materialization is not the same as authorizing a second dispatch.
 
-This is still not an unattended scheduling service. In v0.25, `run-due` must be invoked explicitly and performs only a bounded sweep: no cron, resident daemon, recurrence, or automatic recovery of uncertain work. The [release evidence](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/verification/v025-release.md) also distinguishes Runtime completion from model-answer quality. The earlier v0.18 `schedule-wake` and this v0.25 `run-due` belong to different versioned examples; their commands must not be mixed.
+This v0.25 exercise was not an unattended scheduling service. In that version, `run-due` must be invoked explicitly and performs only a bounded sweep: no cron, resident daemon, recurrence, or automatic recovery of uncertain work. The [release evidence](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/verification/v025-release.md) also distinguishes Runtime completion from model-answer quality. The earlier v0.18 `schedule-wake` and this v0.25 `run-due` belong to different versioned examples; their commands must not be mixed.
 
 ## 7. What Was Actually Validated?
 
@@ -251,7 +252,13 @@ Controlled PostgreSQL runs exercised concurrency, confirm/cancel fences, recover
 
 The evidence supports this statement: **under the tested application assembly and synthetic inputs, Schedule can start a finite Task outside a conversation, preserve its result, and respect its original identity across retries.**
 
-This engineering evidence covers scheduling foundations. User-facing deployment, live market-provider integration, and paid-model long-running reliability require their own validation. Important-change notifications, multi-period thesis revisions, and user corrections remain Weekly Review product work.
+If you want scheduled research in today’s public product, the early CLI exercise is not the only entry point. The [Fundlix v2.3.0 public release](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.0) records workbench support for reviewing and confirming the original research question and compiled execution instructions, as well as recurring-task archiving. This is a released capability, not the combined result of the separate earlier exercises.
+
+Two user decisions deserve particular attention. When editing the research question, the v2.3.0 workbench records a new question revision, while previous executions retain theirs. An ordinary pending email must pass a question-revision consistency check before delivery. See the [pinned save logic](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/src/gui-host/daily-postgres.mts#L311-L335) and [delivery eligibility check](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/src/gui-host/daily-postgres.mts#L509-L525). That prevents an old result from being sent under the changed question; whether changing the monitored entity should create a different task is a separate [identity-versus-configuration decision](./editing-recurring-task-identity.md).
+
+When a recurring study is no longer needed, archive it to stop future claims rather than erase yesterday’s report. The [synthetic regression in the same release](https://github.com/hpoenixf/fundlix/blob/e64886dffd607101b44da59d99fc56b2f84645ba/test/local-gui-daily-watch.test.mjs#L408-L448) checks that future claims stop, the saved report reopens with the original Run, and an already-claimed but unknown outcome is not fabricated as complete. These are source and test-assertion references, not a new live-model, mail-delivery or long-term production qualification.
+
+Keep current workbench management distinct from the early CLI examples. Deployment, live market-provider integration and paid-model long-running reliability still require their own verification; evaluate important-change notifications, multi-period thesis revisions and user corrections against the actual Weekly Review product scope.
 
 ## Conclusion: The Durable Thing Is an Agreement, Not a Reasoning Loop
 
