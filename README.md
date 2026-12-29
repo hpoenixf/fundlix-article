@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-29 · 更新 · [怎样建立贯穿研发与验收的 Agent 评测集](articles/agent-evaluation-set-for-iteration.md)
-- 2026-12-29 · 更新 · [Agent 测评全景：从测试绿灯到真实任务价值](articles/honest-agent-evaluation.md)
-- 2026-12-29 · 更新 · [定时研究：会话结束后继续](articles/agent-autonomous-scheduled-research.md)
+- 2026-12-29 · 新增 · [同一份账单，两次导入，为什么不能直接按文件哈希去重？](articles/pass-financial-import-record-identity.md)
+- 2026-12-29 · 更新 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
+- 2026-12-29 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
