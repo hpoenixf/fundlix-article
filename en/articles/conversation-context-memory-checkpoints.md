@@ -167,7 +167,7 @@ This adds storage, references and reads. A short conversation can simply carry i
 
 ## Observe the parts in Fundlix
 
-This article pins published **v0.26.0**. Prepare the project with the [input guide's setup](./prompt-context-rag-memory.md#observe-the-relationship-in-open-etf-agent), then run these independent offline examples.
+This article pins published **v0.26.0**. Prepare the project with the [input guide's setup](./prompt-context-rag-memory.md#observe-the-relationship-in-fundlix), then run these independent offline examples.
 
 ```bash
 npm run demo -- --case compact-and-reread

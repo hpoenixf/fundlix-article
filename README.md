@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-29 · 新增 · [同一份账单，两次导入，为什么不能直接按文件哈希去重？](articles/pass-financial-import-record-identity.md)
-- 2026-12-29 · 更新 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
-- 2026-12-29 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
+- 2026-12-30 · 更新 · [Agent 进阶：读懂 Fundlix 的十个核心模块](articles/agent-ten-modules.md)
+- 2026-12-30 · 更新 · [聊天记录、上下文、记忆、检查点，Agent 怎样接上过去？](articles/conversation-context-memory-checkpoints.md)
+- 2026-12-30 · 更新 · [Agent 深入：从一份报告到持续执行与专家协作](articles/open-etf-agent-v010-system-design.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

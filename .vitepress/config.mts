@@ -186,6 +186,9 @@ export default defineConfig({
     }
   },
   themeConfig: {
+    // The custom language picker resolves real translations and shared pages.
+    // Keep VitePress's hidden fallback links on valid locale roots.
+    i18nRouting: false,
     logo: '/brand.svg',
     siteTitle: 'Fundlix / Notes',
     nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL + 'zh-CN/' }],

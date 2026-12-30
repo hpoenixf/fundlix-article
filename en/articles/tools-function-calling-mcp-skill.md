@@ -167,7 +167,7 @@ Following one action avoids changing every component whenever the assistant perf
 
 ## Observe the public example
 
-Prepare the project using the [v0.26.0 setup in the input guide](./prompt-context-rag-memory.md#observe-the-relationship-in-open-etf-agent), then run the example.
+Prepare the project using the [v0.26.0 setup in the input guide](./prompt-context-rag-memory.md#observe-the-relationship-in-fundlix), then run the example.
 
 ```bash
 npm run demo -- --case skill-mcp

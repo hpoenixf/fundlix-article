@@ -358,7 +358,7 @@ v0.20 已提供独立的本地研究项目入口：明确导入自己的资料�
 
 ## 七、在同一份 v0.15 代码上体验主线 {#六、在同一份-v0-15-代码上体验主线}
 
-沿用[入门篇安装好的 v0.15 环境](./agent-in-15-minutes.md#自己跑一次五分钟体验)，使用一个新的专属目录：
+沿用[入门篇安装好的 v0.15 环境](./agent-in-15-minutes.md#自己跑一次-五分钟体验)，使用一个新的专属目录：
 
 ```bash
 node src/specialist-cli.mjs run --session runs/deep-specialist-v015
