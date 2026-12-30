@@ -27,12 +27,12 @@ git ls-files --error-unmatch "articles/$slug.md" "en/articles/$slug.md"
 | 任何正文修改 / Any article edit | 在完整 Git 历史下重新生成两份 README，提交有变化的文件。Use a full checkout, regenerate the READMEs and include any changes. Run `npm run readme:sync` and `npm run check:catalog`. |
 | 事实、链接、路由或图表 / Claims, links, routes or diagrams | 另行构建，检查两种语言的页面、跳转和图意。Also run `npm run docs:build` and review both editions, navigation and diagram meaning. |
 
-两份 README 都由工具生成，入口文案改[模板](data/readme/)。参见[维护指南](MAINTENANCE.md)和[检查命令](package.json)。在 PR 中写明实跑命令、结果及未验证项。
+两份 README 都由工具生成，入口文案改[模板](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme)。参见[维护指南](MAINTENANCE.md)和[检查命令](package.json)。在 PR 中写明实跑命令、结果及未验证项。
 
-Both READMEs are generated. Edit the [templates](data/readme/) for README copy. See the [maintenance guide](MAINTENANCE.md) and [check scripts](package.json). Report commands, results and skipped checks in the PR.
+Both READMEs are generated. Edit the [templates](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme) for README copy. See the [maintenance guide](MAINTENANCE.md) and [check scripts](package.json). Report commands, results and skipped checks in the PR.
 
 ## 来源与许可 / Sources and licensing
 
-只提交原创或获授权的材料。保留引文出处，注明作者、原文、许可和改动。逐一确认配图授权，第三方素材不自动适用[本仓库许可](LICENSE)。使用虚构示例，不上传私密数据或未经授权的媒体。
+只提交原创或获授权的材料。保留引文出处，注明作者、原文、许可和改动。逐一确认配图授权，第三方素材不自动适用[本仓库许可](https://github.com/hpoenixf/fundlix-article/blob/main/LICENSE)。使用虚构示例，不上传私密数据或未经授权的媒体。
 
-Contribute original or authorized material. Retain citations, credit the author, link the source and license, and identify changes. Check rights for each diagram. The [repository license](LICENSE) does not automatically cover third-party assets. Use synthetic examples and omit private data or unlicensed media.
+Contribute original or authorized material. Retain citations, credit the author, link the source and license, and identify changes. Check rights for each diagram. The [repository license](https://github.com/hpoenixf/fundlix-article/blob/main/LICENSE) does not automatically cover third-party assets. Use synthetic examples and omit private data or unlicensed media.
