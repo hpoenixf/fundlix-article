@@ -29,7 +29,7 @@ export default defineConfig({
       title: 'Fundlix · Engineering Notes',
       description: 'Engineering notes on AI agent mechanisms, architecture and development.',
       themeConfig: {
-        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL }],
+        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'Product articles', link: 'https://fundlix.net/learn/' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL }],
         sidebar: {
           '/en/fundlix': openEtfSidebar('en'),
           '/en/': [
@@ -191,7 +191,7 @@ export default defineConfig({
     i18nRouting: false,
     logo: '/brand.svg',
     siteTitle: 'Fundlix / Notes',
-    nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL + 'zh-CN/' }],
+    nav: [{ text: '全部文章', link: '/catalog' }, { text: '产品文章', link: 'https://fundlix.net/zh-CN/learn/' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL + 'zh-CN/' }],
     sidebar: {
       '/fundlix': openEtfSidebar('zh'),
       '/': [
