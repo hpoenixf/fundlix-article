@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-29 · New · [Importing the Same Statement Twice: Why a File Hash Isn't Enough to Deduplicate Records](en/articles/pass-financial-import-record-identity.md)
-- 2026-12-29 · Updated · [From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail](en/articles/fundlix-eval-release-evidence-panorama.md)
-- 2026-12-29 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
+- 2026-12-30 · Updated · [Agent Intermediate: Ten Core Modules in Fundlix](en/articles/agent-ten-modules.md)
+- 2026-12-30 · Updated · [History, Context, Memory and Checkpoints — How Does an Agent Continue?](en/articles/conversation-context-memory-checkpoints.md)
+- 2026-12-30 · Updated · [Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration](en/articles/open-etf-agent-v010-system-design.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
