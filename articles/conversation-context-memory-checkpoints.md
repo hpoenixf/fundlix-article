@@ -167,7 +167,7 @@ readingBrief:
 
 ## 在 Fundlix 中分别观察
 
-本文以已发布的 **v0.26.0** 为固定版本。按[输入与知识篇的安装步骤](./prompt-context-rag-memory.md#在-open-etf-agent-中观察一次)准备项目后，可以先运行两个独立的离线示例。
+本文以已发布的 **v0.26.0** 为固定版本。按[输入与知识篇的安装步骤](./prompt-context-rag-memory.md#在-fundlix-中观察一次)准备项目后，可以先运行两个独立的离线示例。
 
 ```bash
 npm run demo -- --case compact-and-reread

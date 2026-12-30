@@ -254,7 +254,7 @@ const expected = {
       "三篇行业材料贡献了哪些研究线索？",
       "每项研究的完成条件"
     ],
-    "linksHash": "8aa98898e42c50dae10fd5b697eca8b85deedf59b9a3fc9fa84871dd851ba9ac",
+    "linksHash": "aa2b5deb7186da456269a2d690281a4f73dc08e572ee2820a9989fa747b8891d",
     "protected": [
       "[金融专题精选](/fintech)负责展示**已经有深度文章**的问题；本清单只记录**还要研究什么、缺少什么资料、有哪些不同观点**，是唯一的编辑选题索引。",
       "研究状态依次为：**待取证 → 研究中 → 形成论点 → 编辑决策 → 深化旧稿／独立新稿／暂缓**。只有实际开始攻克一个题目时才开 GitHub Issue，不给所有候选预建空任务；研究完成不必产出文章。产品功能改动才进入 Fundlix 独立的工程 OpenSpec。",
@@ -264,7 +264,7 @@ const expected = {
       "这些用户提供的行业文章属于**研究线索**，不是已经核验的收益统计或监管原文。机构与散户胜率对比、所谓零幻觉、备案范围及统一留痕期限等说法，发表前需核对原始数据、监管对象、时点及地域。",
       "完成一份独立可读的研究记录：明确金融问题、资料来源及日期、方法与适用条件、反例、一个贯穿案例、与已有文章的差异和未解决事项。最终明确选择**深化旧稿、独立新稿或暂缓**。新稿才进入中英文完整正文、目录及站点同步。**工程实现、局部测试、投资收益和合规认证是不同事实，不能用测试数字冒充金融论证。**",
       "每个二级专题最多精选三篇；满额先核查重复与质量，只在专业问题真正分化时拆分。文章正文依然只在 [唯一正式目录](/catalog) 登记一次。",
-      "[返回金融专题](/fintech) · [写作预告](/roadmap) · [文章目录](/catalog)\n"
+      "[返回金融专题](/fintech) · [文章目录](/catalog)\n"
     ]
   },
   "en/financial-research-backlog.md": {
@@ -367,7 +367,7 @@ const expected = {
       "What We Took from Three Industry Essays",
       "Exit Criteria for Each Task"
     ],
-    "linksHash": "e4249fc43a84dd16a27cf341f58e552b594f9f7188279f901b98079612a63757",
+    "linksHash": "9b61e8823a34ea8d6e18a9f12b8c09a46b6101e7c6d89cebde932ae4281551a3",
     "protected": [
       "The [curated finance topics](/en/fintech) show what is already worth reading. This backlog records **questions still needing evidence, method, cases and opposing views**. It is the only editorial topic register: open an Issue when a topic is actively researched, rather than opening fifteen empty tasks.",
       "Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to Fundlix's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.",
@@ -376,7 +376,7 @@ const expected = {
       "- **“What AI Features in Brokerage Apps Can and Cannot Do”** raises F09/F14/F15: product functionality, service boundaries and investor reliance.\n- **“AI Trading Losses: Tools Without Work Processes”** raises F02/F06/F08/F12/F15: domain error sets, guards, evidence, investor reviews, strategy tests and correlated judgments.\n- **“Why AI Adoption in Brokerages Is Harder Than Saying Yes”** raises F03/F09/F11/F13/F14: business ROI, domain evaluation, substantial human review, employee workflows and approvals.",
       "These user-provided industry essays are **research starting points**, not verified original statistics or regulations. Do not repeat claimed investor or institutional win rates, universal retention periods, filing rules or guaranteed monitoring accuracy without primary-source verification.",
       "Deliver a self-contained note with the question, dated references, financial definitions, competing explanations, one worked example, verified versus unknown claims and overlap with existing essays. End with an explicit **deepen / new essay / defer** decision. If a new essay is warranted, produce and validate both complete language versions under the existing publishing workflow. Tests or tool-call counts do not replace financial reasoning.",
-      "[Finance topics](/en/fintech) · [Writing roadmap](/en/roadmap) · [Catalog](/en/catalog)\n"
+      "[Finance topics](/en/fintech) · [Catalog](/en/catalog)\n"
     ]
   }
 }

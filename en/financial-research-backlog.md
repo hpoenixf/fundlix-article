@@ -326,6 +326,6 @@ These user-provided industry essays are **research starting points**, not verifi
 
 Deliver a self-contained note with the question, dated references, financial definitions, competing explanations, one worked example, verified versus unknown claims and overlap with existing essays. End with an explicit **deepen / new essay / defer** decision. If a new essay is warranted, produce and validate both complete language versions under the existing publishing workflow. Tests or tool-call counts do not replace financial reasoning.
 
-[Finance topics](/en/fintech) · [Writing roadmap](/en/roadmap) · [Catalog](/en/catalog)
+[Finance topics](/en/fintech) · [Catalog](/en/catalog)
 
 </div>

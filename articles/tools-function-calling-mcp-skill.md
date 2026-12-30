@@ -167,7 +167,7 @@ Fundlix 的公开比较 Skill 正好采用这类方法说明。它告诉助手�
 
 ## 在公开示例中看完整过程
 
-按[上一站的 v0.26.0 安装步骤](./prompt-context-rag-memory.md#在-open-etf-agent-中观察一次)准备项目后，运行下面的例子。
+按[上一站的 v0.26.0 安装步骤](./prompt-context-rag-memory.md#在-fundlix-中观察一次)准备项目后，运行下面的例子。
 
 ```bash
 npm run demo -- --case skill-mcp

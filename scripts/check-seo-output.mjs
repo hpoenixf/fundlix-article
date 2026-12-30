@@ -13,6 +13,14 @@ const output = resolve('.vitepress/dist')
 const sitemap = readFileSync(resolve(output, 'sitemap.xml'), 'utf8')
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]))
 
+// Hidden default-theme language links are also discoverable by crawlers.
+for (const route of ['about', 'public/downloads/agent-handbooks/README',
+  'public/downloads/agent-handbooks/CONTENTS',
+  ...['zh', 'en'].map(lang => 'public/downloads/ai-coding-quality-panorama/practice-guide.' + lang)]) {
+  const html = readFileSync(resolve(output, route + '.html'), 'utf8')
+  assert.ok(!html.includes('href="' + ARTICLE_BASE + 'en/' + route + '"'), 'Nonexistent translation: ' + route)
+}
+
 // Backlink tests intentionally leave controlled markdown fixtures in test-output.
 // They must be excluded from published HTML, discovery metadata, and page/search assets.
 const fixtureRoute = new RegExp(ARTICLE_BASE + '(?:en/|public/)?test-output(?:/|#|$)')
