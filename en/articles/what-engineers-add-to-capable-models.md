@@ -288,4 +288,4 @@ If it explains that clearly and gets it right, that’s enough work for today.
 
 ---
 
-[Agent architecture](/en/panorama) 02/12 · [← Overview](/en/articles/agent-architecture-uncertainty-and-complexity) · [Intent →](/en/articles/runtime-model-protocol-boundary-agent-article-v2)
+[Agent architecture](/en/panorama) 02/13 · [← Overview](/en/articles/agent-architecture-uncertainty-and-complexity) · [Intent →](/en/articles/runtime-model-protocol-boundary-agent-article-v2)

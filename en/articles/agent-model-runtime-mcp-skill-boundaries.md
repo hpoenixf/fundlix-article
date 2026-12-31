@@ -268,4 +268,4 @@ This essay draws lessons from ETF Agent's design history; it does not claim that
 
 ---
 
-[Agent architecture](/en/panorama) 07/12 · [← Effects](/en/articles/019-agent-answer-publication) · [Failures →](/en/articles/agent-veto-authority-and-run-termination)
+[Agent architecture](/en/panorama) 08/13 · [← Effects](/en/articles/019-agent-answer-publication) · [Failures →](/en/articles/agent-veto-authority-and-run-termination)

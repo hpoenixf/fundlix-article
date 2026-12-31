@@ -179,4 +179,4 @@ More essays are available at the [Fundlix reading site](https://hpoenixf.com/fun
 
 ---
 
-[Agent architecture](/en/panorama) 08/12 · [← Ownership](/en/articles/agent-model-runtime-mcp-skill-boundaries) · [Evolution →](/en/articles/agent-independent-evolution-panorama)
+[Agent architecture](/en/panorama) 09/13 · [← Ownership](/en/articles/agent-model-runtime-mcp-skill-boundaries) · [Evolution →](/en/articles/agent-independent-evolution-panorama)

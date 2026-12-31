@@ -148,6 +148,10 @@ There's another option worth keeping. If the provider has already taken the noti
 
 To decide [how much a tool should leave to the model](/en/articles/agent-tool-choice-and-control), try a counterexample. Remove an option, pick a real request that might need it, and see whether the remaining actions can still deliver.
 
+Ask the same question one step later. At 07:49 the system checked and found no mute request. That finding was correct. If the job remembers it and acts on it at eight, what good is the user’s request at 07:50?
+
+Two quite different things can disappear. A confirmed mute rules out “send as usual” as an answer. Handing a message to an irreversible channel early takes away the ability to withhold it. The first improves our judgment. The second costs the user a chance to change their mind. **After each step, did we rule out a wrong answer or lose a move we might still need?** [Part two on control](/en/articles/agent-memory-and-control-order) tests the effects of memory and order separately.
+
 ### 03　Treat context as a workspace and keep the sources of facts available
 
 The most dangerous word in tomorrow's conversation may be “today.”
@@ -321,4 +325,4 @@ In [the next essay](/en/articles/what-engineers-add-to-capable-models) the same 
 
 ---
 
-[Agent architecture](/en/panorama) 01/12 · [Engineering value →](/en/articles/what-engineers-add-to-capable-models)
+[Agent architecture](/en/panorama) 01/13 · [Engineering value →](/en/articles/what-engineers-add-to-capable-models)

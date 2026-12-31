@@ -510,4 +510,4 @@ When operations changes mail or scheduling and product adds portfolio research, 
 
 ---
 
-[Agent architecture](/en/panorama) 09/12 · [← Failures](/en/articles/agent-veto-authority-and-run-termination) · [Sufficiency →](/en/articles/code-cheaper-systems-harder-to-evolve)
+[Agent architecture](/en/panorama) 10/13 · [← Failures](/en/articles/agent-veto-authority-and-run-termination) · [Sufficiency →](/en/articles/code-cheaper-systems-harder-to-evolve)

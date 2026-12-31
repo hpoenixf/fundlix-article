@@ -321,6 +321,7 @@ const panoramaIds = [
   'what-engineers-add-to-capable-models',
   'runtime-model-protocol-boundary-agent-article-v2',
   'agent-tool-choice-and-control',
+  'agent-memory-and-control-order',
   'agent-context-governance-principles',
   '019-agent-answer-publication',
   'agent-model-runtime-mcp-skill-boundaries',

@@ -9,7 +9,7 @@ description: 跟着一条排队中的日报推送，从模型选择、事实依�
 
 先读[架构总论《Agent 架构设计的两大难题：不确定性与复杂性》](/articles/agent-architecture-uncertainty-and-complexity)和[《既然大模型已经这么聪明了，我们还要做什么？》](/articles/what-engineers-add-to-capable-models)。带着三个问题往下走。模型越来越聪明，我们应该给它什么？模型的行为无法完全预测，我们必须守住什么？模型不断进步，哪些旧办法可以放弃？
 
-下面的八条原则和两项检验方法各有一篇专题。想跟一次请求走完整个系统，可以看[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)。
+八条原则和两项检验方法各有专题。第二条分上下篇，先看有哪些选择，再看行动之后还剩哪些。想跟一次请求走完整个系统，可以看[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)。
 
 ![控制论串起语义、选择、上下文和执行，信息隐藏串起责任、故障、演进和机制，两组判断都要检验用户任务与改动收益。](./visuals/principles/reading-map.svg)
 
@@ -24,7 +24,7 @@ description: 跟着一条排队中的日报推送，从模型选择、事实依�
 | 专题 | 回到这条推送 |
 | --- | --- |
 | <span id="judgment"></span><span id="principle-1"></span> **[01 · 语义交给模型，事实和规则交给系统](/articles/runtime-model-protocol-boundary-agent-article-v2)** | “明早照旧”指什么？模型可以解释，账户、时区和有效订阅由系统核实。 |
-| <span id="choice"></span> **[02 · 给模型必要的选择，消除不必要的选择](/articles/agent-tool-choice-and-control)** | 只想安静一天，为什么要让模型先退订、再重建？提供“跳过本期推送”，另保留澄清范围的机会。 |
+| <span id="choice"></span> **[02 · 给模型必要的选择，消除不必要的选择](/articles/agent-tool-choice-and-control)** · [下篇：记忆与顺序](/articles/agent-memory-and-control-order) | 只想安静一天，为什么要让模型先退订、再重建？提供“跳过本期推送”，另保留澄清范围的机会。 |
 | <span id="context"></span><span id="principle-5"></span> **[03 · 上下文是工作台，事实要有自己的出处](/articles/agent-context-governance-principles)** | 对话摘要只剩“别发了”。换一个进程，能查到原话和已生效的期次吗？ |
 | <span id="effects"></span><span id="principle-3"></span> **[04 · 提议、批准、执行、生效是不同的事实](/articles/019-agent-answer-publication)** | 页面说“已静音”时，投递方还可能照旧发出吗？找到可以作出承诺的那次写入。 |
 

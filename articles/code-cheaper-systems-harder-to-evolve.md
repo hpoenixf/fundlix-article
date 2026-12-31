@@ -155,6 +155,8 @@ ETF Agent 的发布治理提供过相近的真实教训：发布模块能够保�
 
 最后做一次更有用的删除实验。停掉图表专用工作流，让复核人批准第一版，再把附件换成第二版，尝试从普通发布入口发出。若第二版能借用第一次批准，刚才删掉的就不只是一段重复流程。把版本检查补回真正执行发送的地方，再试一次。这里要守住的是“复核人看过将要发出的那份图”。至于系统里有几条工作流，用户大概并不关心。
 
+还有一种东西容易跟着旧代码留下来。假设早先刷新报表会覆盖旧附件，大家就给助手写了句“刷新前先备份”。后来存储支持按版本读取了。我会让测试一上来就刷新，再拿昨天的编号打开昨天那张图。还得试过期链接和没有历史读取权限的账号。如果只有一类账号能取回，旧办法就只能在那一类里撤。[把操作倒过来跑一次](/articles/agent-memory-and-control-order)，能找出这条规矩究竟在保护谁。
+
 ## 六、把“五不”写回一次普通评审
 
 我们把这类取舍归纳为“五不”。它们适合变成评审里的具体问题：
@@ -186,4 +188,4 @@ ETF Agent 的发布治理提供过相近的真实教训：发布模块能够保�
 
 ---
 
-[Agent 架构全景](/panorama) 10/12 · [← 独立演进](/articles/agent-independent-evolution-panorama) · [用户任务验收 →](/articles/032-ai-development-from-bug-loop-to-task-convergence)
+[Agent 架构全景](/panorama) 11/13 · [← 独立演进](/articles/agent-independent-evolution-panorama) · [用户任务验收 →](/articles/032-ai-development-from-bug-loop-to-task-convergence)

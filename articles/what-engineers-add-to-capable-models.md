@@ -288,4 +288,4 @@ readingBrief:
 
 ---
 
-[Agent 架构全景](/panorama) 02/12 · [← 架构总论](/articles/agent-architecture-uncertainty-and-complexity) · [语义与事实 →](/articles/runtime-model-protocol-boundary-agent-article-v2)
+[Agent 架构全景](/panorama) 02/13 · [← 架构总论](/articles/agent-architecture-uncertainty-and-complexity) · [语义与事实 →](/articles/runtime-model-protocol-boundary-agent-article-v2)

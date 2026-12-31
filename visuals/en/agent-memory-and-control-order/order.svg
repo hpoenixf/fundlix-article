@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">Who can afford a retry?</title><desc id="d">Archive available. First comparison times out. One call per tile.</desc>
+<rect x="0" y="0" width="760" height="488" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">04</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">Who can afford a retry?</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">Archive available. First comparison times out. One call per tile.</text>
+<text x="108" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">Call 1</text>
+<text x="289" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">Call 2</text>
+<text x="470" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">Call 3</text>
+<text x="651" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">Call 4</text>
+<rect x="24" y="174" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="108" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Read v1</text>
+<rect x="205" y="174" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="289" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Refresh</text>
+<rect x="386" y="174" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="470" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Timeout</text>
+<rect x="567" y="174" width="169" height="70" rx="8" fill="#007766"/>
+<text x="651" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Retry OK</text>
+<text x="25" y="283" font-size="23" fill="#36526A" font-weight="500" text-anchor="start">Read first  ·  v1 survives. Call four returns −12.</text>
+<rect x="24" y="329" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="108" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Refresh</text>
+<rect x="205" y="329" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="289" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">v1 missing</text>
+<rect x="386" y="329" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="470" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Archive</text>
+<rect x="567" y="329" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="651" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">Timeout</text>
+<text x="25" y="438" font-size="23" fill="#36526A" font-weight="500" text-anchor="start">Refresh first  ·  Recovery leaves just one comparison.</text>
+</svg>

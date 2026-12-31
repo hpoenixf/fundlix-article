@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-31 · 新增 · [Agent 架构设计的两大难题：不确定性与复杂性](articles/agent-architecture-uncertainty-and-complexity.md)
-- 2026-12-31 · 新增 · [为什么给 Agent 更多工具，却希望它做更少的决定？](articles/agent-tool-choice-and-control.md)
-- 2026-12-31 · 新增 · [既然大模型已经这么聪明了，我们还要做什么？](articles/what-engineers-add-to-capable-models.md)
+- 2026-12-31 · 新增 · [为什么 Agent 越努力，反而越可能走进死胡同？](articles/agent-memory-and-control-order.md)
+- 2026-12-31 · 更新 · [Publication：为什么需要独立发布系统](articles/019-agent-answer-publication.md)
+- 2026-12-31 · 更新 · [从 Bug 循环到完整任务收敛](articles/032-ai-development-from-bug-loop-to-task-convergence.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

@@ -15,6 +15,8 @@ readingBrief:
 
 # 为什么给 Agent 更多工具，却希望它做更少的决定？
 
+**控制论上篇** · 先看工具给了模型哪些选择。[下篇用三个实验](/articles/agent-memory-and-control-order)追问，执行一步以后，哪些选择还在？
+
 有两种办法，都能把四条盯盘提醒减到两条。
 
 巧的是，两种办法留下来的消息，连一条都没重合。
@@ -197,6 +199,8 @@ setRepeatPolicy(taskId, "on_entry")
 
 再分清两件事。盯盘程序每五分钟看一次行情，监测的是市场。它即使一次也没把消息送到手机，行情照样会更新。要让投递结果反过来影响下一步，系统得读到回执或用户反馈，据此决定是查重、补发，还是停下来核对。**问一句“把投递关掉，程序会从哪条记录知道？”就能看出反馈有没有接回来。**
 
+再问一句。09:35 手机响过一次，助手把“这只股票今天提醒过了”记下来，后面都不再发。09:40 和 09:45 确实安静了。可到了 09:55 呢？它得记得上一回越线，也得看见 09:50 已经回到线下。否则这条一度有用的记录，恰好会拦掉用户还想收到的那条消息。
+
 ## 五、把判断放在哪一层，决定模型可以少看多少
 
 类似的取舍也发生在 [Agent 入口设计](/articles/022-agent-entry-from-intent-to-direct-research)里。文章记录的入口只要选两条路，直接回答，或者进入研究。它不用替后面的研究过程提前写好每一步。
@@ -313,4 +317,4 @@ print(len(choices)**3, pairwise, shared, pairwise - shared)  # 343 175 169 6
 
 ---
 
-[Agent 架构全景](/panorama) 04/12 · [← 语义与事实](/articles/runtime-model-protocol-boundary-agent-article-v2) · [上下文 →](/articles/agent-context-governance-principles)
+[Agent 架构全景](/panorama) 04/13 · [← 语义与事实](/articles/runtime-model-protocol-boundary-agent-article-v2) · [控制论下篇 · 记忆与顺序 →](/articles/agent-memory-and-control-order)

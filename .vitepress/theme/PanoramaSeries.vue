@@ -53,8 +53,12 @@ const descriptions: Record<string, { zh: [string, string, string?]; en: [string,
     en: ['JUDGMENT AND FACT', 'Trace a tool call and distinguish a model’s interpretation from the rules and records that establish what happened.', 'Let the Model Interpret Intent and the System Own Facts and Rules']
   },
   'agent-tool-choice-and-control': {
-    zh: ['工具与控制', '两套规则都把四条提醒减到两条，为什么留下来的时刻完全不同？用回放判断该把什么选择留给模型。'],
-    en: ['TOOL CHOICE', 'Two filters keep two alerts each, at entirely different times. Replay the decisions to see what the model should choose.']
+    zh: ['控制论上篇 · 工具与选择', '两套规则都把四条提醒减到两条，为什么留下来的时刻完全不同？用回放判断该把什么选择留给模型。'],
+    en: ['CONTROL I · TOOL CHOICE', 'Two filters keep two alerts each, at entirely different times. Replay the decisions to see what the model should choose.']
+  },
+  'agent-memory-and-control-order': {
+    zh: ['控制论下篇 · 记忆与顺序', '刷新一次，旧版就丢了。用十万局抽屉游戏和十六条执行轨迹，检验何时排除、何时复查、何时应该先保住证据。'],
+    en: ['CONTROL II · MEMORY AND ORDER', 'A refresh loses the old report. Run 100,000 searches and trace sixteen cases to see when to exclude, revisit or save evidence first.']
   },
   '019-agent-answer-publication': {
     zh: ['发布与生效', '跟踪一份答案从候选稿到实际可见的过程，区分批准、执行和最终效果。', '提议、批准、执行、生效是不同的事实'],
