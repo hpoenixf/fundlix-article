@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-31 · Updated · [PDF: From Text to Evidence](en/articles/024-agent-pdf-from-text-to-evidence.md)
 - 2026-12-30 · Updated · [Agent Intermediate: Ten Core Modules in Fundlix](en/articles/agent-ten-modules.md)
 - 2026-12-30 · Updated · [History, Context, Memory and Checkpoints — How Does an Agent Continue?](en/articles/conversation-context-memory-checkpoints.md)
-- 2026-12-30 · Updated · [Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration](en/articles/open-etf-agent-v010-system-design.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

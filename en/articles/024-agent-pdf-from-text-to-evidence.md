@@ -34,7 +34,7 @@ After installing and building that version, run `node dist/src/cli.mjs --case lo
 
 The [independent installation and readback record](https://github.com/hpoenixf/open-etf-agent/blob/9a00106703233754553acc04e49ead79fbe92cf9/docs/verification/integrated-install-pdf.safe.json) checks reports, source-text hashes and original PDF bytes for pages one and three of the synthetic file. A script chooses actions; parsing, saving and independent-process readback actually execute. This is not acceptance evidence for model understanding or real fund research, nor a guarantee for arbitrary PDFs.
 
-**The public slice does not include OCR, page images, geometric tables, search navigation, remote-file acquisition or cross-process recovery of an active parse.** The following sections preserve the original system's broader design evolution and observations; they are not a list of capabilities already shipped in public v0.11.
+**That minimal public v0.11 path did not include OCR, page images, geometric tables, search navigation, remote-file acquisition or cross-process recovery of an active parse.** The following sections preserve the original system's broader design evolution and observations; they are not a list of capabilities already shipped in public v0.11.
 
 <!-- open-etf-case:pdf-local@e1b8e4edde724548fab16d8ca4b205379bfa7f30 -->
 ### Check the selected page and original file
@@ -95,6 +95,8 @@ Instead, the same PDF can expose table structure on demand alongside text: which
 This does not supersede text reading. A no-tables result from the structure detector may still leave useful plain text. Even when a table is accurately delivered, the model can make mistakes: an index-document exercise passed five correct table rows to the request, but the eventual count was still wrong.
 
 That distinction changes diagnosis. Structural extraction, data delivery, model interpretation and evidential support are different checkpoints. Not every numerical failure is a Parser defect.
+
+A further question arises when the extracted table feeds a chart: can each plotted point be traced to its original cell? A [fixed public synthetic test in Fundlix v2.3.0](https://github.com/hpoenixf/fundlix/blob/dbe3e24b1a7210645a55e1a7fc53ed9d59e7a2bf/test/local-gui-web-pdf-chart-chain.test.mjs#L274-L405) checks separate source-cell references for the 2025 and 2026 columns on physical page 28. A second case returns page-cited prose without a computed chart when no structured table is available. These are the behaviors checked by the test, not newly executed live-model or scanned-document acceptance. To practice the same distinction with a recomputable report, see [From two financial filings to a chart someone can recompute](./open-etf-agent-recompute-financial-chart-workshop.md): the numbers must also share a comparison basis, and the chart and prose must share calculation inputs.
 
 We later compared the existing Reader with Docling using **the same public PDFs, physical pages, and manually checked headers and footnotes**. The outcome challenged the assumption that a newer parser must be better: the existing Reader preserved the examined row relationships and notes, while Docling could extract tables and values yet missed important header classifications and note associations. **Table extraction matters when it preserves the relationships needed to support a claim—not when it merely returns more tables.**
 
