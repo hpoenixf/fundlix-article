@@ -1,4 +1,13 @@
 ---
+date: 2026-12-31
+search: false
+head:
+  - - meta
+    - name: robots
+      content: noindex, follow
+  - - link
+    - rel: canonical
+      href: https://hpoenixf.com/fundlix-article/articles/agent-architecture-uncertainty-and-complexity
 description: "一份文档比较报告怎样从读到资料走到真正可取得的结果？沿保存、缺页、摘要与恢复等情境串起九个架构判断，讨论责任归属、局部失败和模块取舍，不把设计推演当成已交付能力。"
 readingBrief:
   takeaways:
@@ -13,6 +22,8 @@ readingBrief:
     - "照单搭建九个组件，或把教学推演和小样本运行当作全面实现与可靠性证明。"
 ---
 # 一份报告背后的九个架构判断
+
+> **历史全文，2026 年 12 月 31 日归档。** 当前体系请读[《Agent 架构设计的两大难题：不确定性与复杂性》](/articles/agent-architecture-uncertainty-and-complexity)。
 
 ![两份资料经过研究与核对，汇成一份可追溯的报告](../visuals/one-report-nine-architecture-judgments/cover.png)
 

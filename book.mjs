@@ -214,7 +214,8 @@ export const collections = [
           ["etf-agent-vs-langgraph", "自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
           ["agent-vs-backend-development-panorama", "Agent 开发与后台开发有什么不同：从一次请求到长期个人助手"],
-          ["one-report-nine-architecture-judgments", "一份报告背后的九个架构判断"],
+          ["agent-architecture-uncertainty-and-complexity", "Agent 架构设计的两大难题：不确定性与复杂性"],
+          ["agent-tool-choice-and-control", "为什么给 Agent 更多工具，却希望它做更少的决定？"],
           ["agent-trust-from-claims-to-commitments", "Agent 的可信与不可信：从局部事实到系统承诺"],
           ["agent-fragility-and-antifragility", "Agent 的脆弱与反脆弱：当保护机制开始制造故障"],
           ["agent-cleanup-result-ownership", "失败已经确定，为什么还返回不了？清理与结果结算的责任边界"],
@@ -380,7 +381,15 @@ export const panoramaSeriesSlugs = Object.freeze([
   '017-prompt-to-answer-six-layer-panorama-v3',
   'agent-task-session-run-worker-schedule',
   'financial-agent-system-panorama',
-  'one-report-nine-architecture-judgments',
+  'agent-architecture-uncertainty-and-complexity',
+  'runtime-model-protocol-boundary-agent-article-v2',
+  'agent-tool-choice-and-control',
+  '019-agent-answer-publication',
+  'agent-model-runtime-mcp-skill-boundaries',
+  'agent-veto-authority-and-run-termination',
+  'code-cheaper-systems-harder-to-evolve',
+  '032-ai-development-from-bug-loop-to-task-convergence',
+  'local-improvement-is-not-system-progress',
   'agent-context-governance-principles',
   'agent-context-governance-actions',
   '025-agent-langfuse-from-trace-to-trustworthy-observability',
@@ -478,6 +487,7 @@ export const mergedArticles = {
 
 // Historical full-text editions remain readable at independent URLs but are not counted as new canonical essays.
 export const historicalEditions = {
+  "one-report-nine-architecture-judgments": "agent-architecture-uncertainty-and-complexity",
   "017-prompt-to-answer-six-layer-panorama-v1": "017-prompt-to-answer-six-layer-panorama-v3",
   "017-prompt-to-answer-six-layer-panorama": "017-prompt-to-answer-six-layer-panorama-v3",
   "multi-layer-agent-collaboration-outlook": "agent-subagent-context-specialization"

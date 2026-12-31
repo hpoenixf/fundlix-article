@@ -149,7 +149,19 @@ Traditional business and infrastructure layers already have similar roles. Agent
 
 Decoupling therefore seeks **a controlled change radius**, not zero interaction. Interfaces permit replacement; experiments identify impact; releases limit exposure. All three matter.
 
-The four-way map puts [Principle 7: draw boundaries around different reasons to change](/en/principles#principle-7) into practice. The test is whether changing one layer leaves the other layers' commitments intact.
+The four-way map puts [draw boundaries around different reasons to change](/en/principles#evolution) into practice. The test is whether changing one layer leaves the other layers' commitments intact.
+
+### Try a migration halfway through a job
+
+A new engine generates a perfect first report. Before declaring the switch a success, try a harder test. In the [morning report example](/en/articles/agent-architecture-uncertainty-and-complexity), queue the notification on the old release, accept a one-edition mute, then deploy the new release. The new worker has never seen the conversation. Can it tell that it must produce the report but skip the push?
+
+| Change just one thing | Keep this promise | If it breaks, look here first |
+| --- | --- | --- |
+| Replace the model | The same subscription and edition are muted | Was a previous interpretation stored only in a chat transcript? |
+| Replace the execution engine | The old job is still identifiable and can finish once | Does a business operation depend on a vendor session ID? |
+| Replace the delivery provider | A mute also covers the new route, and an uncertain prior send still needs reconciliation | Was the delivery decision buried in an adapter? |
+
+This is the practical test of [information hiding](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html). A detail is still exposed if every consumer must learn it during a switch. If the new channel cannot look up an old receipt, route that lookup to the old adapter until outstanding sends are reconciled. You can retire the old writer before retiring its reader.
 
 ## 4. Design the execution layer so the loop is a replaceable implementation
 
@@ -377,7 +389,7 @@ For illustration, suppose qualified-task rates on a fixed dataset are A 80%, B 8
 
 Do not rerun every combination for every change. A mail-template change can use a frozen qualified report to verify rendering, links and recipient access, then sample the full chain. A model change needs research tasks and actual tool requests, not repeated unrelated UI color checks. Changes affecting delivery ultimately need representative end-to-end tasks, because individually passing components can fail in combination.
 
-This is the comparison behind [Principle 9: attribute changes and judge the whole task](/en/principles#principle-9). A better score for one layer is not evidence that the user's whole task improved.
+This is the comparison behind [attribute changes and judge the whole task](/en/principles#comparison). A better score for one layer is not evidence that the user's whole task improved.
 
 ## 10. How do we know the financial business improved?
 

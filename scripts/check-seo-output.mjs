@@ -319,7 +319,15 @@ console.log('Article provenance verified:', authoredSchemas, 'explicit authors,'
 const panoramaIds = [
   '017-prompt-to-answer-six-layer-panorama-v3',
   'financial-agent-system-panorama',
-  'one-report-nine-architecture-judgments',
+  'agent-architecture-uncertainty-and-complexity',
+  'runtime-model-protocol-boundary-agent-article-v2',
+  'agent-tool-choice-and-control',
+  '019-agent-answer-publication',
+  'agent-model-runtime-mcp-skill-boundaries',
+  'agent-veto-authority-and-run-termination',
+  'code-cheaper-systems-harder-to-evolve',
+  '032-ai-development-from-bug-loop-to-task-convergence',
+  'local-improvement-is-not-system-progress',
   'agent-knowledge-retrieval-end-to-end'
 ]
 for (const prefix of ['', 'en/']) {

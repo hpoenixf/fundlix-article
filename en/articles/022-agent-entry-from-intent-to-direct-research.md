@@ -59,7 +59,9 @@ Eventually, we narrowed Entry's core responsibility to two basic choices:
 
 This article is not about a new intent-classification algorithm. It is about why we progressively removed complexity from Intent and Planner, and the practical problems we encountered along the way.
 
-In retrospect, simplifying Entry corresponds to [Principle 6, “Keep the minimum sufficient mechanism”](/en/principles#principle-6): if the model can make the semantic choice between Direct and Research, the entry point need not prewrite an entire research plan. We also used [Method 1, “Evaluating new features”](/en/principles#method-1) to ask what irreplaceable facts an extra Planner, Validator, or Gate actually protects, and how much cost it adds to ordinary requests.
+In retrospect, simplifying Entry corresponds to [Keep the minimum sufficient mechanism](/en/principles#principle-6): if the model can make the semantic choice between Direct and Research, the entry point need not prewrite an entire research plan. We also used [Evaluating new features](/en/principles#method-1) to ask what irreplaceable facts an extra Planner, Validator, or Gate actually protects, and how much cost it adds to ordinary requests.
+
+The [tool choice experiment](/en/articles/agent-tool-choice-and-control) asks the same question downstream. Once the user has supplied a rule, which decisions still need to be made at every step?
 
 ## 1. The Original Idea: Understand the Whole Task at the Entry Point
 

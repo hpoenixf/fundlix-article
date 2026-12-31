@@ -71,6 +71,20 @@ In the teaching system, only a report requesting charts might enter the renderin
 
 Likewise, saving input space does not justify silently dropping tools already admitted for the current request or omitting necessary protections. Removing irrelevant overhead and reducing promised capability are separate decisions.
 
+### What would justify a queue?
+
+Take a hypothetical batch of 1,000 reports. Only 40 request a chart. Creating a render job for every report writes 1,000 job records. Checking the option first writes 40, saving 960 registrations. It still renders 40 charts. A 96% reduction in registrations says nothing yet about the time a reader waits.
+
+Now ask why even those 40 jobs need a queue. If a chart is cheap, its caller can wait and a retry is harmless, a direct call on request may suffice. Change the promise to “close the page now and your chart will be waiting when you return.” Terminate the process after the report has been saved but before rendering starts. Who now knows a chart is owed?
+
+| What survives a restart? | Smallest change worth testing | How could we disprove it? |
+| --- | --- | --- |
+| The report already records a pending chart and a worker can resume it | Reuse that record and worker | Interrupt right after saving, then verify that the chart appears once |
+| Only the text survives | Persist the intent with the report and provide a recovery path | Interrupt between saving and dispatch, then check for a lost request |
+| Recovery works but a burst of charts blocks ordinary reports | Bound rendering concurrency, considering a separate queue if needed | Replay the burst and measure ordinary delivery time and chart backlog separately |
+
+This is the [smallest sufficient mechanism](/en/principles#sufficiency) in practice. Remove a proposed part, name the first user promise that can now fail and construct the interruption that exposes it. If the existing worker already passes, a second queue needs a different justification. If no record survives, adding retries in memory will never recover the missing intent.
+
 ## 4. Replacement Is Finished When the Old Burden Can Leave
 
 Now replace the old chart library. One tempting upgrade adds a wrapper that tries the new renderer and falls back to the old one. Both result formats remain, and the page understands both sets of states.
@@ -124,6 +138,6 @@ That gives a developer somewhere to begin and a reviewer a way to assess whether
 - [Publication: Why Answers Need an Independent Publishing System](019-agent-answer-publication.md): the mechanisms behind bodies, attachments, and publication facts.
 - [Local Improvements Are Not System Progress](local-improvement-is-not-system-progress.md): check benefits and additional costs.
 - [Docs, code, and tests evolving together](docs-code-tests-evolve-together.md#do-not-discard-the-old-tests-as-a-group): remove obsolete requirements from routine regression runs.
-- [Architecture Principles](/en/principles): see [capability introduction and exit](/en/principles#principle-7), [feature choices](/en/principles#method-1), and [knowledge retirement](/en/principles#method-6).
+- [Architecture Principles](/en/principles): see [capability introduction and exit](/en/principles#evolution), [feature choices](/en/principles#method-1), and [knowledge retirement](/en/principles#method-6).
 
 More articles are available in the [reading catalog](/en/catalog) and [public GitHub collection](https://github.com/hpoenixf/fundlix-article). Consider a Star or share a counterexample if these ideas help your work.

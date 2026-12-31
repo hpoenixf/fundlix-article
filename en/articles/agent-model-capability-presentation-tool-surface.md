@@ -188,7 +188,9 @@ They can be correlated; none can impersonate the others.
 
 **Some architecture upgrades add a necessary constraint. Others refuse to add an unnecessary Owner. Tool Surface illustrates both.**
 
-Tool Surface applies [principle 2, “Complexity belongs with its rightful owner”](/en/principles#principle-2): admission evidence and final-request consistency need clear owners, but not another all-purpose Capability Manager. [Method 3, “Passing evidence through a research system”](/en/principles#method-3) helps distinguish the original admission fact, what the model actually sees, and the final dispatch receipt.
+Tool Surface applies [Complexity belongs with its rightful owner](/en/principles#ownership): admission evidence and final-request consistency need clear owners, but not another all-purpose Capability Manager. [Passing evidence through a research system](/en/principles#method-3) helps distinguish the original admission fact, what the model actually sees, and the final dispatch receipt.
+
+Which choices does the user still need the model to make? The [alert replay](/en/articles/agent-tool-choice-and-control) shows how two rules can keep the same number of alerts at entirely different times.
 
 ---
 

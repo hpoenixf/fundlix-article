@@ -158,13 +158,45 @@ console.log('English navigation:', englishKeys.length, 'current IDs; complete cu
 
 // Curated principles are reciprocal editorial links, not another mandatory article category.
 const principleMap = readFileSync('principles.md', 'utf8')
+// Each reading path has one named target and a reciprocal link in both languages.
+// Numbered destinations are permanent aliases for the original subject.
+const destinations = [
+  ['judgment', 1, 'runtime-model-protocol-boundary-agent-article-v2'],
+  ['choice', 0, 'agent-tool-choice-and-control'],
+  ['context', 5, 'agent-context-governance-principles'],
+  ['effects', 3, '019-agent-answer-publication'],
+  ['ownership', 2, 'agent-model-runtime-mcp-skill-boundaries'],
+  ['failure', 4, 'agent-veto-authority-and-run-termination'],
+  ['evolution', 7, 'agent-independent-evolution-panorama'],
+  ['sufficiency', 6, 'code-cheaper-systems-harder-to-evolve'],
+  ['outcome', 8, '032-ai-development-from-bug-loop-to-task-convergence'],
+  ['comparison', 9, 'local-improvement-is-not-system-progress'],
+]
+for (const prefix of ['', 'en/']) {
+  const map = readFileSync(prefix + 'principles.md', 'utf8')
+  const overview = readFileSync(prefix + 'articles/agent-architecture-uncertainty-and-complexity.md', 'utf8')
+  for (const [key, legacy, slug] of destinations) {
+    const row = map.split('\n').filter(line => line.includes('id="' + key + '"'))
+    if (!overview.includes('](/' + prefix + 'articles/' + slug + ')')) {
+      throw Error('Overview missing companion essay: ' + prefix + slug)
+    }
+    if (row.length !== 1 || !row[0].includes('](/' + prefix + 'articles/' + slug + ')') ||
+        (legacy && !row[0].includes('id="principle-' + legacy + '"'))) {
+      throw Error('Invalid architecture destination: ' + prefix + key)
+    }
+    const article = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
+    if (!article.includes('](/' + prefix + 'principles#' + key + ')')) {
+      throw Error('Missing architecture return link: ' + prefix + slug)
+    }
+  }
+}
 const principleLinks = new Map()
 for (const row of principleMap.split('\n')) {
-  const anchor = row.match(/id="(principle-[1-9]|method-[1-7])"/)?.[1]
-  if (!anchor) continue
+  const anchors = [...row.matchAll(/<span id="([a-z0-9-]+)">/g)].map(match => match[1])
+  if (!anchors.length) continue
   for (const [, slug] of row.matchAll(/\]\(\/articles\/([a-z0-9-]+)\)/g)) {
     if (!principleLinks.has(slug)) principleLinks.set(slug, new Set())
-    principleLinks.get(slug).add(anchor)
+    for (const anchor of anchors) principleLinks.get(slug).add(anchor)
   }
 }
 for (const [slug, anchors] of principleLinks) {

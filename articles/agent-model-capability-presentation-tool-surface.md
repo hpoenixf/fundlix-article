@@ -188,7 +188,9 @@ node --test --test-concurrency=1 --test-name-pattern='^3\.4 fixture child shares
 
 **有些架构升级，是增加一道必要的约束；有些架构升级，则是拒绝增加一个不必要的 Owner。工具表面的演进恰好同时体现了这两件事。**
 
-工具表面的设计体现了[原则 2「复杂度必须归属正确的 Owner」](/principles#principle-2)：工具表面的原始准入依据和最终请求一致性需要有清楚的负责者，却不必再生出一个包办全部能力的 Manager。具体检查则借助[方法 3「证据传递与投影」](/principles#method-3)，将原始准入事实、模型实际可见投影与最终派发回执分开核对。
+工具表面的设计体现了[复杂度必须归属正确的 Owner](/principles#ownership)：工具表面的原始准入依据和最终请求一致性需要有清楚的负责者，却不必再生出一个包办全部能力的 Manager。具体检查则借助[证据传递与投影](/principles#method-3)，将原始准入事实、模型实际可见投影与最终派发回执分开核对。
+
+把工具清单缩短以后，模型还保留着用户需要的选择吗？[提醒回放实验](/articles/agent-tool-choice-and-control)给出了一个反例，两套规则留下的提醒一样少，时刻却完全不同。
 
 ---
 

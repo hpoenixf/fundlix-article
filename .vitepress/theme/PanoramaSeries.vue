@@ -40,9 +40,41 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['金融业务全景', '从投资者、机构和责任治理三个视角，分清研究、金融数据、业务授权与真实交易效果。'],
     en: ['FINANCIAL SYSTEMS', 'Connect investors, institutions and accountability while distinguishing research, financial data, authorization and real effects.']
   },
-  'one-report-nine-architecture-judgments': {
-    zh: ['架构决策全景', '以一份可回读的文档报告贯穿九个架构判断：分工、权限、证据、恢复、交付和长期演进。'],
-    en: ['ARCHITECTURE DECISIONS', 'Use one verifiable document report to explore nine design judgments about ownership, permissions, evidence, recovery, delivery and evolution.']
+  'agent-architecture-uncertainty-and-complexity': {
+    zh: ['架构总论', '一条已排队的日报推送还能拦住吗？从预测的限度出发，理解控制与信息隐藏怎样帮助架构设计。'],
+    en: ['AGENT ARCHITECTURE', 'Can you stop a queued push? Explore the limits of prediction, feedback and information hiding.']
+  },
+  'runtime-model-protocol-boundary-agent-article-v2': {
+    zh: ['语义与事实', '模型说任务做完了，程序该相信哪一部分？沿着一次调用划分语义判断、规则和执行记录。'],
+    en: ['JUDGMENT AND FACT', 'Trace a tool call and distinguish a model’s interpretation from the rules and records that establish what happened.']
+  },
+  'agent-tool-choice-and-control': {
+    zh: ['工具与控制', '两套规则都把四条提醒减到两条，为什么留下来的时刻完全不同？用回放判断该把什么选择留给模型。'],
+    en: ['TOOL CHOICE', 'Two filters keep two alerts each, at entirely different times. Replay the decisions to see what the model should choose.']
+  },
+  '019-agent-answer-publication': {
+    zh: ['发布与生效', '跟踪一份答案从候选稿到实际可见的过程，区分批准、执行和最终效果。'],
+    en: ['PUBLICATION', 'Follow a draft to a visible answer and separate approval, execution and observable effects.']
+  },
+  'agent-model-runtime-mcp-skill-boundaries': {
+    zh: ['模块分工', '模型、运行时、工具和技能各自需要知道什么？找出一条规则真正应该维护在哪里。'],
+    en: ['OWNERSHIP', 'Decide which rules belong to the model, runtime, tool or skill and where to maintain them.']
+  },
+  'agent-veto-authority-and-run-termination': {
+    zh: ['故障范围', '一份资料打不开，哪些结论还成立？跟随失败、重试和恢复判断何时应该结束任务。'],
+    en: ['FAILURE SCOPE', 'When one source fails, which claims survive? Follow retries, recovery and the final decision to stop.']
+  },
+  'code-cheaper-systems-harder-to-evolve': {
+    zh: ['最小充分机制', '加了一张可选图表，谁开始为它付费？看清普通路径的成本与旧机制退出的条件。'],
+    en: ['SUFFICIENCY', 'Who pays for an optional chart? Count the costs on the ordinary path and decide when an old mechanism can retire.']
+  },
+  '032-ai-development-from-bug-loop-to-task-convergence': {
+    zh: ['用户任务验收', '从一份迟迟交不出的周报，倒推第一份可用结果需要什么证据。'],
+    en: ['USER OUTCOMES', 'Work back from a missing weekly report to the evidence needed for a first usable result.']
+  },
+  'local-improvement-is-not-system-progress': {
+    zh: ['对照与归因', '同一批任务里，谁获益、谁退步？从局部指标走到用户结果，查清差异来自哪里。'],
+    en: ['COMPARISON', 'Compare the same tasks, including regressions, and trace a local metric to its consequences for users.']
   },
   'agent-context-governance-principles': {
     zh: ['上下文治理·原则篇', '目标、依据、边界、记忆、探索与进展怎样形成同一份任务视图，让每一步判断围绕目标展开。'],

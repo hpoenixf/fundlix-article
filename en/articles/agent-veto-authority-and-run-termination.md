@@ -38,6 +38,20 @@ The lifecycle is the logic managing one research execution, called a **Run**, fr
 
 Do not look only for a literal `deny`. Throwing an exception, returning early, or filtering a candidate answer may all turn a local failure into a global stop. Ask: **Which effect does this decision prevent, and is the evidence sufficient?**
 
+### Keep the failure fixed and change one sentence
+
+Suppose the three documents are fee schedules. A charges 18 and B charges 12 for the same service, in the same units and period. C cannot be opened. What should the reader see?
+
+| User request | Supported result | What remains unresolved |
+| --- | --- | --- |
+| “List every fee you can verify.” | A and B, with their sources and the gap for C | C's fee |
+| “Tell me which of the three is cheapest.” | B costs 6 less than A | The winner. C could charge 8 or 20. |
+| “Send one comparison only when all three have been verified.” | Keep the authorized work in progress | Do not send the partial comparison. |
+
+In all three runs the file reader returns the same error. The first user can use the list, the second still needs an answer, and the third has explicitly forbidden early delivery. **Draw the dependency from the promise back to the missing fact.** Now change the failure itself. If the shared permission to disclose these documents has been revoked, even a correct comparison of A and B cannot be released under that permission.
+
+This is why the [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) can keep a report while holding its notification. The two operations have different prerequisites. Check those prerequisites before deciding what can survive.
+
 ## 2. A research note should not become a master switch
 
 ETF Agent has used an optional list of questions called **Research Needs**. Think of it as a note on the analyst's desk: useful for organizing work, but neither an authorization document nor a certificate of completion.
@@ -89,21 +103,7 @@ For the three documents, an honest result says: “Documents one and two were co
 
 We did not add a dedicated failure-deciding Agent. The existing lifecycle needs to own the actual decision to continue, recover, finalize, or settle—not merely write `failed` after other modules have made that decision independently.
 
-~~~mermaid
-graph TD
-LocalOperation --> LocalDecision
-LocalDecision --> ContinueWork
-LocalDecision --> EscalateFacts
-EscalateFacts --> RunLifecycle
-RunLifecycle --> BoundedRecovery
-RunLifecycle --> MainFinalization
-RunLifecycle --> DurableSettlement
-BoundedRecovery --> ContinueWork
-MainFinalization --> Publication
-Publication --> DurableSettlement
-~~~
-
-The branches map directly to user-visible work:
+The reader records the failed attempt. If another authorized input is ready, work can proceed. When a decision requires the remaining budget or the full request, pass the facts to the run lifecycle. It can resume bounded work, ask the main agent to finish with existing evidence, or settle immediately. If there is an answer, preserve the publication outcome in the final record.
 
 | What happened? | Possible response | Constraint to retain |
 | --- | --- | --- |
@@ -133,18 +133,15 @@ A Child follows the same separation. A closed physical model request does not pr
 
 Closing a browser page leaves an observation channel; pressing Stop expresses cancellation. These are different events. Reconnection should read the original task rather than start a new investigation simply because a subscription reopened.
 
-~~~mermaid
-graph TD
-Running --> Detached
-Detached --> Running
-Running --> Settled
-Detached --> Settled
-Running --> CancelRequested
-CancelRequested --> Settled
-Settled --> ReplayOriginal
-~~~
+Take a reader who leaves the page at 10:01 and returns at 10:03. What should the new connection attach to?
 
-`Detached` means the connection left. `Settled` means the task has recorded its actual outcome. The diagram describes connection versus task lifecycle; it does not promise arbitrary continuation after a server-process crash.
+| What happened at 10:02? | What should appear at 10:03? | What would be a mistake? |
+| --- | --- | --- |
+| The same run kept working | Current progress on that run | Starting a second run |
+| The run finished while the reader was away | Replay its recorded outcome | Repeating a save to recreate the screen |
+| A cancellation was requested elsewhere | The request and any confirmed outcome | Assuming the outside service stopped instantly |
+
+A disconnected client and a crashed worker can look identical on screen. Only the latter needs execution recovery. A reconnect alone proves nothing about which steps can be repeated.
 
 A server-side ending also cannot prove the browser received every passage. Generation, commit, transmission, and client display are separate observations. Failure of passage two must not erase passage one; the existence of passage one does not prove the whole question was answered. An attachment needs its own storage and access outcome.
 
@@ -162,6 +159,6 @@ Ousterhout's discussion of [modularity and information hiding](https://web.stanf
 
 For the three documents, the judgment is straightforward: compare what was read, retain the missing part explicitly, preserve saved work, and stop when continuing is unsafe. **A module may say “I cannot do this step.” That does not automatically mean “the entire task has no remaining value.”**
 
-See [principle 4: local failure scope](/en/principles#principle-4) and [method 2: responsibility and rejection review](/en/principles#method-2). For further investigation, read [failure diagnosis](agent-failure-is-a-boundary-problem.md) and [testing and evaluation](honest-agent-evaluation.md).
+See [local failure scope](/en/principles#failure) and [responsibility and rejection review](/en/principles#method-2). For further investigation, read [failure diagnosis](agent-failure-is-a-boundary-problem.md) and [testing and evaluation](honest-agent-evaluation.md).
 
 More essays are available at the [Fundlix reading site](https://hpoenixf.com/fundlix-article/). Examples and counterarguments are welcome through the [GitHub collection](https://github.com/hpoenixf/fundlix-article); consider a Star if it helps.

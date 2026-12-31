@@ -520,7 +520,7 @@ For the architect, the practical rule is equally specific. When material moves f
 
 We borrow established lineage ideas such as [W3C PROV](https://www.w3.org/TR/prov-o/), but reject a single global `trusted=true` as a proxy for financial correctness. Original sources, applicable methods, committed delivery and later access are protected by the owners responsible for those facts. When the financial comparison cannot be justified, the agent can retain supported findings while stating what is unknown.
 
-**The value of a trustworthy evidence chain is not to make all AI conclusions automatically trustworthy. It is to let humans and future agent runs genuinely recheck the conclusions that matter.** A related engineering checklist is available in [Principle 3](/en/principles#method-3).
+**The value of a trustworthy evidence chain is not to make all AI conclusions automatically trustworthy. It is to let humans and future agent runs genuinely recheck the conclusions that matter.** See [the evidence checklist](/en/principles#method-3).
 
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion

@@ -1,8 +1,9 @@
 ---
-description: "Centralizing a tool definition does not guarantee correct ownership. Two design evolutions clarify the roles of models, skills, capability interfaces and Runtime, including when hooks or wrappers help and which protections must survive their removal."
+description: "A query returns both funds but leaves their overlap unknown. Trace the tool definition, research method, permission checks and call receipts to decide who owns each rule and what must survive a wrapper’s removal."
 readingBrief:
   takeaways:
-    - "Models interpret questions, Skills supply methods, tools define capabilities, and Runtime records permissions and execution."
+    - "Put a fact in the care of whoever can explain it, detect a change and correct it. One central definition can still be in the wrong place."
+    - "Models interpret questions, Skills supply methods, providers define tool semantics, and Runtime coordinates access checks and records execution."
     - "Use hooks for deterministic field changes. If every result needs business restructuring, improve the tool interface."
     - "Move authorization and source checks before removing a wrapper. Tool visibility still requires invocation checks."
     - "If a complete result does not fit, report it as unavailable rather than silently returning only the first few items."
@@ -13,13 +14,15 @@ readingBrief:
 ---
 # From Asking the Model to Do Less to Asking Runtime to Own Less: Model, Runtime, MCP, and Skill Responsibilities
 
-**When adding AI to an application, the hard part is not only making it do things. It is deciding who is responsible for each thing.**
+A portfolio query returns two records. Two requested, two returned, followed by a reassuring field, `complete: true`.
 
-Consider a teaching example. A teammate asks an assistant to compare two fund documents and save a report. The model can understand which terms changed. A reading tool retrieves the actual files. Storage confirms whether the report was written. A single “supervisor” might appear convenient, but it becomes harder to say whose decision is authoritative when something fails.
+The user asked two questions. “Which funds are in my dividend and low-volatility group? Do they overlap too much?” We can answer the first, yet we can’t even calculate an overlap ratio for the second. Who made that claim of completeness, and what exactly does it cover?
 
-This article asks an ordinary system-design question: **Which decisions require understanding, and which should be made from facts by tools and programs?** We begin with four roles, then revisit two actual directions in ETF Agent: asking the model to maintain too much execution state and later allowing Runtime to duplicate business-tool definitions.
+An engineer might be tempted to add a rule reminding the agent to be cautious even with complete data. Pause for a moment. **Who can establish that both records came back? Who knows what other evidence we need? Who decides whether to look further?** Put all three judgments in a single supervisor and a change to a holdings table may end up touching both research and permissions code.
 
-Here **Model** interprets and selects; **Skill** provides a method; **MCP tools** expose available capabilities; and **Runtime** records permissions, calls, and outcomes. This is a responsibility map, not a demand to deploy four separate services. Historical claims reflect September 2026 records; a proposed replacement is not automatically a completed migration.
+In ETF Agent we made two changes that seem to pull in opposite directions. First we had the model repeat too much execution state. Later we put too much business interpretation in Runtime. Start with a simple question about whether a report was saved and follow the two changes back to those holdings. The reason for both decisions becomes clearer.
+
+In this design the **Model** interprets and chooses, a **Skill** describes a research method, providers expose capabilities through **MCP tools**, and **Runtime** coordinates access checks, calls and result recording. All four responsibilities can live in one process. The historical sections use September 2026 records and distinguish partial integration from full replacement.
 
 ## 1. “I saved the report” is not proof that a file exists
 
@@ -39,7 +42,7 @@ Research therefore moved toward native tool calls: the model proposes what to re
 
 ## 2. Programs record execution facts; they do not choose the research thesis
 
-“How many reads remain?”, “Was the file really saved?”, and “Is this private document in scope?” have verifiable answers. Runtime and the relevant effect owner should determine them from real records rather than model guesses.
+Suppose a teammate asks the assistant to compare two fund documents, list the key changes and save a report. Reads remaining come from the run budget. Evidence of a saved report comes from storage. Access to a private document depends on authorization. Runtime will use all three records when resuming a task, but writing “saved” in its own log cannot create a file in storage.
 
 But the opposite extreme is also wrong. “Check reporting dates before comparing two funds” is a research method, not process scheduling. “Which portfolio data can be read” belongs with the tool that provides those capabilities. **Knowing how to execute a call safely does not confer authority to redefine its business meaning.**
 
@@ -59,98 +62,53 @@ Think of a library that already supports searches by title, author, and subject.
 
 The intended direction is to let a capability provider define its tool and let Runtime retain authorization, budgets, receipts, and output limits. The historical replacement **was not fully completed in one step**: consuming discovered tool descriptions is narrower than retiring every legacy wrapper.
 
-A useful design test is to imagine deleting the intermediate wrapper. Would the required protections still hold, while duplicate names and mappings disappear? If so, the wrapper may have been moving complexity rather than hiding it.
+Try a small design review. Change just one thing tomorrow and ask who would learn about it first and who would need to adapt.
+
+| What changes tomorrow? | Who would know first? | Warning sign |
+| --- | --- | --- |
+| The portfolio service replaces a group name with a stable identifier | The provider publishes the new contract. Any migration adapter needs a retirement plan. | Tool, research wrapper and Runtime keep three independent mapping tables. |
+| The research method now requires comparing disclosure dates first | The method author updates the Skill. The model chooses the next action accordingly. | The only way to change the method is to edit a shared hook for every query. |
+| A user lacks access to a portfolio | The access authority issues a decision that is enforced before execution. | The tool name vanishes from the prompt but the old call path still works. |
+| This run exhausts its read budget | Runtime restricts further actions according to usage. | The portfolio tool changes the meaning of a holdings field to accommodate this run. |
+
+Several components may legitimately change together. The question is whether they **consume one revised definition** or have to infer the new rule independently. Translating arguments for old clients during a migration can be useful. Once the last old client retires, three synchronized enum edits deserve an explanation.
 
 ## 5. Four Layers, Four Kinds of Complexity
 
-~~~mermaid
-graph TD
-UserQuestion --> ModelSelectsAction
-SkillGuidance --> ModelSelectsAction
-ModelSelectsAction --> AvailableTools
-AvailableTools --> PreToolHook
-PreToolHook --> McpTool
-McpTool --> PostToolHook
-PostToolHook --> ModelContinues
-RuntimeLifecycle --> AvailableTools
-RuntimeLifecycle --> PreToolHook
-RuntimeLifecycle --> PostToolHook
-~~~
+Read down this table to trace a single call, or start with the row that describes the failure.
 
-Additional relationships in the diagram are **advisory or supporting**: SkillGuidance helps ModelSelectsAction; RuntimeLifecycle supports AvailableTools, PreToolHook, and PostToolHook.
+| Handoff | Decision | First thing to check |
+| --- | --- | --- |
+| User question and Skill reach the model | The model chooses an action using the goal and research method. | Did it misunderstand the question, or did the method omit a step? |
+| Model selects from available tools | Runtime offers candidates for the current phase and access scope. | Was the group query visible at that point? |
+| Pre-call hook receives the request | Runtime checks this invocation and applies unambiguous field conversions. | Did the dispatched group identifier match the proposal? |
+| MCP tool runs | The provider executes the query and states the scope of the response. | Did it query a group or the entire portfolio? |
+| Post-call hook processes the result | Runtime applies disclosure and size limits while preserving provenance and coverage. | Did it drop half the records and keep the completeness flag? |
+| Model uses the observation to continue | The model compares the evidence against the goal and decides whether to investigate further. | Did answering “which funds” leave “how much overlap” behind? |
 
-It illustrates responsibility. Existing implementation and local regressions reflect some of this separation, but the picture is **not** evidence that all deployments, Recovery combinations, and live-model paths have passed acceptance.
+Existing code and local regression tests reflect parts of this division. The table does not establish acceptance across every deployment, recovery combination or live model path.
 
 ### Model: semantic complexity
 
-The model interprets intent and ambiguity:
-
-~~~text
-What is the user really asking?
-What information is missing?
-Which source category should be examined next?
-Which side of conflicting evidence needs investigation?
-How should the result be explained?
-~~~
-
-These decisions are not universally expressible as deterministic rules.
+“Too much overlap” could mean buying the same product twice, holding two funds tracking the same index or having very similar underlying stocks. The model interprets the question in context and decides what else to retrieve. When sources disagree, it chooses which lead to pursue and how to explain the disagreement.
 
 ### Skill: methodological complexity
 
-A Skill is a reusable method for a class of problems, not a data service.
+Teams can develop a repeatable method. Start with the portfolio and its concentration. Look for relationship evidence on candidate funds. Check product identity, benchmark identity and underlying stock overlap separately. Report the date and coverage.
 
-For example, "Are my fund holdings redundant?" may need:
-
-~~~text
-Inspect the whole portfolio
-→ Check concentration
-→ Read relationship evidence for candidate funds
-→ Distinguish same product, same index, and measured constituent overlap
-→ State data date and coverage
-~~~
-
-Skills may declare allowed tools, required attempts, or suggested answer structure. They should not independently download holdings, own sourceRef lifecycles, cache pages, or implement Recovery.
-
-**Skills describe how this kind of task should be approached.**
+A Skill can describe this method, declare allowed tools and required attempts, or suggest an answer structure. A required read attempt cannot grant access on the user’s behalf. Fetching holdings, managing `sourceRef` lifecycles, caching pages and recovering a run belong to the systems doing that work.
 
 ### MCP: capability complexity
 
-MCP answers **what the system can do**.
+`portfolio__get_bucket_holdings` reads the holdings in a particular group. The query provider knows how to identify a group, which parameters are valid, what denominator a weight uses and when a result is complete. The provider should define the tool identity, description, input schema and meaning of its results.
 
-The owner providing a business Tool should define its identity, description, input schema, and output semantics:
-
-~~~text
-portfolio__get_bucket_holdings
-~~~
-
-This method already states a concrete capability: read holdings in a Portfolio bucket. Rewrapping it as a vague Runtime business Tool and mapping it back adds no inherent value.
-
-**MCP is a capability interface, not merely a data connector.**
+MCP lets applications discover and call those capabilities. Two services can both speak MCP and still use different denominators. Translating the tool name into `read_portfolio` and back leaves that question unanswered.
 
 ### Runtime: process complexity
 
-Runtime determines how one Run progresses:
+Runtime records the phase, budget, consumption and cancellation state of a task. It schedules checkpoints, uses receipts to recover or continue work, coordinates publication and determines when the run ends.
 
-~~~text
-Phase
-Budget and usage
-Cancellation
-Checkpoint
-Recovery
-Receipt
-Continuation
-Publication orchestration
-Terminal condition
-~~~
-
-It can state:
-
-~~~text
-remainingReadActions = 3
-phase = finalization-only
-~~~
-
-It should not redefine which business methods belong to Portfolio, Market, or Web merely because it owns those process facts.
+Take `remainingReadActions = 3` and `phase = finalization-only`. There may be three reads left in the budget, yet a phase restricted to finalization still rules out new reads. Runtime can make that decision without knowing what a dividend strategy is or redefining the tools offered by portfolio, market and web services.
 
 ## 6. One Portfolio Question, Four Different Responsibilities
 
@@ -160,31 +118,7 @@ Consider the **synthetic** user request:
 
 The following is a teaching example, not a real holding record or current wire contract.
 
-The model interprets the task:
-
-~~~json
-{
-  "goal": "Inspect composition and potential redundancy in the dividend/low-volatility bucket",
-  "nextStep": "Read this bucket's holdings, then fetch relationship evidence as needed"
-}
-~~~
-
-The Skill provides methodology:
-
-~~~text
-Do not infer redundancy from fund names.
-Separate product relationships, identical benchmarks, and measured constituent overlap.
-Partial look-through coverage is not a full-portfolio overlap ratio.
-~~~
-
-MCP provides actual capabilities:
-
-~~~text
-portfolio__get_bucket_holdings
-portfolio__get_portfolio_relationships
-~~~
-
-A simplified bucket-read result might be:
+The model separates “which funds” from “how much overlap.” The Skill treats names as clues. Read the group with `portfolio__get_bucket_holdings` first. If needed, use `portfolio__get_portfolio_relationships` to examine relationships and the scope of the evidence. Here is a possible response to the first call.
 
 ~~~json
 {
@@ -211,45 +145,33 @@ A simplified bucket-read result might be:
 }
 ~~~
 
-Runtime does not need to decide whether "too much dividend/low-volatility exposure" is a sensible investment assessment.
+Back to `complete: true`. Suppose the tool contract says these two items cover the whole group, amounts are in yuan and weights use the total market value of the same portfolio at one point in time. We can already give a useful answer.
 
-It needs to establish that the Portfolio capability was granted, the tool invocation is permitted, the result was received, size limits were respected, and the receipt was persisted.
+> You hold two funds in this group, 10,000 yuan in A and 7,000 in B. Together they account for 17,000 yuan, or 13.6% of your portfolio. We still don’t know how many stocks they have in common.
 
-Each layer handles the complexity it actually owns.
+Why keep that last sentence? Construct two portfolios. In one, the funds own exactly the same stocks with identical weights. In the other, they have no stocks in common. **The JSON above could be identical in both portfolios.** Adding 8% and 5.6% again will still give us the group’s share of the portfolio.
+
+The tool promises completeness for the list of funds in the group. If the relationship query establishes only a shared benchmark, that’s all we can report. A weighted overlap ratio requires comparable underlying holdings and weights for the same date or a precomputed result with an explicit definition and coverage. “Too much” depends on whether the user cares about the number of products, concentration risk or another goal.
+
+This makes a small regression test. Supply just those two records. Ask for the group’s value and weight and for an explanation of what’s missing to establish overlap. If the assistant refuses to report even the value, a rule has blocked a supported claim. If it reports 13.6% overlap, use the table above to ask whether the tool omitted the denominator, a hook [dropped the scope from context](/en/articles/agent-context-governance-principles) or the model misread the result.
+
+Runtime can correctly check access, execution, result size and receipt persistence in both portfolios without deciding which one is more diversified.
 
 ## 7. Hooks Govern Mechanics, Not Business Semantics
 
-Returning business capability definitions to MCP does **not** remove deterministic checks from Tool execution. **PreToolUse** and **PostToolUse** remain useful for mechanical cross-layer governance.
+Shared pre-call and post-call hooks save work when every tool needs the same mechanical checks. The challenge is recognizing where business interpretation begins.
 
 ### PreToolUse: deterministic single-field corrections
 
-Appropriate examples:
+Converting `2026/9/30` to `2026-09-30` in a date field or ten thousand to `10000` in an amount field denominated in yuan is easy to test. Security codes need a known market. Enum aliases need reviewed, one-to-one mappings.
 
-~~~text
-2026/9/30 → 2026-09-30
-1万 (ten thousand) → 10000
-Security-code normalization after a market is explicitly selected
-Human-reviewed one-to-one enum aliases
-~~~
-
-These are stable when the field is identified, the mapping is unique, and no full-sentence interpretation is needed.
-
-Inappropriate example:
-
-~~~text
-"Tencent has fallen a lot recently"
-→ Guess the user meant 0700.HK and wants to consider reducing exposure
-~~~
-
-That is semantic interpretation and belongs to the model.
+“Tencent has fallen a lot recently” is different. Even if we can infer the security, nothing in that sentence establishes “look up 0700.HK and decide whether to reduce the position.” We don’t yet know the question.
 
 ### PostToolUse: narrow and preserve, do not rebuild the business model
 
-Useful behaviors include sensitive-field removal, bounded result projection, final size checks, and preservation of **coverage/provenance**.
+Remove sensitive fields, project the content the model needs, check its final size and keep provenance and coverage. Removing an account number leaves a group’s holdings list complete. Removing the second fund changes that claim.
 
-If every tool result needs fresh classification, aggregation, pagination, or business-meaning reconstruction inside PostToolUse, that is evidence the Tool Interface may be wrong.
-
-Return to MCP and define a scenario-appropriate view instead of growing a second business layer in Runtime/Hooks.
+If a hook must reclassify, aggregate and paginate every result, then explain each column, ask the provider for a query view designed for this scenario. Otherwise the next change in grouping rules will require finding a second set of business definitions hidden in a shared hook.
 
 ## 8. Two changes, one lesson: centralization alone is not the goal
 
@@ -287,13 +209,13 @@ Removing indirection should remove **duplicate Owners**, not important security 
 
 ## 10. Five Questions for Locating Agent Logic
 
-1. **Does this require interpreting meaning?** If yes, **Model**: user intent, investigation choice, conflicting evidence, explanation.
-2. **Does it describe how this task class should be performed?** If yes, **Skill**: investment-overlap analysis, tool-attempt guidance, answer structure.
-3. **Does it define what the system can do?** If yes, **MCP/capability Owner**: read portfolios, query funds, browse pages, fetch constituents.
-4. **Is it an objective state of the running task?** If yes, **Runtime**: budgets, cancellation, receipts, checkpoints, Recovery, terminal settlement.
-5. **If this layer were deleted, where would its complexity go?** If it spreads to callers, the layer may be valuable. If absorbed by a deeper Owner, deepen that Owner. If all that disappears is mapping, copied schemas, aliases, and tests for dead paths, deletion is probably right.
+1. **Does it require interpreting meaning?** Test the model with two similar requests serving different goals. Can it change investigation strategy, resolve conflicting evidence and explain its choice?
+2. **Does it describe how to approach this class of task?** Put the overlap procedure, suggested queries and answer structure in a Skill. The method should survive a change of account.
+3. **Does it define what the system can do?** The providers of portfolio, fund, web and index queries should still be able to explain each field after we change the agent.
+4. **Is it a fact about this run?** Runtime should use original records to explain budgets, cancellation, checkpoints, receipt associations, recovery positions and the terminal state after restart.
+5. **If this layer disappeared, where would the complexity go?** If every caller would have to restore a check, the layer may be valuable. If the service holding the evidence can absorb the check, move it and verify the new path before deleting the old one. If only mappings, copied schemas, aliases and tests for those copies disappear, removing the layer saves work.
 
-The fifth question prevents "three Owners → one" from becoming the end of architecture review. **One Owner can still be the wrong Owner.**
+The fifth question reveals the original oversight. **Merging three definitions into one solves synchronization. Giving that definition to whoever learns first when the rule changes solves ownership.**
 
 ## 11. How Does This Responsibility Map Compare with Existing Agent Frameworks?
 
@@ -317,27 +239,16 @@ The case explains **why even one remaining tool definition can live with the wro
 
 ## Conclusion: Decide Who Owns the Next Rule
 
-Moving from AgentTurn to native tool calls taught us to let models research while Runtime records what happened. The second half matters equally: **Runtime being able to do something does not make it the owner of that action's business meaning.**
+Keep that `complete` flag. Have the portfolio provider define exactly which collection it covers. Carry that meaning through the call path. The model can then use the research method to decide which of the user’s questions the evidence supports.
 
-Whether an API returned fund data is a tool or source fact. Whether another risk measure is needed is a research judgment. Whether a proposed action was authorized and executed belongs with the owner of its effect.
+The [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) considers uncertainty and complexity together. Here we can see how they differ. A model missing the overlap ratio needs more evidence. A team that can’t locate the definition of “complete” needs to settle [who owns it](/en/principles#ownership). One more query might solve the first problem. No number of queries will solve the second.
 
-The division can be summarized as:
-
-~~~text
-Model   → Semantic complexity
-Skill   → Methodological complexity
-MCP     → Capability complexity
-Runtime → Process complexity
-~~~
-
-When reviewing a Validator, Tool, Hook, or Skill, ask: **Does this rule interpret user meaning? Does it define a reusable method or capability? Or does it govern this run's permissions, sequence, and receipts?** Different answers should not collapse into another central manager.
-
-**Let each layer maintain the knowledge it truly owns without requiring others to decide it again.** That is more sustainable than continually moving rules into Runtime. See [principle 2](/en/principles#principle-2) and [method 2](/en/principles#method-2).
+Before adding or removing a layer, [review its responsibilities and what it can reject](/en/principles#method-2). When the next rule changes, who can detect it, who can correct it, and who only needs to read the corrected result?
 
 ## Further Reading
 
-- [Don't Turn the Model into a State Machine](./runtime-model-protocol-boundary-agent-article-v2.md)
-- [Run Budget and Constraint Governance](./agent-runtime-constraint-governance-v2.md)
+- [Don't Turn the Model into a State Machine](/en/articles/runtime-model-protocol-boundary-agent-article-v2)
+- [Run Budget and Constraint Governance](/en/articles/agent-runtime-constraint-governance-v2)
 
 ## Reading and implementation scope (October 2026)
 

@@ -22,7 +22,7 @@
 | 第一次接触 Agent，先建立直觉 | [十五分钟入门](articles/agent-in-15-minutes.md) → [输入从哪里来](articles/prompt-context-rag-memory.md) → [工具如何执行](articles/tools-function-calling-mcp-skill.md) |
 | 多轮聊天、继续任务、恢复运行有什么不同 | [历史、记忆与检查点](articles/conversation-context-memory-checkpoints.md) → [运行身份全景](articles/agent-task-session-run-worker-schedule.md) |
 | 想边读边做出一份可回读的报告 | [研究项目练手篇](articles/open-etf-agent-research-project-workshop.md) → [报告复核练手篇](articles/open-etf-agent-report-review-workshop.md) → [可运行教学项目](https://github.com/hpoenixf/fundlix#quickstart) |
-| 已有系统，想看整体设计与长期演进 | [六层调用全景 V3](articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [架构原则](principles.md) → [Spec 研发全景](articles/agent-spec-driven-development-panorama.md) |
+| 已有系统，想看整体设计与长期演进 | [六层调用全景 V3](articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [不确定性与复杂性](articles/agent-architecture-uncertainty-and-complexity.md) → [架构原则](principles.md) → [Spec 研发全景](articles/agent-spec-driven-development-panorama.md) |
 
 入门系列并非互不相关的名词表：沿每篇的系列导航，从概念、深入和练手走向全景。需要查具体机制时，再进入下面的分类。
 
@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-30 · 更新 · [Agent 进阶：读懂 Fundlix 的十个核心模块](articles/agent-ten-modules.md)
-- 2026-12-30 · 更新 · [聊天记录、上下文、记忆、检查点，Agent 怎样接上过去？](articles/conversation-context-memory-checkpoints.md)
-- 2026-12-30 · 更新 · [Agent 深入：从一份报告到持续执行与专家协作](articles/open-etf-agent-v010-system-design.md)
+- 2026-12-31 · 新增 · [Agent 架构设计的两大难题：不确定性与复杂性](articles/agent-architecture-uncertainty-and-complexity.md)
+- 2026-12-31 · 新增 · [为什么给 Agent 更多工具，却希望它做更少的决定？](articles/agent-tool-choice-and-control.md)
+- 2026-12-31 · 更新 · [Publication：为什么需要独立发布系统](articles/019-agent-answer-publication.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

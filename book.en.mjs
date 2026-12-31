@@ -83,7 +83,8 @@ export const englishTitles = {
   "docs-code-tests-evolve-together": "When Tests Outgrow the Code: Helping Docs, Code, and Tests Evolve Together",
   "agent-article-code-evidence-contract": "Does the Code Really Support the Article? An Evidence Contract for Technical Writing",
   "agent-engineering-suite": "Agent Engineering Suite: Connecting Requirements to Release",
-  "one-report-nine-architecture-judgments": "Nine Architecture Judgments Behind One Report",
+  "agent-architecture-uncertainty-and-complexity": "The Two Challenges of Agent Architecture: Uncertainty and Complexity",
+  "agent-tool-choice-and-control": "Why Give an Agent More Tools and Fewer Decisions?",
   "agent-trust-from-claims-to-commitments": "What to Trust in Agent Engineering: From Local Facts to System Commitments",
   "agent-fragility-and-antifragility": "Agent Fragility and Antifragility: When Safeguards Start Causing Failures",
   "open-etf-agent-research-project-workshop": "Bring Your Own Documents to an Agent: From the First Report to a Resumable Research Project",
@@ -255,7 +256,8 @@ export const englishArticleSlugs = [
   "open-source-contribution-loop",
   "agent-article-code-evidence-contract",
   "agent-engineering-suite",
-  "one-report-nine-architecture-judgments",
+  "agent-architecture-uncertainty-and-complexity",
+  "agent-tool-choice-and-control",
   "agent-trust-from-claims-to-commitments",
   "agent-fragility-and-antifragility",
   "open-etf-agent-v010-system-design",
@@ -340,7 +342,7 @@ export const englishArticleSlugs = [
   "fundlix-life-wealth-planning-constraints"
 ] // Register only reviewed, full English editions; never summary placeholders.
 // Kept as an independently readable full-text historical edition; not counted as a new essay.
-export const historicalEnglishArticleSlugs = ['017-prompt-to-answer-six-layer-panorama', 'multi-layer-agent-collaboration-outlook']
+export const historicalEnglishArticleSlugs = ['one-report-nine-architecture-judgments', '017-prompt-to-answer-six-layer-panorama', 'multi-layer-agent-collaboration-outlook']
 
 const headings = {
   "身份、权限与业务写入": ["Identity, Authorization and Business Writes","Preserve existing accounts, sessions and business data; constrain the adoption of AI candidates."],
