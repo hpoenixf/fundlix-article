@@ -172,7 +172,9 @@ for (const filename of ['feed.xml', 'en/feed.xml']) {
 }
 for (const home of ['index.html', 'en/index.html']) {
   const html = readFileSync(resolve(output, home), 'utf8')
-  assert.ok(html.includes('github.com/hpoenixf/open-etf-agent'),
+  // The former repository name can occur in serialized sidebar data.
+  // Require a real link to the current repository in both rendered homepages.
+  assert.match(html, /<a\b[^>]*\shref="https:\/\/github\.com\/hpoenixf\/fundlix"[^>]*>/,
     'Runnable source entry must be visible in SSR homepage: ' + home)
   const productUrl = PRODUCT_SITE_URL + (home.startsWith('en/') ? '' : 'zh-CN/')
   const productLinks = [...html.matchAll(/<a\b([^>]+)>([\s\S]*?)<\/a>/g)]
