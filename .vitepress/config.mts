@@ -12,6 +12,7 @@ import { SITE_URL, READER_LANGUAGES, canonicalUrl, isLegacyArticleRoute, isNonRe
 import { englishCollections, englishArticlePath } from '../book.en.mjs'
 import { seoDescription, socialHead, articleStructuredData, breadcrumbStructuredData, structuredDataHead, landingStructuredData, setLandingStructuredData } from '../seo-content.mjs'
 import { diagramId, IMAGE_ROOT, escapeAttribute } from '../static-mermaid.mjs'
+import { architectureDiagramInlining } from '../svg-asset-policy.mjs'
 import { readableRelations, diagramDimensions, needsReadableRelations, renderRelations } from '../diagram-reading.mjs'
 
 const readingSidebar = buildReadingSidebar(collections)
@@ -66,7 +67,7 @@ export default defineConfig({
   description: '从真实工程问题出发，沿模块机制、架构判断和 AI 研发实践连续阅读，并以金融专题串联领域案例。',
   lang: READER_LANGUAGES.zh,
   base: ARTICLE_BASE,
-  vite: { define: { __FUNDLIX_PUBLICATION_PROFILE__: JSON.stringify(PUBLICATION_PROFILE) } },
+  vite: { define: { __FUNDLIX_PUBLICATION_PROFILE__: JSON.stringify(PUBLICATION_PROFILE) }, build: { assetsInlineLimit: architectureDiagramInlining } },
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {

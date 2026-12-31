@@ -19,6 +19,7 @@ import FlagshipEntry from './FlagshipEntry.vue'
 import ContinueReading from './ContinueReading.vue'
 import HomeReaderTabs from './HomeReaderTabs.vue'
 import HomeCuratedReading from './HomeCuratedReading.vue'
+import HomeSeriesEntries from './HomeSeriesEntries.vue'
 import HomeOverview from './HomeOverview.vue'
 import PanoramaSeries from './PanoramaSeries.vue'
 import FinanceTopic from './FinanceTopic.vue'
@@ -63,6 +64,7 @@ export default {
     app.component('HomeOverview', HomeOverview)
     app.component('HomeReaderTabs', HomeReaderTabs)
     app.component('HomeCuratedReading', HomeCuratedReading)
+    app.component('HomeSeriesEntries', HomeSeriesEntries)
     app.component('RecommendedReading', RecommendedReading)
     app.component('PanoramaSeries', PanoramaSeries)
     app.component('FinanceTopic', FinanceTopic)

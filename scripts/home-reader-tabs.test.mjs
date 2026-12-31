@@ -187,3 +187,33 @@ test('public domain editorial extensions add independent module reading without 
  }
  for(const suffix of ['', '.zh-CN'])assert.equal([...readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8').matchAll(/<a href=/g)].length,manifest.cards.length);
 });
+
+test('architecture and product series are separate, visible homepage sections with real bilingual destinations', async () => {
+  const { parse, compileScript, compileStyle } = await import('@vue/compiler-sfc')
+  const { build } = await import('esbuild')
+  const { createSSRApp } = await import('vue')
+  const { renderToString } = await import('@vue/server-renderer')
+  const source = readFileSync('.vitepress/theme/HomeSeriesEntries.vue', 'utf8')
+  const { descriptor } = parse(source)
+  const bundle = await build({ stdin: { contents: compileScript(descriptor,{id:'home-series',inlineTemplate:true}).content, loader:'ts', resolveDir:resolve('.vitepress/theme') }, bundle:true,write:false,platform:'node',format:'esm',external:['vue'],plugins:[{name:'vp-series',setup(b){b.onResolve({filter:/^vitepress$/},()=>({path:'vp',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'import { ref } from "vue"; export const useData=()=>({lang:ref(globalThis.__seriesLang)}); export const withBase=p=>"/article"+p;'}))}}] })
+  mkdirSync('.vitepress/cache',{recursive:true});const fixture=resolve('.vitepress/cache/series-fixture.mjs');writeFileSync(fixture,bundle.outputFiles[0].text)
+  const Component=(await import(pathToFileURL(fixture))).default
+  for (const locale of ['zh','en']) {
+    globalThis.__seriesLang=locale
+    const home=readFileSync(locale==='en'?'en/index.md':'index.md','utf8')
+    assert.ok(home.indexOf('<HomeSeriesEntries />') < home.indexOf('<details'))
+    const prefix=locale==='en'?'/en':''
+    const product='https://fundlix.net/'+(locale==='en'?'':'zh-CN/')+'learn/'
+    const html=await renderToString(createSSRApp(Component))
+    assert.match(html,/aria-labelledby="architecture-series-heading"/)
+    assert.match(html,/aria-labelledby="product-series-heading"/)
+    for(const route of ['/principles','/articles/agent-architecture-uncertainty-and-complexity','/articles/what-engineers-add-to-capable-models']){
+      assert.ok(existsSync('.'+prefix+route+'.md'))
+      assert.ok(html.includes('href="/article'+prefix+route+'"'))
+    }
+    for(const suffix of ['', '#finance','#wealth-life','#financial-records']) assert.ok(html.includes('href="'+product+suffix+'"'))
+    assert.doesNotMatch(html,/<details|\s+hidden(?:[\s=>]|$)/)
+  }
+  assert.match(source,/@media\(max-width:640px\).*grid-template-columns:minmax\(0,1fr\)/)
+  assert.deepEqual(compileStyle({source:descriptor.styles[0].content,id:'home-series',scoped:true}).errors,[])
+})
