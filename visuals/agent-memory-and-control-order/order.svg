@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">谁还剩一次重试机会？</title><desc id="d">归档可用，第一次比较超时。每格消耗一次调用。</desc>
+<rect x="0" y="0" width="760" height="488" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">04</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">谁还剩一次重试机会？</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">归档可用，第一次比较超时。每格消耗一次调用。</text>
+<text x="108" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">第 1 次</text>
+<text x="289" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">第 2 次</text>
+<text x="470" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">第 3 次</text>
+<text x="651" y="151" font-size="21" fill="#36526A" font-weight="600" text-anchor="middle">第 4 次</text>
+<rect x="24" y="174" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="108" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">读旧版</text>
+<rect x="205" y="174" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="289" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">刷新</text>
+<rect x="386" y="174" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="470" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">比较超时</text>
+<rect x="567" y="174" width="169" height="70" rx="8" fill="#007766"/>
+<text x="651" y="219" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">重试成功</text>
+<text x="25" y="283" font-size="23" fill="#36526A" font-weight="500" text-anchor="start">先读  ·  手里有旧版，第四次拿到差额 −12。</text>
+<rect x="24" y="329" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="108" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">刷新</text>
+<rect x="205" y="329" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="289" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">旧版丢失</text>
+<rect x="386" y="329" width="169" height="70" rx="8" fill="#2B5DB0"/>
+<text x="470" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">归档补取</text>
+<rect x="567" y="329" width="169" height="70" rx="8" fill="#B04C18"/>
+<text x="651" y="374" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">比较超时</text>
+<text x="25" y="438" font-size="23" fill="#36526A" font-weight="500" text-anchor="start">先刷  ·  补取用去一次，留给比较的只剩一次。</text>
+</svg>

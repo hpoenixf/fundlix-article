@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 427" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">Same first pass. What about the second?</title><desc id="d">Per 100,000 games  ·  20% miss probability on first visit</desc>
+<rect x="0" y="0" width="760" height="427" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">03</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">Same first pass. What about the second?</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">Per 100,000 games  ·  20% miss probability on first visit</text>
+<text x="27" y="147" font-size="24" fill="#132D46" font-weight="700" text-anchor="start">Independent misses</text>
+<text x="730" y="147" font-size="24" fill="#007766" font-weight="700" text-anchor="end">Recovered 16,192</text>
+<rect x="28" y="160" width="702" height="60" rx="0" fill="#DBE4EB"/>
+<rect x="28" y="160" width="560.8629000000001" height="60" rx="0" fill="#2B5DB0"/>
+<text x="48" y="200" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="start">79,895</text>
+<rect x="588.8629000000001" y="160" width="113.66784000000001" height="60" rx="0" fill="#007766"/>
+<text x="646" y="199" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="middle">16,192</text>
+<text x="27" y="272" font-size="24" fill="#132D46" font-weight="700" text-anchor="start">Persistent obstruction</text>
+<text x="730" y="272" font-size="24" fill="#36526A" font-weight="700" text-anchor="end">Recovered 0</text>
+<rect x="28" y="285" width="702" height="60" rx="0" fill="#DBE4EB"/>
+<rect x="28" y="285" width="560.8629000000001" height="60" rx="0" fill="#2B5DB0"/>
+<text x="48" y="325" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="start">79,895</text>
+<rect x="28" y="379" width="24" height="24" rx="4" fill="#2B5DB0"/>
+<text x="61" y="400" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">First pass</text>
+<rect x="270" y="379" width="24" height="24" rx="4" fill="#007766"/>
+<text x="303" y="400" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">Second pass</text>
+<rect x="524" y="379" width="24" height="24" rx="4" fill="#DBE4EB"/>
+<text x="557" y="400" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">Still missing</text>
+</svg>

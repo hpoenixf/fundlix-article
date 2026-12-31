@@ -289,6 +289,8 @@ node --test --test-concurrency=1 --test-name-pattern='^8\.2 local CLI starts sam
 
 再回看发布系统。页面写着“保存中”，用户可能愿意再等几秒。页面改成“保存失败”，用户很可能再点一次。一次错误的状态翻译，就可能促使人亲手制造第二次写入。[控制论里的反馈](/articles/agent-tool-choice-and-control)在这里有个很具体的落点。页面告诉人的状态，会改变人接下来的动作。
 
+还可以把“没找到回执”放到两个时刻各测一次。写入前查不到，和写入请求已经发出、回执还没同步时查不到，页面拿到的都可能是空列表。后一次若直接把空列表记成“从没提交”，恢复进程就会再写一遍。重启后先按原操作编号找权威记录，只有原操作具备幂等保障或已经确认未生效，才考虑重试。[交换取证和行动的顺序](/articles/agent-memory-and-control-order)，同一个空结果就可能引出不同的下一步。
+
 ## 八、统一结构之后，还要收回外围正文否决权
 
 机制集中之后，还需要回头检查：调用方是否仍能绕过它，独立决定正文消失？这也是此前两轮发布治理复盘留下的增量。
@@ -341,4 +343,4 @@ Publication 回答**谁有权发布、如何记录发布事实**；研究质量�
 
 ---
 
-[Agent 架构全景](/panorama) 06/12 · [← 上下文](/articles/agent-context-governance-principles) · [责任归属 →](/articles/agent-model-runtime-mcp-skill-boundaries)
+[Agent 架构全景](/panorama) 07/13 · [← 上下文](/articles/agent-context-governance-principles) · [责任归属 →](/articles/agent-model-runtime-mcp-skill-boundaries)

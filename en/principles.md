@@ -9,7 +9,7 @@ At 07:49 a push notification is queued. At 07:50 the user says, “Skip today’
 
 Read [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity) and [What Do Engineers Add When Models Are Already So Capable?](/en/articles/what-engineers-add-to-capable-models). What should we give a capable model? What must the system guarantee when behaviour varies? What can we remove as the model improves?
 
-Each of the eight principles and two tests below has its own essay. To trace a request, see the [six-layer walkthrough](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
+Eight principles and two tests guide the series. Principle 02 takes two essays to explore the choices available at the start and the ones that survive an action. To trace a request, see the [six-layer walkthrough](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
 
 ![Control theory and information hiding organize four principles each. Both groups face the same outcome and comparison tests.](../visuals/en/principles/reading-map.svg)
 
@@ -24,7 +24,7 @@ Start with a question from control theory. What must hold, what can we observe, 
 | Essay | Design question |
 | --- | --- |
 | <span id="judgment"></span><span id="principle-1"></span> **[01 · Let the model interpret intent and the system establish facts and enforce rules](/en/articles/runtime-model-protocol-boundary-agent-article-v2)** | What does “as usual tomorrow” mean? The model interprets it. Verify the account, time zone and active subscription against the records. |
-| <span id="choice"></span> **[02 · Keep meaningful choices and eliminate unnecessary ones](/en/articles/agent-tool-choice-and-control)** | Why unsubscribe and resubscribe for one quiet morning? Offer a way to skip one push while leaving room for clarification. |
+| <span id="choice"></span> **[02 · Keep meaningful choices and eliminate unnecessary ones](/en/articles/agent-tool-choice-and-control)** · [Part II on memory and order](/en/articles/agent-memory-and-control-order) | Why unsubscribe and resubscribe for one quiet morning? Offer a way to skip one push while leaving room for clarification. |
 | <span id="context"></span><span id="principle-5"></span> **[03 · Keep a source for every fact outside the working context](/en/articles/agent-context-governance-principles)** | The summary says “stop sending.” Can another worker recover the request and the exact edition covered by the exception? |
 | <span id="effects"></span><span id="principle-3"></span> **[04 · Distinguish proposal, approval, execution and effect](/en/articles/019-agent-answer-publication)** | Could a worker still send after the screen says “muted”? Find the write that makes the promise safe. |
 

@@ -192,6 +192,12 @@ Memory's value depends on helping the current task, not the size of the library.
 
 "Explain fees first this time" is usually an instruction for this request, not evidence of a lasting preference. Even when user preferences, task progress and reusable experience serve different purposes, first ask whether existing records can handle their scopes, provenance and revisions. Separate purposes do not automatically require separate databases. Necessary execution and audit records must not disappear in the name of a smaller context.
 
+### How long can “no second match” last?
+
+Return to the fund comparison. Yesterday we checked the full lists and found no second overlapping security within the agreed scope. Today fund B corrects its file for the same period. Fund A’s list is untouched. Can we reuse “only one”?
+
+The exclusion depends on both files and the matching rule. Reuse the parsed rows from A and recompute the intersection. If yesterday’s check covered only the first ten rows, even yesterday’s claim about the full list needs withdrawing. For a [regression test of negative findings](/en/articles/agent-memory-and-control-order), change only B. Does the assistant compare again or simply repeat yesterday’s conclusion with confidence?
+
 ## 5. Discovery: classify the gap before choosing recall, search, computation or a question
 
 ![Match the gap to the route. Different gaps need different actions. More searching cannot replace a choice.](../../visuals/en/agent-context-governance-principles/06-information-paths.svg)
@@ -292,4 +298,4 @@ Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf
 
 ---
 
-[Agent architecture](/en/panorama) 05/12 · [← Choice](/en/articles/agent-tool-choice-and-control) · [Effects →](/en/articles/019-agent-answer-publication)
+[Agent architecture](/en/panorama) 06/13 · [← Control theory II](/en/articles/agent-memory-and-control-order) · [Effects →](/en/articles/019-agent-answer-publication)

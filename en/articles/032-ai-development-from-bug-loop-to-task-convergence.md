@@ -193,4 +193,4 @@ Next time a coding agent works on weekly reports, try a more specific request th
 
 ---
 
-[Agent architecture](/en/panorama) 11/12 · [← Sufficiency](/en/articles/code-cheaper-systems-harder-to-evolve) · [Controlled comparisons →](/en/articles/local-improvement-is-not-system-progress)
+[Agent architecture](/en/panorama) 12/13 · [← Sufficiency](/en/articles/code-cheaper-systems-harder-to-evolve) · [Controlled comparisons →](/en/articles/local-improvement-is-not-system-progress)

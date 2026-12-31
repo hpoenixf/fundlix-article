@@ -176,12 +176,21 @@ for (const prefix of ['', 'en/']) {
   const map = readFileSync(prefix + 'principles.md', 'utf8')
   const overview = readFileSync(prefix + 'articles/agent-architecture-uncertainty-and-complexity.md', 'utf8')
   const sequence = ['agent-architecture-uncertainty-and-complexity',
-    'what-engineers-add-to-capable-models', ...destinations.map(row => row[2])]
+    'what-engineers-add-to-capable-models', ...destinations.flatMap(([key, , slug]) =>
+      key === 'choice' ? [slug, 'agent-memory-and-control-order'] : [slug])]
   for (const [index, slug] of sequence.entries()) {
     const source = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
     const route = id => '](/' + prefix + 'articles/' + id + ')'
     if (panoramaSeriesSlugs[index] !== slug || !map.includes(route(slug))) {
       throw Error('Architecture reading order or map mismatch: ' + prefix + slug)
+    }
+    const number = String(index + 1).padStart(2, '0')
+    if (!source.includes('](/' + prefix + 'panorama) ' + number + '/' + sequence.length + ' ·')) {
+      throw Error('Wrong architecture series position: ' + prefix + slug)
+    }
+    if (slug === 'agent-memory-and-control-order' &&
+        (!overview.includes(route(slug)) || !source.includes('](/' + prefix + 'principles#choice)'))) {
+      throw Error('Missing control theory companion link: ' + prefix + slug)
     }
     for (const other of [sequence[index - 1], sequence[index + 1]].filter(Boolean)) {
       if (!source.includes(route(other))) throw Error('Missing reading link: ' + prefix + slug + ' to ' + other)

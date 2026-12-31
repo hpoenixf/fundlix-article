@@ -216,4 +216,4 @@ Google SRE 的[服务级目标章节](https://sre.google/sre-book/service-level-
 
 ---
 
-[Agent 架构全景](/panorama) 12/12 · [← 用户任务验收](/articles/032-ai-development-from-bug-loop-to-task-convergence) · [原则速查 →](/principles)
+[Agent 架构全景](/panorama) 13/13 · [← 用户任务验收](/articles/032-ai-development-from-bug-loop-to-task-convergence) · [原则速查 →](/principles)

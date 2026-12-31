@@ -192,4 +192,4 @@ readingBrief:
 
 ---
 
-[Agent 架构全景](/panorama) 11/12 · [← 最小充分机制](/articles/code-cheaper-systems-harder-to-evolve) · [对照测评 →](/articles/local-improvement-is-not-system-progress)
+[Agent 架构全景](/panorama) 12/13 · [← 最小充分机制](/articles/code-cheaper-systems-harder-to-evolve) · [对照测评 →](/articles/local-improvement-is-not-system-progress)

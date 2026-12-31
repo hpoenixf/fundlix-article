@@ -512,4 +512,4 @@ Fundlix 目前采用自有 Runtime，而不是本文假设的 Pi + Claude 生产
 
 ---
 
-[Agent 架构全景](/panorama) 09/12 · [← 局部故障](/articles/agent-veto-authority-and-run-termination) · [最小充分机制 →](/articles/code-cheaper-systems-harder-to-evolve)
+[Agent 架构全景](/panorama) 10/13 · [← 局部故障](/articles/agent-veto-authority-and-run-termination) · [最小充分机制 →](/articles/code-cheaper-systems-harder-to-evolve)

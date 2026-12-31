@@ -192,6 +192,12 @@ ETF Agent 曾有一个受控排查案例：源端有 50 条记录，中间层只
 
 用户只说「这次先解释费用」，通常属于本轮指令，不能未经确认就升格为长期偏好。即使需要区分用户偏好、工作进展与可复用经验，也应先判断现有存储的作用域、来源和修订能力是否足够，而不是新建三套数据库。必要的执行与审计记录则不能为追求更小的上下文而被删除。
 
+### “没找到第二只”该留多久？
+
+接着前面的基金比较。昨天逐行核对了基金 A 和基金 B 的两份完整清单，确认在约定范围内没有第二只重合的证券。今天基金 B 更正了同一期持仓表。基金 A 的清单一行没动，那句“只有一只”还能沿用吗？
+
+这次排除依赖的是两份表和一套匹配规则。可以复用 A 表的读取结果，交集得重新算。若昨天只读了前十行，连昨天的全文结论也得撤回。给摘要做一道[否定性记忆的回归题](/articles/agent-memory-and-control-order)，只换掉 B 表，看看助手会重新比对，还是照搬昨天的结论。
+
 ## 五、探索：先辨认缺口，再选择找回、搜索、计算还是提问
 
 ![先辨认缺口，再选入口：四条路径解决不同性质的问题。不能用更多搜索代替必要的提问。](../visuals/agent-context-governance-principles/06-information-paths.svg)
@@ -293,4 +299,4 @@ ETF Agent 的研究便签 `researchNeeds` 负责保存一部分可修订的工�
 
 ---
 
-[Agent 架构全景](/panorama) 05/12 · [← 必要选择](/articles/agent-tool-choice-and-control) · [执行与生效 →](/articles/019-agent-answer-publication)
+[Agent 架构全景](/panorama) 06/13 · [← 控制论下篇](/articles/agent-memory-and-control-order) · [执行与生效 →](/articles/019-agent-answer-publication)

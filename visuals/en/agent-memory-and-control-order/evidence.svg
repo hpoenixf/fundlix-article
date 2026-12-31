@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 467" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">Which claim can we support?</title><desc id="d">Units of 10,000. Matching item IDs and definitions.</desc>
+<rect x="0" y="0" width="760" height="467" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">05</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">Which claim can we support?</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">Units of 10,000. Matching item IDs and definitions.</text>
+<rect x="20" y="174" width="720" height="61" rx="8" fill="#E5EDF4"/>
+<text x="116" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">Item A</text>
+<text x="292" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">80</text>
+<text x="468" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">80</text>
+<text x="644" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">0</text>
+<rect x="20" y="242" width="720" height="61" rx="8" fill="#D9F2EC"/>
+<text x="116" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">Item B</text>
+<text x="292" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">40</text>
+<text x="468" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">28</text>
+<text x="644" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">−12</text>
+<rect x="20" y="310" width="720" height="61" rx="8" fill="#132D46"/>
+<text x="116" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">Total</text>
+<text x="292" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">120</text>
+<text x="468" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">108</text>
+<text x="644" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">−12</text>
+<text x="116" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">Line</text>
+<text x="292" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">08:00</text>
+<text x="468" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">Latest</text>
+<text x="644" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">Change</text>
+<text x="23" y="425" font-size="23" fill="#132D46" font-weight="600" text-anchor="start">B accounts for the drop. Why? Check the correction notice.</text>
+</svg>

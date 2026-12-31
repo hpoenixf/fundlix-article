@@ -155,6 +155,8 @@ How do we keep the new mechanism from learning only the meeting example? Leave �
 
 Try one last removal test. Disable the chart-specific workflow. Have the reviewer approve the first revision, replace the attachment with a second revision and try sending it through the ordinary publication path. If the second chart can borrow the first approval, we removed more than duplicate orchestration. Restore the version check at the point that actually sends the attachment and try again. The promise is that the reviewer saw the chart about to go out. The user probably doesn’t care how many workflows we maintain.
 
+An old rule can outlive the code that required it. Suppose refreshing a report used to replace its attachment, so the assistant learned to save a copy first. Storage now supports versioned reads. Start a test with a refresh, then open yesterday’s chart by its ID. Include expired links and accounts without historical access. If only one group can retrieve old charts, retire the workaround only for that group. [Reversing the operations](/en/articles/agent-memory-and-control-order) tells us whom the rule still protects.
+
 ## 6. Bring Five Principles into an Ordinary Review
 
 We summarized these choices as five cautions. Each becomes a concrete review question:
@@ -186,4 +188,4 @@ More articles are available in the [reading catalog](/en/catalog) and [public Gi
 
 ---
 
-[Agent architecture](/en/panorama) 10/12 · [← Evolution](/en/articles/agent-independent-evolution-panorama) · [Task acceptance →](/en/articles/032-ai-development-from-bug-loop-to-task-convergence)
+[Agent architecture](/en/panorama) 11/13 · [← Evolution](/en/articles/agent-independent-evolution-panorama) · [Task acceptance →](/en/articles/032-ai-development-from-bug-loop-to-task-convergence)

@@ -289,6 +289,8 @@ A service might explicitly guarantee that a particular request ID and identical 
 
 Back in the publication UI, “Saving” encourages a user to wait a few seconds. “Save failed” invites a second click. Translating uncertainty into a failure message can prompt a person to issue a duplicate write. This is a practical example of [feedback in control theory](/en/articles/agent-tool-choice-and-control). What the page tells a person changes what they do next.
 
+Test an empty receipt list twice. Read it before a write and again after dispatch but before the receipt has propagated. If recovery remembers the second empty list as “never submitted,” it may write twice. On restart, look up the authoritative record by the original operation ID. Consider a retry only with an idempotency guarantee or confirmation that the operation had no effect. [Changing when we observe and act](/en/articles/agent-memory-and-control-order) can change what the very same empty list warrants.
+
 ## 8. After Unifying Structure, Reclaim Peripheral Body-Disposition Authority
 
 After centralizing the mechanism, we still have to ask: can callers bypass it and independently decide that a body disappears? That is the additional lesson from the two earlier publication-governance reviews.
@@ -341,4 +343,4 @@ The model might write a better explanation on a second attempt. But the user ask
 
 ---
 
-[Agent architecture](/en/panorama) 06/12 · [← Context](/en/articles/agent-context-governance-principles) · [Ownership →](/en/articles/agent-model-runtime-mcp-skill-boundaries)
+[Agent architecture](/en/panorama) 07/13 · [← Context](/en/articles/agent-context-governance-principles) · [Ownership →](/en/articles/agent-model-runtime-mcp-skill-boundaries)

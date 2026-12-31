@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 578" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">漏看的代价</title><desc id="d">20 次内找到的比例  ·  每档十万局  ·  独立漏看</desc>
+<rect x="0" y="0" width="760" height="578" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">02</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">漏看的代价</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">20 次内找到的比例  ·  每档十万局  ·  独立漏看</text>
+<path d="M92 448 L708 448" stroke="#DBE4EB" stroke-width="2"/>
+<text x="80" y="455" font-size="21" fill="#36526A" font-weight="500" text-anchor="end">60%</text>
+<path d="M92 378 L708 378" stroke="#DBE4EB" stroke-width="2"/>
+<text x="80" y="385" font-size="21" fill="#36526A" font-weight="500" text-anchor="end">70%</text>
+<path d="M92 308 L708 308" stroke="#DBE4EB" stroke-width="2"/>
+<text x="80" y="315" font-size="21" fill="#36526A" font-weight="500" text-anchor="end">80%</text>
+<path d="M92 238 L708 238" stroke="#DBE4EB" stroke-width="2"/>
+<text x="80" y="245" font-size="21" fill="#36526A" font-weight="500" text-anchor="end">90%</text>
+<path d="M92 168 L708 168" stroke="#DBE4EB" stroke-width="2"/>
+<text x="80" y="175" font-size="21" fill="#36526A" font-weight="500" text-anchor="end">100%</text>
+<text x="95" y="496" font-size="21" fill="#36526A" font-weight="500" text-anchor="middle">0%</text>
+<text x="170" y="496" font-size="21" fill="#36526A" font-weight="500" text-anchor="middle">5%</text>
+<text x="245" y="496" font-size="21" fill="#36526A" font-weight="500" text-anchor="middle">10%</text>
+<text x="395" y="496" font-size="21" fill="#36526A" font-weight="500" text-anchor="middle">20%</text>
+<text x="695" y="496" font-size="21" fill="#36526A" font-weight="500" text-anchor="middle">40%</text>
+<path d="M28 130 L52 130" stroke="#007766" stroke-width="5"/>
+<text x="58" y="137" font-size="21" fill="#007766" font-weight="700" text-anchor="start">整轮复查</text>
+<path d="M95 168.0 L170 169.64" stroke="#007766" stroke-width="4"/>
+<path d="M170 169.64 L245 174.66" stroke="#007766" stroke-width="4"/>
+<path d="M245 174.66 L395 195.39" stroke="#007766" stroke-width="4"/>
+<path d="M395 195.39 L695 278.34" stroke="#007766" stroke-width="4"/>
+<circle cx="95" cy="168.0" r="8" fill="#007766"/>
+<circle cx="170" cy="169.64" r="8" fill="#007766"/>
+<circle cx="245" cy="174.66" r="8" fill="#007766"/>
+<circle cx="395" cy="195.39" r="8" fill="#007766"/>
+<circle cx="695" cy="278.34" r="8" fill="#007766"/>
+<path d="M234 130 L258 130" stroke="#2B5DB0" stroke-width="5"/>
+<text x="264" y="137" font-size="21" fill="#2B5DB0" font-weight="700" text-anchor="start">短期排除</text>
+<path d="M95 190.94 L170 200.43" stroke="#2B5DB0" stroke-width="4"/>
+<path d="M170 200.43 L245 210.99" stroke="#2B5DB0" stroke-width="4"/>
+<path d="M245 210.99 L395 238.31" stroke="#2B5DB0" stroke-width="4"/>
+<path d="M395 238.31 L695 318.9" stroke="#2B5DB0" stroke-width="4"/>
+<circle cx="95" cy="190.94" r="5" fill="#2B5DB0"/>
+<circle cx="170" cy="200.43" r="5" fill="#2B5DB0"/>
+<circle cx="245" cy="210.99" r="5" fill="#2B5DB0"/>
+<circle cx="395" cy="238.31" r="5" fill="#2B5DB0"/>
+<circle cx="695" cy="318.9" r="5" fill="#2B5DB0"/>
+<path d="M439 130 L463 130" stroke="#36526A" stroke-width="5"/>
+<text x="469" y="137" font-size="21" fill="#36526A" font-weight="700" text-anchor="start">重抽</text>
+<path d="M95 253.43 L170 263.87" stroke="#36526A" stroke-width="4"/>
+<path d="M170 263.87 L245 274.61" stroke="#36526A" stroke-width="4"/>
+<path d="M245 274.61 L395 301.08" stroke="#36526A" stroke-width="4"/>
+<path d="M395 301.08 L695 371.48" stroke="#36526A" stroke-width="4"/>
+<circle cx="95" cy="253.43" r="5" fill="#36526A"/>
+<circle cx="170" cy="263.87" r="5" fill="#36526A"/>
+<circle cx="245" cy="274.61" r="5" fill="#36526A"/>
+<circle cx="395" cy="301.08" r="5" fill="#36526A"/>
+<circle cx="695" cy="371.48" r="5" fill="#36526A"/>
+<path d="M579 130 L603 130" stroke="#B04C18" stroke-width="5"/>
+<text x="609" y="137" font-size="21" fill="#B04C18" font-weight="700" text-anchor="start">永久排除</text>
+<path d="M95 168.0 L170 203.88" stroke="#B04C18" stroke-width="4"/>
+<path d="M170 203.88 L245 238.27" stroke="#B04C18" stroke-width="4"/>
+<path d="M245 238.27 L395 308.74" stroke="#B04C18" stroke-width="4"/>
+<path d="M395 308.74 L695 447.71" stroke="#B04C18" stroke-width="4"/>
+<circle cx="95" cy="168.0" r="5" fill="#B04C18"/>
+<circle cx="170" cy="203.88" r="5" fill="#B04C18"/>
+<circle cx="245" cy="238.27" r="5" fill="#B04C18"/>
+<circle cx="395" cy="308.74" r="5" fill="#B04C18"/>
+<circle cx="695" cy="447.71" r="5" fill="#B04C18"/>
+<text x="385" y="547" font-size="23" fill="#36526A" font-weight="600" text-anchor="middle">每次碰到目标时的漏看概率</text>
+</svg>

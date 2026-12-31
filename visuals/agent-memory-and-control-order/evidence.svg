@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 467" role="img" aria-labelledby="t d" font-family="Arial, Noto Sans CJK SC, sans-serif">
+<title id="t">用户问到了哪一步？</title><desc id="d">单位为万元。两版使用相同的项目编号和口径。</desc>
+<rect x="0" y="0" width="760" height="467" rx="16" fill="#F3F7FA"/>
+<rect x="24" y="23" width="55" height="40" rx="9" fill="#132D46"/>
+<text x="51" y="51" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">05</text>
+<text x="94" y="53" font-size="29" fill="#132D46" font-weight="700" text-anchor="start">用户问到了哪一步？</text>
+<text x="25" y="98" font-size="22" fill="#36526A" font-weight="500" text-anchor="start">单位为万元。两版使用相同的项目编号和口径。</text>
+<rect x="20" y="174" width="720" height="61" rx="8" fill="#E5EDF4"/>
+<text x="116" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">项目 A</text>
+<text x="292" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">80</text>
+<text x="468" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">80</text>
+<text x="644" y="215" font-size="27" fill="#36526A" font-weight="700" text-anchor="middle">0</text>
+<rect x="20" y="242" width="720" height="61" rx="8" fill="#D9F2EC"/>
+<text x="116" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">项目 B</text>
+<text x="292" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">40</text>
+<text x="468" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">28</text>
+<text x="644" y="283" font-size="27" fill="#007766" font-weight="700" text-anchor="middle">−12</text>
+<rect x="20" y="310" width="720" height="61" rx="8" fill="#132D46"/>
+<text x="116" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">合计</text>
+<text x="292" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">120</text>
+<text x="468" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">108</text>
+<text x="644" y="351" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">−12</text>
+<text x="116" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">明细</text>
+<text x="292" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">八点版</text>
+<text x="468" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">新版</text>
+<text x="644" y="153" font-size="22" fill="#36526A" font-weight="700" text-anchor="middle">变化</text>
+<text x="23" y="425" font-size="23" fill="#132D46" font-weight="600" text-anchor="start">差额来自 B。为什么改？还要查更正说明。</text>
+</svg>

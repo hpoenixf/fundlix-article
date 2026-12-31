@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-31 · New · [The Two Challenges of Agent Architecture: Uncertainty and Complexity](en/articles/agent-architecture-uncertainty-and-complexity.md)
-- 2026-12-31 · New · [Why Give an Agent More Tools and Fewer Decisions?](en/articles/agent-tool-choice-and-control.md)
-- 2026-12-31 · New · [What Do Engineers Add When Models Are Already So Capable?](en/articles/what-engineers-add-to-capable-models.md)
+- 2026-12-31 · New · [Why Can Trying Harder Lead an Agent into a Dead End?](en/articles/agent-memory-and-control-order.md)
+- 2026-12-31 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
+- 2026-12-31 · Updated · [From Bug-Fix Loops to Task Convergence](en/articles/032-ai-development-from-bug-loop-to-task-convergence.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

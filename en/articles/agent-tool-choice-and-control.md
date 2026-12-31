@@ -15,6 +15,8 @@ readingBrief:
 
 # Why Give an Agent More Tools and Fewer Decisions?
 
+**Control theory, part one** · Start with the choices a tool gives the model. [Part two runs three experiments](/en/articles/agent-memory-and-control-order) to find out which choices survive an action.
+
 There are two ways to cut four price alerts down to two.
 
 They have a curious property. The alerts they keep have absolutely no overlap.
@@ -197,6 +199,8 @@ Even if the phone received fewer messages, the market might simply have been qui
 
 The monitor checks the market every five minutes. Quotes will keep coming even if no message reaches a phone. To act on delivery outcomes, the system needs receipts or user feedback that can change its next move. Should it check for duplicates, resend, or pause for investigation? **Try asking which record would tell the program if we switched delivery off.**
 
+Suppose the assistant records “already alerted on this stock today” at 09:35 and suppresses everything that follows. The phone stays quiet at 09:40 and 09:45. What happens at 09:55? The system needs to notice that the price fell back below the threshold at 09:50. Otherwise a once useful record suppresses the very alert the user still wants.
+
 ## 5. Where a decision lives determines how little the model can see
 
 We faced a similar trade-off in [the design of the agent's entry point](/en/articles/022-agent-entry-from-intent-to-direct-research). In the design described there, the entry point chooses between a direct answer and a research run. It needn't plan every later research step.
@@ -313,4 +317,4 @@ If no combination of parameters can do that, put the prompt aside for a moment. 
 
 ---
 
-[Agent architecture](/en/panorama) 04/12 · [← Intent](/en/articles/runtime-model-protocol-boundary-agent-article-v2) · [Context →](/en/articles/agent-context-governance-principles)
+[Agent architecture](/en/panorama) 04/13 · [← Intent](/en/articles/runtime-model-protocol-boundary-agent-article-v2) · [Control theory II · Memory and order →](/en/articles/agent-memory-and-control-order)

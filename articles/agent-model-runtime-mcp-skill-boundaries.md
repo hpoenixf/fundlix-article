@@ -302,4 +302,4 @@ Native 工具循环、工具契约与 Host 能力查询的职责已经经历实�
 
 ---
 
-[Agent 架构全景](/panorama) 07/12 · [← 执行与生效](/articles/019-agent-answer-publication) · [局部故障 →](/articles/agent-veto-authority-and-run-termination)
+[Agent 架构全景](/panorama) 08/13 · [← 执行与生效](/articles/019-agent-answer-publication) · [局部故障 →](/articles/agent-veto-authority-and-run-termination)
