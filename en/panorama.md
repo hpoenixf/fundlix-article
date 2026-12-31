@@ -11,7 +11,7 @@ Start with how the system works and how business rules change decisions, then ex
 
 - New to agents? Start with [Agents in 15 Minutes](/en/articles/agent-in-15-minutes), then the [six-layer runtime panorama](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
 - Distinguishing chat from execution? Use the [execution identity panorama](/en/articles/agent-task-session-run-worker-schedule) to follow runs, model turns, request attempts and tool actions, then identify what continues through follow-ups, retries and recovery.
-- Designing a system? Start with [Nine Architecture Judgments Behind One Report](/en/articles/one-report-nine-architecture-judgments) to decide when to reuse, add or retire a mechanism.
+- Designing an agent? Start with [uncertainty and complexity](/en/articles/agent-architecture-uncertainty-and-complexity), then use [eight principles and two tests](/en/principles) to review a decision.
 - Exploring financial business and framework choices? Read the [financial agent panorama](/en/articles/financial-agent-system-panorama), then the financial-domain principles and four-way architecture comparison as needed.
 - Designing context? Read [Principles](/en/articles/agent-context-governance-principles), then [Practice](/en/articles/agent-context-governance-actions).
 - Designing a complete research experience? Choose [long-horizon research](/en/articles/agent-long-horizon-research-panorama), [end-to-end RAG](/en/articles/agent-knowledge-retrieval-end-to-end) or [client interaction](/en/articles/agent-client-interaction-panorama) to follow the task from input to delivery and subsequent use.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="488" viewBox="0 0 840 488" role="img" aria-labelledby="title desc">
+<title id="title">One record, two possible orders</title><desc id="desc">Only one update can claim a pending delivery. A send claim is not a delivery receipt.</desc>
+<rect width="840" height="488" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">One record, two possible orders</text>
+<text x="39" y="93" fill="#485f72" font-size="22" text-anchor="start" font-weight="400">Same subscription, edition and channel. Both updates require “pending”.</text>
+<rect x="26" y="123" width="788" height="155" rx="12" fill="#ffffff"/>
+<rect x="45" y="145" width="155" height="60" rx="12" fill="#e9eff6"/>
+<text x="122" y="184" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">Pending</text>
+<path d="M212 175L248 175" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M238 167l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<path d="M503 175L539 175" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M529 167l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<rect x="263" y="145" width="227" height="60" rx="12" fill="#daefe6"/>
+<text x="376" y="184" fill="#006955" font-size="24" text-anchor="middle" font-weight="700">Mute accepted</text>
+<text x="673" y="184" fill="#485f72" font-size="23" text-anchor="middle" font-weight="500">Send claim denied</text>
+<text x="53" y="250" fill="#006955" font-size="23" text-anchor="start" font-weight="600">Safe to confirm the mute. A retried job still cannot send.</text>
+<rect x="26" y="295" width="788" height="155" rx="12" fill="#ffffff"/>
+<rect x="45" y="317" width="155" height="60" rx="12" fill="#e9eff6"/>
+<text x="122" y="356" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">Pending</text>
+<path d="M212 347L248 347" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M238 339l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<path d="M503 347L539 347" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M529 339l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<rect x="263" y="317" width="227" height="60" rx="12" fill="#fae8da"/>
+<text x="376" y="356" fill="#a4431d" font-size="24" text-anchor="middle" font-weight="700">Send claimed</text>
+<text x="673" y="356" fill="#485f72" font-size="23" text-anchor="middle" font-weight="500">Mute denied</text>
+<text x="53" y="422" fill="#a4431d" font-size="23" text-anchor="start" font-weight="600">Too late to promise a mute. Delivery still needs a receipt.</text>
+</g>
+</svg>

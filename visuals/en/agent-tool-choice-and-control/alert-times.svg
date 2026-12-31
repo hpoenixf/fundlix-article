@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" role="img" aria-labelledby="title desc">
+<title id="title">Two alerts each, at entirely different times</title><desc id="desc">The 5% rule keeps 09:40 and 09:45. Crossings of 3% keep 09:35 and 09:55.</desc>
+<rect width="840" height="500" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">Two alerts each, at entirely different times</text>
+<text x="38" y="92" fill="#485f72" font-size="22" text-anchor="start" font-weight="400">Sampled every five minutes. Filled marks indicate alerts.</text>
+<path d="M172 260L807 260" stroke="#006955" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="136" y="268" fill="#006955" font-size="23" text-anchor="end" font-weight="700">3%</text>
+<path d="M172 166L807 166" stroke="#a4431d" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="136" y="174" fill="#a4431d" font-size="23" text-anchor="end" font-weight="700">5%</text>
+<path d="M220 269L330 255" stroke="#102d46" stroke-width="4" stroke-dasharray="none"/>
+<path d="M330 255L440 161" stroke="#102d46" stroke-width="4" stroke-dasharray="none"/>
+<path d="M440 161L550 151" stroke="#102d46" stroke-width="4" stroke-dasharray="none"/>
+<path d="M550 151L660 274" stroke="#102d46" stroke-width="4" stroke-dasharray="none"/>
+<path d="M660 274L770 250" stroke="#102d46" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="220" cy="269" r="8" fill="#102d46"/>
+<text x="220" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:30</text>
+<circle cx="330" cy="255" r="8" fill="#102d46"/>
+<text x="330" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:35</text>
+<circle cx="440" cy="161" r="8" fill="#102d46"/>
+<text x="440" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:40</text>
+<circle cx="550" cy="151" r="8" fill="#102d46"/>
+<text x="550" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:45</text>
+<circle cx="660" cy="274" r="8" fill="#102d46"/>
+<text x="660" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:50</text>
+<circle cx="770" cy="250" r="8" fill="#102d46"/>
+<text x="770" y="328" fill="#485f72" font-size="22" text-anchor="middle" font-weight="500">09:55</text>
+<text x="40" y="390" fill="#a4431d" font-size="22" text-anchor="start" font-weight="700">A     ≥ 5%</text>
+<path d="M211 382L229 382" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<path d="M321 382L339 382" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<rect x="427" y="369" width="26" height="26" rx="4" fill="#a4431d"/>
+<rect x="537" y="369" width="26" height="26" rx="4" fill="#a4431d"/>
+<path d="M651 382L669 382" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<path d="M761 382L779 382" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<text x="40" y="454" fill="#006955" font-size="22" text-anchor="start" font-weight="700">B    Cross 3%</text>
+<path d="M211 446L229 446" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="330" cy="446" r="14" fill="#006955"/>
+<path d="M431 446L449 446" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<path d="M541 446L559 446" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<path d="M651 446L669 446" stroke="#8498aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="770" cy="446" r="14" fill="#006955"/>
+</g>
+</svg>

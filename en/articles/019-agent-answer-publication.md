@@ -1,12 +1,13 @@
 ---
-description: "When answers appear early and change later, sending text is not enough. Preview conflicts and commits missing from runtime logs explain why publication needs durable identities, scoped degradation and recovery—without confusing saved content with task completion or research correctness."
+description: "Two answers look identical on screen. Only one comes back after a disconnect. A preview conflict and a PostgreSQL restart show how to distinguish a proposal, permission, execution and effect before retrying."
 evidence:
   implementation: "Publication mechanism implemented (as documented here)"
   scoped: "Controlled call paths and PostgreSQL recovery cases"
   live: "User-facing rendering and research semantic quality require separate validation"
 readingBrief:
   takeaways:
-    - "Generation, preview, database storage, and actual display are different facts. A temporary preview may not survive a disconnect."
+    - "The model proposes text. The system checks its intended use. A write attempt and a commit leave different evidence. Actual display needs client observations."
+    - "A timeout means confirmation did not arrive in time. Check the original request for a confirmed effect, a confirmed absence of effect or an unknown outcome before retrying."
     - "One component handles answer text and revisions: flag bad citations locally, block unauthorized content, and retain independently permitted sections."
     - "Later failures must not erase earlier legitimate answers. A saved answer does not prove task completion."
     - "Recover the original section and version, not a model rewrite. Recheck source access before display; old commits cannot bypass revocation."
@@ -20,10 +21,11 @@ readingBrief:
 
 > **Fundlix v2.2.2 public module · Publication:** Publication commits sealed text by original version. Terminal recovery reads the original receipt; missing or conflicting binding refuses before calling the model. A valid text publication does not require an optional Report file first. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/publication.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/publication-runtime.test.mjs). These are source and test references, not a new run or production acceptance claim.
 
+Imagine two browser windows showing the same research finding, right down to the final period. The server process exits. The user reopens both pages. In the first window the finding has disappeared. In the second it comes back.
 
-A research agent has queried a portfolio and retrieved materials, and the model has finally written an answer. The server already has the Markdown. Surely it only needs to forward that string to the browser.
+Which window reveals a bug?
 
-Progressive answers, source revocation, and reconnection make the problem more concrete: the body may be visible but not yet saved; one section may have been committed while the next model call can still fail; a new preview and an old receipt may share a revision number but carry different source notices. Using the outcome of the last model call to decide whether the entire answer exists would erase facts that have already occurred.
+We can’t tell yet. The first window might have displayed a temporary preview just before the process exited, too early for the save. Or the database might have committed the answer and the recovery code looked in the wrong log. **A screenshot cannot tell these cases apart.** In the first case, tell the user they saw a preview. In the second, fix the read path. Asking the model to write the answer again would resolve neither question.
 
 An actual fix in October 2026 exposed precisely this mismatch: during duplicate-content comparison, a live preview of the same revision obscured the source status of the genuinely committed receipt. Another test, involving the authenticated application and a PostgreSQL restart, found that when Publication had committed the body but the runtime log had not yet been written, rebuilding history from that log alone lost the answer.
 
@@ -47,7 +49,11 @@ Research agents, however, often need to deliver a supported partial answer, cont
 | A versioned publication is committed | A durable Publication receipt | That the browser rendered it, or that the article is correct |
 | The client receives and displays it | Delivery and DOM observations for that version | That the user read or accepted it |
 
-**The most important change is not the number of states added, but that a later stage can no longer impersonate the authority of an earlier one.**
+Turn the user’s request into something you can test. “After refreshing the page, I can still read the version I just saw.” Four questions often hidden behind a single `success` flag emerge.
+
+[What can the model decide](/en/articles/runtime-model-protocol-boundary-agent-article-v2)? It can **propose** text. Given the account, sources and intended use, what did the system **authorize**? Did the publication component actually **execute** the write attempt? Did the save **take effect**, with a recoverable receipt for that revision?
+
+An effect is measured against a promise. If the promise is “show it to me now,” a preview rendered on the client has already had an effect, even if saving fails later. If the promise is “save it for me,” a hundred previews cannot establish a commit. To deliver on “read it after a refresh,” we must also retrieve the committed text under current permissions and get it back to the client. **The same operation can fulfill one promise and leave another open.**
 
 Without a separate Publication component, if model turns or streaming transport each handled publication themselves, structural contracts, citation binding, revision identity, save ordering, and recovery decisions would become scattered across callers. Publication centralizes those shared responsibilities; it does not decide which argument is more persuasive on the model's behalf.
 
@@ -81,31 +87,17 @@ The trade-off is this: **let the model decide what to write; let the Host decide
 
 ## 3. Publication's Main Flow: Preparation, Preview, and Commit Are Different Actions
 
-The key mechanism can be summarized in one diagram. A temporary preview is an optional early-delivery path; not every Publication call has to send a preview first.
+Follow a draft through publication. At every fork, keep the Run, block and revision fixed while checking the evidence.
 
-```mermaid
-graph TD
-ModelDraft --> HostNormalize
-HostNormalize --> PublicationProposal
-PublicationProposal --> CheckOriginalSourceProof
-CheckOriginalSourceProof --> RejectDependentEffect
-CheckOriginalSourceProof --> RetainPermittedBody
-RetainPermittedBody --> DegradeOptionalAttachments
-DegradeOptionalAttachments --> OptionalPreview
-DegradeOptionalAttachments --> CommitAttempt
-OptionalPreview --> CommitAttempt
-CommitAttempt --> SaveUnknown
-CommitAttempt --> VersionedReceipt
-VersionedReceipt --> DeliverEvents
-```
+| Stage | What to check | Next step |
+| --- | --- | --- |
+| Model draft reaches the Host | Can the Host identify a valid answer channel in the original input? | Normalize it into a publication proposal and preserve the original input separately. |
+| Verify original sources | Can we establish Run, account and content identity, source permission and required inherited dependencies? | Block publication that depends on unverified material. Check independent blocks separately. Prepare permitted text for display. |
+| Handle attachments | Is the defect confined to citations, numeric slots or optional display metadata? | Mark or remove the faulty attachment locally. Keep independently permitted text. |
+| Choose delivery timing | Is early display enabled? | Optionally preview before attempting a commit, or attempt the commit directly. |
+| Attempt the commit | Can we confirm the transaction outcome? | Obtain a versioned receipt on commit. Record a definite failure as such. Leave an unconfirmed save pending verification. |
+| Deliver a committed version | Does the event match the content identified by the receipt? | Deliver events for that revision. Check client receipt and display separately. |
 
-**Relationships and decision conditions:**
-
-- **CheckOriginalSourceProof → RejectDependentEffect**: a real source on which the block depends is unauthorized, its identity is invalid, or a necessary inherited dependency cannot be confirmed. Reject only the affected effect; check independent blocks separately.
-- **CheckOriginalSourceProof → RetainPermittedBody**: the original Run, account, source, and content identities allow the effect to enter display preparation. This does not prove the prose's reasoning correct.
-- **RetainPermittedBody → DegradeOptionalAttachments**: incorrect citations, unverifiable numeric slots, and optional display metadata degrade in place rather than automatically swallowing a legitimate body.
-- **OptionalPreview → CommitAttempt**: preview may precede saving; preparation may also lead directly to a commit attempt. Preview is not mandatory.
-- **CommitAttempt → SaveUnknown / VersionedReceipt**: without a confirmable database receipt, the system cannot claim the content is saved. Only a committed fact can produce a versioned receipt.
 
 In the current implementation, the publication adapter combines the current model candidate with the evidence view actually permitted for this operation, yielding a displayable body and dependency bindings. It can finish preparation before writing to the database and let the UI see `answer-preview` early; a genuine `answer-publication` must be backed by a committed, versioned fact.
 
@@ -276,6 +268,21 @@ When answer A has already committed, subsequent research B may fail while **A's 
 
 In the [v0.47.0 strict-report test](https://github.com/hpoenixf/open-etf-agent/blob/648f3cf08bf86865362d773fa4492c9734592b29/test/report-delivery-contract.test.mjs#L11), the task can still commit and verify delivery of its answer when no report was saved, but the Run ends with `REPORT_ARTIFACT_REQUIRED`. The [exact-turn readback test](https://github.com/hpoenixf/open-etf-agent/blob/648f3cf08bf86865362d773fa4492c9734592b29/test/gui-body.test.mjs#L114) also checks that the original answer remains readable even when report artifacts or aggregate History are unavailable. Reading answers what was actually saved; it does not satisfy the report requirement, complete the Run, or rerun it.
 
+### When a receipt goes missing, should the button send again?
+
+Move the same failure to a hypothetical delivery service. A report has been saved and the user asks to send this revision to a colleague. The request times out. There is a Retry button on screen. Should pressing it send a request or look one up?
+
+| Evidence from the delivery service | What the button should do |
+| --- | --- |
+| The original request was accepted and delivery is in progress | Show progress. Acceptance tells us nothing about whether the recipient has read it. |
+| Sending completed for the same recipient and report revision | Show the original receipt and avoid sending a second copy. |
+| The service explicitly rejected the request, with no delivery and no further execution possible | Explain why. Fix the issue and check authorization again before retrying. |
+| No record is visible yet but processing may continue, or the lookup itself failed | Keep the outcome unknown. Investigate further or ask a person to reconcile it. Avoid sending under a fresh request ID. |
+
+A service might explicitly guarantee that a particular request ID and identical payload can produce just one effect within a stated period. In that case, a retry under the original identity is possible within those terms. A change of recipient or report revision, or an expired guarantee, invalidates that reasoning. A locally generated ID alone cannot constrain a remote service.
+
+Back in the publication UI, “Saving” encourages a user to wait a few seconds. “Save failed” invites a second click. Translating uncertainty into a failure message can prompt a person to issue a duplicate write. This is a practical example of [feedback in control theory](/en/articles/agent-tool-choice-and-control). What the page tells a person changes what they do next.
+
 ## 8. After Unifying Structure, Reclaim Peripheral Body-Disposition Authority
 
 After centralizing the mechanism, we still have to ask: can callers bypass it and independently decide that a body disappears? That is the additional lesson from the two earlier publication-governance reviews.
@@ -318,12 +325,10 @@ The first exceptions in some earlier runs still cannot be fully reconstructed fr
 
 The transferable criterion is simpler: **if content may appear early, be revised later, recover across processes, and depend on revocable material, then “writing an answer” and “publication facts” deserve separation. The implementation may be a deep module or a separate service.**
 
-This applies [Principle 3, “proposal, approval, execution, and effect are different facts”](/en/principles#principle-3): a model's candidate body is not the same as Publication accepting and committing it and producing a recoverable publication receipt. Recording preview, commit, and actual user reception separately prevents later failure from erasing an effect already established.
+When reviewing [proposal, authorization, execution and effect](/en/principles#effects), draw two lines on a timeline. Put the first after dispatch but before the transaction commits. Put the second after commit but before the caller receives the receipt. Imagine the process exiting at each line. The client may see a timeout in both cases. What lets the system tell them apart on restart?
 
 ## Conclusion: The Model Writes the Answer; the System Must Own the Publication Facts
 
-Looking back on this evolution, I am increasingly reluctant to treat an agent's output as a continuously growing string.
+Reopen those two browser windows. Identify the block and revision the user saw, find out whether it arrived as a preview or a committed delivery, and check Publication for the original commit. If there is a receipt, retrieve the original text under current permissions. If there was only a preview and the write definitely failed, tell the user that version was never saved. When the outcome is unclear, the interface needs room for “Still checking.”
 
-The model organizes the explanation. Publication owns candidate-body extraction, necessary local degradation, and publication disposition, turning permitted content into recoverable committed facts with identities, revisions, and source bindings. Delivery transports and displays those facts. Runtime determines how this research run ends. Real authorization and execution authority remain with their original owners. They should cooperate, but they cannot impersonate one another.
-
-**In one sentence: useful content may reach the user early, but “it was seen,” “it was saved,” and “everything succeeded” must not become the same fact.**
+The model might write a better explanation on a second attempt. But the user asked for **the version they just saw**. Even a word-for-word reproduction cannot establish whether that version was saved.

@@ -38,6 +38,20 @@ readingBrief:
 
 判断一个模块是否越权，不只看它有没有写 `deny`。抛异常、提前返回、过滤候选正文，都可能让一次局部失败变成全局停止。评审时要问：**它究竟阻止了哪一项效果，依据是否足够？**
 
+### 把报错留在原地，只改用户的一句话
+
+把三份资料换成同一种服务的价目表。计费周期和口径相同，甲收 18 元，乙收 12 元，丙那页打不开。现在看三位用户的要求。
+
+| 用户怎么说 | 已有证据够做什么 | 哪件事还做不了 |
+| --- | --- | --- |
+| “能核实多少就列多少。” | 列出甲、乙的费用和出处，标明丙缺失 | 填写丙的费用 |
+| “三家里面哪家最便宜？” | 说明乙比甲便宜 6 元 | 宣布乙最便宜。丙可能收 8 元，也可能收 20 元 |
+| “三家都核对完再一起发给我。” | 在授权范围内保留进度 | 把前两家的比较提前发出去 |
+
+三次运行，文件读取器报的错一模一样。第一位用户已经可以用这张表了，第二位最关心的问题还悬着，第三位甚至明确拒绝了提前交付。**先从答应用户的那件事往回找，看它依赖哪条缺失的事实。** 再换一种故障试试。假如三份资料共用的披露授权已经撤回，甲、乙的价格即使算得再准，也不能沿用这份授权发出去。
+
+[架构总论](/articles/agent-architecture-uncertainty-and-complexity)里，日报还可以照做，推送却得先停，原因就在这里。两件事各自成立的条件不同。把条件列出来，才知道哪些成果还用得上。
+
 ## 二、研究便签为什么不能变成总开关
 
 ETF Agent 曾有一份可选的研究问题列表，名为 `Research Needs`。它像桌面上的便签，提醒模型还有什么需要核实，而不是授权书或任务完成证书。
@@ -89,21 +103,7 @@ ETF Agent 曾有一份可选的研究问题列表，名为 `Research Needs`。�
 
 我们没有增加一个专门决定失败的 Agent。已有任务生命周期需要真正掌握继续、恢复、收尾和结算的决定，而不是只替其他模块把 `failed` 写进数据库。
 
-```mermaid
-graph TD
-LocalOperation["局部操作"] --> LocalDecision["局部决定"]
-LocalDecision --> ContinueWork["继续工作"]
-LocalDecision --> EscalateFacts["上报事实"]
-EscalateFacts --> RunLifecycle["运行生命周期"]
-RunLifecycle --> BoundedRecovery["有限恢复"]
-RunLifecycle --> MainFinalization["主代理收尾"]
-RunLifecycle --> DurableSettlement["持久结算"]
-BoundedRecovery --> ContinueWork
-MainFinalization --> Publication["发布"]
-Publication --> DurableSettlement
-```
-
-图里的分支可以直接落到用户任务上：
+读取器先记下失败的那次尝试。还有独立、获准的资料，就继续读。遇到必须结合总预算和完整要求才能判断的事，再把事实交给管理本次运行的程序。它可以让研究继续一小步，可以让主代理只用现有证据收尾，也可以直接结束。若有正文交付，结算时还得记下发布结果。
 
 | 现在发生了什么 | 可以怎样处理 | 仍要保留什么 |
 | --- | --- | --- |
@@ -133,18 +133,15 @@ Publication --> DurableSettlement
 
 用户暂时关掉页面，是离开观察通道；点击停止，是表达取消意图。两者不应混成一个状态。重连应读取原任务，不因重新订阅就创建一份新研究。
 
-```mermaid
-graph TD
-Running["运行中"] --> Detached["连接已断开"]
-Detached --> Running
-Running --> Settled["已结算"]
-Detached --> Settled
-Running --> CancelRequested["已请求取消"]
-CancelRequested --> Settled
-Settled --> ReplayOriginal["回放原记录"]
-```
+假设用户 10:01 关掉了页面，10:03 又打开。此时重新接上的，到底是什么？
 
-其中 `Detached` 表示连接离开，`Settled` 表示任务已经按实际结果结算。这个图说明连接与任务的关系，不承诺服务进程崩溃后仍能在任意位置继续。
+| 10:02 发生了什么 | 10:03 应当看见什么 | 哪种处理会弄错 |
+| --- | --- | --- |
+| 原任务一直在运行 | 原任务当前的进展 | 重新开一份研究 |
+| 用户离开期间任务已结算 | 回放已经记下的结果 | 为了还原页面再保存一遍 |
+| 用户从另一台设备请求取消 | 取消请求，以及已经确认的处理结果 | 立即宣称外部操作已经停止 |
+
+浏览器断线和后台进程崩溃，在页面上可能看起来一模一样。只有后者需要处理执行恢复。光凭重连这个动作，判断不了哪一步可以重做。
 
 服务器记录了结束，也不代表浏览器收到了全部正文。生成、提交、发送、客户端实际显示是不同观察点。第二段正文失败不能删除第一段；第一段存在也不能证明整道问题完成。附件能否打开，还要看文件自己的保存与访问结果。
 
@@ -162,6 +159,6 @@ Ousterhout 关于[模块化与信息隐藏](https://web.stanford.edu/~ouster/cgi
 
 在三份资料的例子里，完成判断不复杂：能读的如实比较，缺失的明确留下，已保存的不要抹掉，不能安全继续时停止。**一个模块可以说“这一步我做不了”，但这不自动等于“整个任务已经没有价值”。**
 
-相关判断见[原则 4：局部失败的影响范围](/principles#principle-4)与[方法 2：职责与拒绝评审](/principles#method-2)。进一步排查可读[失败归因](agent-failure-is-a-boundary-problem.md)和[测试与评测](honest-agent-evaluation.md)。
+相关判断见[局部失败的影响范围](/principles#failure)与[职责与拒绝评审](/principles#method-2)。进一步排查可读[失败归因](agent-failure-is-a-boundary-problem.md)和[测试与评测](honest-agent-evaluation.md)。
 
 更多文章见 [Fundlix 阅读站](https://hpoenixf.com/fundlix-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供反例。
