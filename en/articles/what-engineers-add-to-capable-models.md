@@ -42,7 +42,27 @@ For this earnings report, help the model see distinctions it couldn’t see befo
 
 The company, its figures, the replies and the systems in this article are fictional. We can check the arithmetic and design a fair experiment. Which intervention works best with the model you use is an empirical question.
 
-## 1. You read the API documentation. Did the model?
+## 1. What could go wrong with one more instruction?
+
+My first instinct is to add a line too.
+
+> When the user mentions Q3, answer with figures for the quarter alone.
+
+It sounds sensible for the original question. Try another.
+
+> Look in the third-quarter report. How much more did we earn in total through September than a year ago?
+
+Here “third-quarter” tells us which document to open. The user wants a cumulative figure. Fine, add an exception for “in total.”
+
+> How much did we earn in total during those three months of Q3?
+
+I’d close the editor at this point. **I set out to fix a misread number and found myself writing a grammar for ordinary conversation.**
+
+One reminder is worth testing. “Check the period in the question against the period covered by the figure.” That gives the model something to verify while leaving it free to interpret “Q3” in context.
+
+There’s a catch. The model has to be able to see which period the number covers.
+
+### Your turn to write the card
 
 When I’m building a front end against an unfamiliar API, I have a habit. I find a record I recognize on the page, open the response and work through a few fields that are easy to get wrong. Dollars or cents? Local time or UTC? Does an empty array mean there’s no data, or that I don’t have access?
 
@@ -213,6 +233,8 @@ Several similar boundaries appear on the way from reading a filing to delivering
 Permission to buy a document says nothing about whether it can be sent to someone else. The model can see how the two requests relate. The system must preserve the scope of each one. That makes “give the model room” more concrete. **Let it decide what to investigate first. Enforce a separate limit on what it can spend.**
 
 ## 7. What would we take to next week’s review?
+
+I’d ask the product lead to put this answer into the report the user has to deliver. If the text says “down 10%” and the chart next to it still says “Q3 up 20%,” the report cannot go out. Switch to cumulative evidence alone and that quarterly slot should remain empty, with an explanation of what’s missing. Check [the user’s actual task](/en/articles/032-ai-development-from-bug-loop-to-task-convergence) all the way to that page before trying to attribute an improvement.
 
 Our manager could reasonably ask a question at this point.
 
