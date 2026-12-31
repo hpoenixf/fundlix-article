@@ -46,6 +46,8 @@ Plan A raises the threshold to 5% and keeps alerting at every qualifying sample.
 
 ![The 5% rule keeps 09:40 and 09:45. Crossings of 3% keep 09:35 and 09:55.](../../visuals/en/agent-tool-choice-and-control/alert-times.svg)
 
+*Compare the marks in the two rows to see which plan kept the interruptions.* [Enlarge diagram](../../visuals/en/agent-tool-choice-and-control/alert-times.svg)
+
 Say you're in a meeting. At 09:35 you learn that the stock is up over 3%. The phone buzzes twice more in the next ten minutes. Those two interruptions are what prompted the complaint.
 
 At 09:55 you actually want to hear from the assistant again. The gain dipped below the line and crossed back up.
@@ -76,7 +78,7 @@ If the objective is “fewer messages,” turning every alert off is remarkably 
 
 Cybernetics won't tell us that we chose the wrong objective. At the opening of [Chapter 12 of *An Introduction to Cybernetics*](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=117), W. Ross Ashby makes a premise explicit. Someone outside the regulation problem first determines which variables matter and which outcomes are acceptable.
 
-With the meeting in mind, we can be more precise. Each sample calls for a particular action. Score a match as correct. Count unnecessary interruptions and missed alerts separately.
+The person in the meeting wanted the alerts at 09:35 and 09:55. Write those times down and check off the matches for each plan. Plan A causes two unwanted interruptions and misses two alerts. Plan B scores zero on both counts. Comparing totals alone lets the extra alerts cancel the misses.
 
 Now something interesting happens. Sometimes the price crosses the line and sometimes it doesn't. To keep errors at zero, the program has to keep switching between sending and staying quiet.
 
@@ -92,7 +94,7 @@ Here's a small table for our alert. Suppose the current gain is 3.2% in every ro
 | 3.0% | Unwanted repeat | As requested |
 | 5.3% | Unwanted repeat | As requested |
 
-The last two rows can share a response. The first needs a different one. Give “stay quiet” ten different tool names and you still can't handle the first row unless the system can also send.
+The last two rows can share a response. The first needs a different one. Three rows require at least two responses. Expand the table to ten thousand rows and two responses still suffice for a single send decision. The challenge is choosing the right one each time.
 
 This is why a tool count tells you so little about an agent's ability to control an outcome. A parameterized tool can handle many circumstances. Ten tools that all adjust the same fixed threshold still can't handle the original request.
 
@@ -126,17 +128,36 @@ By the close the team may be able to explain every single mistake.
 
 ### One bit will suffice. Where should it live?
 
-With consecutive, ordered samples, a fixed threshold and an initial observation, the program needs to remember just one fact per monitor. Was the previous gain below the threshold? For the next decision, it can discard the distinction between 2.7% and 2.8%. It must preserve the distinction between 3.0% and 2.9%.
+With consecutive, ordered samples, a fixed threshold and an initial observation, remember one fact per monitor. Was the previous gain below the threshold? Use the old flag to decide whether to send, then update the flag with the current reading. Try reversing those two lines. The program compares each reading with itself and never detects a crossing.
 
-If the upstream sampler already detects crossings, it can simply tell the notification program whether this sample just entered the range. One bit reaches the downstream program, and it can still get every decision right. The model need never see a single quote.
+The two mornings showed why a program with no memory can fail. Those two lines show why one bit of memory suffices. If the upstream sampler calculates whether this reading just entered the range, the downstream program can dispense with even that memory. The model need never see a single quote. We're counting only the history needed to detect a crossing. Task IDs, sample ordering and delivery deduplication are separate concerns.
 
 That compression has a scope. If the user asks how far away the price was from the threshold, one bit won't answer the question. Keep a way to retrieve the original readings by time if the task requires it. [Keeping tool results outside the model context](/en/articles/tool-results-outside-model-context) looks at how to bring an original record back when the model needs it.
 
 There's a further limit. Both the 09:50 and 09:55 readings might be above the line while the price dipped below and recovered in between. Nobody can detect that from the two samples alone. A promise to report every actual intraday crossing calls for a fresh look at the feed and sampling frequency. The word “every” can cost more than the entire prompt.
 
+![Both paths start at 3.0% and end at 3.2%. One stays at or above 3%, while the other dips to 2.8% and crosses back up.](../../visuals/en/agent-tool-choice-and-control/sampling-gap.svg)
+
+*Cover both paths and the notification program sees exactly the same two readings.* [Enlarge diagram](../../visuals/en/agent-tool-choice-and-control/sampling-gap.svg)
+
 ## 4. If I could add just one tool
 
-If the service can only change the threshold, the first step is to support crossings. If it already supports both rules but the assistant keeps choosing the wrong one, I'd start with a read-only replay tool.
+Give the same assistant four chances to answer “send me fewer alerts.” Change only the tools at its disposal. When does it have a chance of doing what the user wants?
+
+| Tools available | What the assistant can do | What it still has to distinguish |
+| --- | --- | --- |
+| Delete the task | Stop all alerts | The user wants to keep two crossings. Deletion would exceed the request. |
+| Dozens of tools called “adjust alerts,” “edit notifications,” or “update monitor” | Some affect one stock, others the whole account, despite similar names | It has to identify the scope first. If all they change is a threshold, the two crossings remain out of reach. |
+| Separate controls for notification frequency, price threshold, quiet hours and repeat behavior | Space alerts apart, raise the threshold, mute meetings or report only new crossings | Each can reduce interruptions. Which events does the user want to keep? |
+| Access to trigger records, channel receipts and device feedback by task | Check whether notifications actually decreased and which ones disappeared | A receipt establishes what the channel acknowledged. Counting what appeared on the phone requires device records or user confirmation. |
+
+Each extra choice gives the model another distinction to make. Does “change alert frequency” mean checking prices less often, or checking just as often and sending fewer messages? Hiding both behind one frequency control leaves the ambiguity intact. [What engineers can add to a capable model](/en/articles/what-engineers-add-to-capable-models) asks much the same question about `Q3`. If you need the documentation to tell a quarterly figure from a year-to-date one, where will the model learn the difference?
+
+Try a harder case. Keep 3% and require at least 20 minutes between alerts. In our original replay, the first alert goes out at 09:35. At 09:55 exactly 20 minutes have elapsed. Even the times match the crossings rule.
+
+Change just the 09:40 gain to 2.7%. Keep 09:45 at 5.3%. The crossing now warrants an alert at 09:45, but the interval rule blocks it. **The most useful replay for choosing a tool is often the stretch where two policies first disagree.**
+
+If the service can only change the threshold, the first step is to support crossings. If it already supports these rules but the assistant keeps choosing the wrong one, I'd start with a read-only replay tool.
 
 Run the candidate rules on the same price history. Return the times each would trigger. The assistant can now turn a difficult configuration question into a question about the morning the user just lived through.
 
@@ -172,9 +193,9 @@ Leave both settings alone for now. The replay tells us how often the rule should
 | One event but three delivery attempts | Examine receipts for each attempt and check for duplicate deliveries |
 | One recorded delivery on the server but three messages on the phone | Keep the discrepancy open and compare channel and device records |
 
-The number of delivery attempts still doesn't tell us how often the phone buzzed. At this point, a read-only tool for looking up records may be more valuable than another way to edit settings.
+Even if the phone received fewer messages, the market might simply have been quieter. Replay the old and new rules on the same prices from after the change. Compare the expected trigger times, then check actual deliveries against the new rule. The first check isolates the change in policy. The second can expose expected alerts that never arrived.
 
-Logging feedback is easy. Watch what the assistant does next to find out whether the feedback mattered. And if a message has already woken someone up, even a perfect diagnosis that afternoon can't undo it.
+The monitor checks the market every five minutes. Quotes will keep coming even if no message reaches a phone. To act on delivery outcomes, the system needs receipts or user feedback that can change its next move. Should it check for duplicates, resend, or pause for investigation? **Try asking which record would tell the program if we switched delivery off.**
 
 ## 5. Where a decision lives determines how little the model can see
 
@@ -210,9 +231,17 @@ A and B can share email. B and C can share SMS. A and C can share an in-app noti
 
 Put all three together and someone will object to any choice.
 
+![A and B accept email, B and C accept SMS, and C and A accept in-app messages. No channel works for all three.](../../visuals/en/agent-tool-choice-and-control/shared-channels.svg)
+
+*Pick any edge to deliver by one channel. The third person will be left out.* [Enlarge diagram](../../visuals/en/agent-tool-choice-and-control/shared-channels.svg)
+
 Notice that we picked a new channel for each pair. Testing the same fixed policy on every case would catch the problem. The counterexample concerns an inference made at design time: “Every pair of requests has a common solution, so we can omit the preference.”
 
-The fix needn't involve passing down a whole user profile. An upstream service that knows the preference can select one permitted, available channel before handing off. If all three preferences allow in-app messages and the task requires only one acceptable channel, even that distinction can go.
+How much information do we need to pass down? With all three channels available, try sending just one bit. Does this user accept email? If yes, send email. That covers A and B. If no, only C remains, so send an in-app message. Three preferences, one bit, two actions. We never used SMS.
+
+Can we drop SMS? Suppose the service promises to keep sending alerts during email outages. Now A requires an in-app message and B requires SMS. Both still answer yes to “accepts email.” Even a downstream program that knows about the outage can't tell A and B apart.
+
+Here's the surprise. **One bit still suffices if we change the question.** Consider just normal service and an email outage. Ask, “Can we satisfy this user with an in-app message now?” If yes, use it. If no, the user must be B. Send email when available and SMS during an outage. This assumes the sender learns about the outage in time. Specify which failures the service promises to handle before removing fields or actions.
 
 ::: details A short proof for readers who want to know when cases can be combined
 
@@ -268,7 +297,7 @@ print(len(choices)**3, pairwise, shared, pairwise - shared)  # 343 175 169 6
 ```
 :::
 
-Neither experiment used a language model or real prices. They show which mistakes a check can miss. They tell us nothing about how often people encounter those mistakes in production.
+Neither experiment used a language model or real prices. The 243 paths cover every sequence of five readings that these rules can distinguish by comparing gains to 3% and 5%. Add a rule based on the size of the increase since the last reading and 3.1% and 4.9% may need separate treatment. The enumeration tests the specified rules. It can't tell us how often people encounter these mistakes in production.
 
 To evaluate the replay tool itself, I'd run the same model on the same tasks with the same permissions. Both versions could change thresholds and repeat rules. Only one would have access to replay. Script the user's underlying intent in advance to answer any follow-ups. Along with “send me fewer,” include explicit threshold changes and cases of duplicate delivery within a minute. Compare missed events, extra interruptions, unwanted edits and additional turns. If even straightforward requests now require a replay, narrow the conditions under which it's used.
 
@@ -281,3 +310,7 @@ At 09:35, buzz. At 09:40 and 09:45, let me get on with the meeting.
 At 09:55, I want my phone to buzz again.
 
 If no combination of parameters can do that, put the prompt aside for a moment. Change the form.
+
+---
+
+[Agent architecture](/en/panorama) 04/12 · [← Intent](/en/articles/runtime-model-protocol-boundary-agent-article-v2) · [Context →](/en/articles/agent-context-governance-principles)

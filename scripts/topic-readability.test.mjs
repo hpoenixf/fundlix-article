@@ -54,7 +54,8 @@ const expectations = [
       "ai-citations-do-not-prove-reliability",
       "ai-coding-quality-panorama",
       "financial-agent-system-panorama",
-      "honest-agent-evaluation"
+      "honest-agent-evaluation",
+      "what-engineers-add-to-capable-models"
     ],
     "headings": [
       "# Panorama Series",
@@ -110,7 +111,8 @@ const expectations = [
       "ai-citations-do-not-prove-reliability",
       "ai-coding-quality-panorama",
       "financial-agent-system-panorama",
-      "honest-agent-evaluation"
+      "honest-agent-evaluation",
+      "what-engineers-add-to-capable-models"
     ],
     "headings": [
       "# 全景系列",

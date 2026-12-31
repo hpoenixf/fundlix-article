@@ -108,9 +108,9 @@ For the compression change, retain relevant samples: clear images, amounts in sm
 
 Compare versions with the same inputs and independently checked dates and amounts. Keep recognizer versions and task requirements comparable where possible. Record actual file size, final content, duration, and invocations. When model outputs vary, add observations appropriate to the decision rather than relying on one fortunate result.
 
-Do not quietly remove indeterminate images from the denominator, or treat “correct amount” and “any output” as the same passing condition. If evaluation rules change, restore comparability before discussing gains.
+Give each original a stable ID. Reconcile the IDs after the run and keep an entry for every timeout. Two files with 20 rows each can both hide a missing receipt and a duplicate retry. Counting each attempt as another receipt lets the model change the denominator just by trying again.
 
-If the evidence currently establishes only that decimal points survive, record that local repair. Correctness defects need not wait for long-term benefit statistics. Broader gains can remain unverified.
+Keep a separate record of attempts. If the product allows automatic retries, give both versions the same attempt and time limits. Score the final task once, including the time and cost of every attempt.
 
 ### Grade the same outputs twice
 
@@ -123,7 +123,11 @@ Return to the receipts. Save both systems' outputs, including what appeared on t
 
 Read across the first row. The old system gained two passes without running again. Both receipts had been correct all along. Now read down the last column. Under one corrected standard, the new system goes from 14 to 16, **a gain of 10 percentage points on this sample**.
 
-Notice that the old grader put the systems one receipt apart. The corrected grader puts them two apart. The systems got different numbers of PNGs right, so the grading fix restored different numbers of passes. Subtracting a fixed adjustment from future scores would miss that dependence.
+![From 12 to 16 passes, fixing the grader first gives gains of two and two. Changing the system first gives gains of one and three.](../../visuals/en/local-improvement-is-not-system-progress/grading-paths.svg)
+
+*Read down the right from 14 to 16 to compare the systems under the corrected grader.* [Enlarge diagram](../../visuals/en/local-improvement-is-not-system-progress/grading-paths.svg)
+
+Take the other route through the table. Switch systems under the old grader and 12 becomes 13, a gain of one. Switch graders on the new outputs and 13 becomes 16, a gain of three. The same endpoints yield either two plus two or one plus three. The systems got different numbers of PNGs right. To ask how many additional passes the new system earned under the correct standard, read down the last column.
 
 If the original outputs are gone, rerun under the original conditions where possible and label it a new experiment. If you can no longer recover the images, model versions, or permissions, keep the historical 12 and today's 16 as separate observations.
 
@@ -137,9 +141,17 @@ Pair the corrected grades by original image ID. Before looking for two receipts,
 | Fail | 4 | 2 | 6 |
 | Total | 16 | 4 | 20 |
 
-**Six receipts changed.** Four went from fail to pass. Two regressed, including the 126.80 receipt in the top right. The same totals could describe a version that kept all 14 original passes and recovered two failures. That would call for a different investigation.
+**Six receipts changed pass status.** Four went from fail to pass. Two regressed, including the 126.80 receipt. The same totals could describe a version that kept all 14 original passes and recovered two failures.
 
-Open those six originals first. If the four gains are all clear, large-print receipts and the two regressions both involve amounts in fine print, try adjusting compression to text legibility. Treat that as a hypothesis. Keep some fine-print examples out of tuning for a fresh check, and compare transfer size, wait times, and manual corrections. Perfecting these six alone tells us little about other receipts.
+Try reconciling the two tables with a pencil. Suppose receipts 01 through 12 pass both versions, 13 and 14 pass only the old one, 15 through 18 pass only the new one, and 19 and 20 fail both. Mark just 01, 02 and 15 as PNGs. The old grader crosses out those three, leaving 12 old passes and 13 new ones. **The old grader can never see the improvement on receipt 15.**
+
+![Receipts 01 to 12 pass both systems, 13 and 14 regress, 15 to 18 improve, and 19 and 20 fail both. The old grader missed the gain on PNG receipt 15.](../../visuals/en/local-improvement-is-not-system-progress/paired-receipts.svg)
+
+*Compare the marks in each column. Receipts 13 and 14 regress, while 15 through 18 improve.* [Enlarge diagram](../../visuals/en/local-improvement-is-not-system-progress/paired-receipts.svg)
+
+What did the regressions cost? Suppose each improvement saves one minute of typing, each regression adds three minutes of investigation and time on all other receipts stays constant. The pass rate rises while manual work increases by **2 × 3 − 4 × 1 = 2 minutes**. Those times are hypothetical. Measure them next time. Also open receipts 19 and 20. Did “please enter the amount manually” become a silently incorrect amount? Two failing grades can hide a serious regression.
+
+If both regressions involve amounts in fine print, try adjusting compression to text legibility. Treat that as a hypothesis. Reserve some fine-print examples for a fresh check after tuning. Compare transfer size, wait times, and time spent on manual corrections.
 
 ### What if we also changed the model?
 
@@ -149,9 +161,44 @@ Live services can also vary over time. Run each image's two requests close toget
 
 Twenty simulated receipts illustrate the arithmetic. They can't estimate the benefit in production. If even a human can't read some images, record how many and why. Where the product promises escalation in those cases, check whether it actually requested human review.
 
+<span id="report-trial"></span>
+
+### A complete experiment for the earnings report
+
+The [quarterly earnings example](/en/articles/what-engineers-add-to-capable-models) proposes five designs. **Let each product use its strengths when choosing between them. Change one thing at a time when explaining the result.** This is a proposed experiment. We have no measured results yet.
+
+**Register the questions and scoring rules first.** Fix the model version, data snapshot, task set, permissions and runtime budget. Before running, record the primary measures, groups, repeat count, stopping rule and how much extra cost and delay a gain would justify. Have an independent reviewer recalculate the answers from the source reports and identify the required periods, versions, supporting evidence and numerical tolerances.
+
+Use variations that change one condition at a time to see whether the rubric catches lucky guesses.
+
+| Change | User question | What the evidence supports |
+| --- | --- | --- |
+| Supply first-half and nine-month amounts for both years | How did the third quarter change year over year? | Last year 300 − 200 = 100. This year 360 − 270 = 90. Down 10%. |
+| Change this year's first half from 270 to 240, keeping the nine-month total at 360 | Same quarterly question | The quarter now contributes 120. The answer flips to growth of 20%. |
+| Remove first-half and standalone quarter figures from every source, including lookups | Same quarterly question | Identify the missing evidence. A lucky guess about direction still lacks support. |
+| Keep only the two nine-month amounts of 300 and 360 | How much more did they earn in the first nine months? | An extra 60, up 20%. Withholding the answer now counts as a miss. |
+| Restore the first row's data and change only the question | How did nine-month earnings grow despite the quarterly decline? | Reconcile a first-half gain of 70 and a decline of 10 in quarterly profit against the total gain of 60. The figures alone cannot explain changes in sales or expenses. |
+
+**Compare the five products first.** A retains the old tool with its ambiguous 20%. B adds one standing reminder to check periods. C starts from A and offers an on-demand Skill covering period checks and the breakdown of changes. D keeps A's instructions and lets the tool return measures, amounts and versions by period. E adds C's Skill to D. All have the same underlying data and permissions. How much each interface makes available is part of the product comparison. “Supply” in the table describes the source data, without assuming every system retrieved it.
+
+**Test the explanation separately.** A and D differ in what figures can be retrieved. B and C differ in the content of the guidance. Run additional comparisons to isolate each factor.
+
+| Factor | Change only this |
+| --- | --- |
+| Presentation | Put the identical period definition in a documentation paragraph or next to the number. Deliver both alternatives directly to the model and verify identical facts. |
+| Data | Fix the tool, field definitions and instructions. Vary only whether the first-half figures can be retrieved. Check the quarterly answer. |
+| Analytical method | Compare D and E with identical complete evidence. Then attach the method directly in one condition and omit it in the other. Distinguish an unhelpful method from one that never reached the model. |
+| Loading | Keep the method word for word. Compare standing instructions with on-demand loading. Keep cases where loading never fired in the on-demand group. |
+
+**Pair by question and grade blind before inspecting execution.** Repeat each condition in fresh sessions as planned, randomizing the order. Give reviewers the question, anonymous answer and supporting evidence stripped of group labels. Check periods, numbers, explanation and sources, accepting equivalent solutions. Then examine traces for unavailable data, skipped lookups, retrieved material missing from the model input, stale versions, arithmetic errors, unsupported explanations and timeouts. Hold out entire companies along with their corrections. Vary figures and phrasing, and report performance on these unseen cases separately.
+
+**Report accuracy alongside coverage.** Start with questions answerable from the source data. Count a definite conclusion as an answer, even a wrong guess. Divide supported correct answers by all answers for accuracy. Divide all answers on that set by the number of questions in it for coverage. Their product is the share of answerable questions answered correctly. If a tool hides necessary data, the assistant may correctly acknowledge the gap while the product still fails to supply the answer. With no answers, accuracy is undefined and both coverage and the correct share are zero. Among questions with insufficient evidence, report unsupported claims and correct gap identification as separate shares of all such cases. Timeouts count toward neither numerator and stay in the denominator.
+
+Pair each repetition by question and report gains, regressions and variability. Repeats do not increase the count of distinct questions. Break down cost per task, tool calls and end-to-end latency by question type, including failures and retries. If E consistently beats D on held-out explanations within the agreed cost and latency limits, say plainly that adding the Skill is worthwhile for explanations. Simple lookups need their own evidence. If run-to-run variation obscures the difference, leave the outcome undecided.
+
 ## 7. Describe Completion at the Level the Evidence Reaches
 
-A precise truncation repair can begin with focused tests. Changes to actual input or recognition methods require checking the relevant execution path. Claims about user experience or research quality require task comparisons appropriate to those claims. Running an expensive full experiment for every edit would also slow development.
+At release review, hide the version labels. Can you still say which output is better by looking at each result and what the user has to do next? If even a human reviewer can't tell, clarify what counts as a pass.
 
 Here's what I'd put in the weekly report.
 
@@ -166,3 +213,7 @@ This is [Method B · Test the change with a controlled comparison](/en/principle
 For evaluation criteria, see [testing and evaluation](honest-agent-evaluation.md). For optional-capability overhead, see [code and system evolution](code-cheaper-systems-harder-to-evolve.md).
 
 Share counterexamples in the [public GitHub collection](https://github.com/hpoenixf/fundlix-article), and consider a Star if the article helps your work.
+
+---
+
+[Agent architecture](/en/panorama) 12/12 · [← Task acceptance](/en/articles/032-ai-development-from-bug-loop-to-task-convergence) · [Quick reference →](/en/principles)

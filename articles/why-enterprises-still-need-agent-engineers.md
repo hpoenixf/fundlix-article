@@ -282,6 +282,8 @@ Agent 平台的成熟，同样可能降低基础开发需求，同时让企业�
 
 这才是企业继续投入 Agent 工程的根本理由。
 
+具体到一个团队，下一周的时间应该花在改提示词、补数据，还是教助手一种分析方法上？[把同一个模型放进两个系统](/articles/what-engineers-add-to-capable-models)，可以把这个招聘问题落到一次可验证的工程决策上。
+
 ## 相关阅读
 
 - [两种 Harness：开发软件的工程环境，运行 Agent 的任务底座](./development-harness-vs-agent-harness.md)

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 492" width="840" height="492" role="img" aria-labelledby="title desc">
+<title id="title">进程停在哪一刻，恢复会读到什么？</title><desc id="desc">提交之前与日志写入之前各中断一次，日志都缺失，后一种却能按原回执读回正文。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="492" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">进程停在哪一刻，恢复会读到什么？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">对同一段 A，分别在提交前后中断。</text>
+<rect x="27" y="123" width="786" height="348" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M60 237L785 237" stroke="#102d46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M773 245L785 237L773 229" stroke="#102d46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="134" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">临时预览</text>
+<circle cx="134" cy="237" r="10" fill="#102d46" stroke="none" stroke-width="2"/>
+<text x="418" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">正文提交</text>
+<circle cx="418" cy="237" r="10" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="702" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">写运行日志</text>
+<circle cx="702" cy="237" r="10" fill="#102d46" stroke="none" stroke-width="2"/>
+<path d="M274 202L274 276" stroke="#a4431d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 7"/>
+<path d="M263 226L285 248" stroke="#a4431d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M285 226L263 248" stroke="#a4431d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="274" y="313" fill="#a4431d" font-size="23" font-weight="700" text-anchor="middle">提交前中断</text>
+<text x="274" y="355" fill="#102d46" font-size="23" font-weight="500" text-anchor="middle">预览未必能恢复</text>
+<path d="M558 202L558 276" stroke="#a4431d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 7"/>
+<path d="M547 226L569 248" stroke="#a4431d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M569 226L547 248" stroke="#a4431d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="558" y="313" fill="#a4431d" font-size="23" font-weight="700" text-anchor="middle">提交后中断</text>
+<text x="558" y="355" fill="#102d46" font-size="23" font-weight="500" text-anchor="middle">回查已提交的正文</text>
+<path d="M55 384L784 384" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="435" fill="#006955" font-size="25" font-weight="600" text-anchor="middle">两次都缺运行日志，只有一次缺提交。</text>
+</g></svg>

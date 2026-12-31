@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { collections, chapters, articleCount, mergedArticles, historicalEditions } from '../book.mjs'
+import { collections, chapters, articleCount, panoramaSeriesSlugs, mergedArticles, historicalEditions } from '../book.mjs'
 
 if (collections.length !== 4 || collections.map(entry => entry.id).join(',') !== 'modules,thinking,engineering,application') {
   console.error('The site must expose four canonical reading perspectives.')
@@ -175,6 +175,18 @@ const destinations = [
 for (const prefix of ['', 'en/']) {
   const map = readFileSync(prefix + 'principles.md', 'utf8')
   const overview = readFileSync(prefix + 'articles/agent-architecture-uncertainty-and-complexity.md', 'utf8')
+  const sequence = ['agent-architecture-uncertainty-and-complexity',
+    'what-engineers-add-to-capable-models', ...destinations.map(row => row[2])]
+  for (const [index, slug] of sequence.entries()) {
+    const source = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
+    const route = id => '](/' + prefix + 'articles/' + id + ')'
+    if (panoramaSeriesSlugs[index] !== slug || !map.includes(route(slug))) {
+      throw Error('Architecture reading order or map mismatch: ' + prefix + slug)
+    }
+    for (const other of [sequence[index - 1], sequence[index + 1]].filter(Boolean)) {
+      if (!source.includes(route(other))) throw Error('Missing reading link: ' + prefix + slug + ' to ' + other)
+    }
+  }
   for (const [key, legacy, slug] of destinations) {
     const row = map.split('\n').filter(line => line.includes('id="' + key + '"'))
     if (!overview.includes('](/' + prefix + 'articles/' + slug + ')')) {

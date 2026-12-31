@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="530" viewBox="0 0 840 530" role="img" aria-labelledby="title desc">
+<title id="title">Every pair agrees, but the group cannot</title><desc id="desc">A and B accept email, B and C accept SMS, and C and A accept in-app messages. No channel works for all three.</desc>
+<rect width="840" height="530" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">Every pair agrees, but the group cannot</text>
+<text x="38" y="95" fill="#485f72" font-size="24" text-anchor="start" font-weight="400">Each edge names a channel accepted at both ends.</text>
+<rect x="26" y="118" width="788" height="388" rx="12" fill="#fff"/>
+<path d="M420 173L687 428" stroke="#006955" stroke-width="6" stroke-dasharray="none"/>
+<rect x="500.5" y="276.5" width="106" height="48" rx="24" fill="#dbf1e9"/>
+<text x="553.5" y="309.5" fill="#006955" font-size="25" text-anchor="middle" font-weight="700">Email</text>
+<path d="M687 428L153 428" stroke="#145995" stroke-width="6" stroke-dasharray="none"/>
+<rect x="367.0" y="404.0" width="106" height="48" rx="24" fill="#dfedf9"/>
+<text x="420.0" y="437.0" fill="#145995" font-size="25" text-anchor="middle" font-weight="700">SMS</text>
+<path d="M153 428L420 173" stroke="#a4431d" stroke-width="6" stroke-dasharray="none"/>
+<rect x="215.5" y="276.5" width="142" height="48" rx="24" fill="#fceddf"/>
+<text x="286.5" y="309.5" fill="#a4431d" font-size="25" text-anchor="middle" font-weight="700">In-app</text>
+<circle cx="420" cy="173" r="35" fill="#102d46"/>
+<text x="420" y="183" fill="white" font-size="29" text-anchor="middle" font-weight="700">A</text>
+<circle cx="687" cy="428" r="35" fill="#102d46"/>
+<text x="687" y="438" fill="white" font-size="29" text-anchor="middle" font-weight="700">B</text>
+<circle cx="153" cy="428" r="35" fill="#102d46"/>
+<text x="153" y="438" fill="white" font-size="29" text-anchor="middle" font-weight="700">C</text>
+<text x="420" y="353" fill="#102d46" font-size="24" text-anchor="middle" font-weight="500">Shared by all three</text>
+<text x="420" y="385" fill="#102d46" font-size="26" text-anchor="middle" font-weight="700">None</text>
+</g>
+</svg>

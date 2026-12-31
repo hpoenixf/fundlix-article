@@ -7,7 +7,13 @@ description: Follow a queued morning report through eight design decisions, then
 
 At 07:49 a push notification is queued. At 07:50 the user says, “Skip today’s push. Keep the report. Back to normal tomorrow.” **When can you safely tell them it is done?**
 
-Start with [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity) for the reasoning, or [the six-layer walkthrough](/en/articles/017-prompt-to-answer-six-layer-panorama-v3) to trace a request. Each link below opens a full essay.
+Read [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity) and [What Do Engineers Add When Models Are Already So Capable?](/en/articles/what-engineers-add-to-capable-models). What should we give a capable model? What must the system guarantee when behaviour varies? What can we remove as the model improves?
+
+Each of the eight principles and two tests below has its own essay. To trace a request, see the [six-layer walkthrough](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
+
+![Control theory and information hiding organize four principles each. Both groups face the same outcome and comparison tests.](../visuals/en/principles/reading-map.svg)
+
+*Use either lens to locate a problem. Apply both tests to any principle.* [Enlarge](../visuals/en/principles/reading-map.svg)
 
 <FlagshipEntry compact />
 

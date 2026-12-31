@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+<title id="title">换一个未知数，哪句结论会变？</title><desc id="desc">丙若收 8 元，丙最便宜。丙若收 20 元，乙最便宜。两种情形都不改变甲乙价差。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="480" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">换一个未知数，哪句结论会变？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">已核实甲 18 元、乙 12 元。丙的两种价格都只是假设。</text>
+<rect x="26" y="123" width="386" height="304" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="65" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">甲</text>
+<rect x="96" y="150" width="216" height="38" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="322" y="178" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">18</text>
+<text x="65" y="240" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">乙</text>
+<rect x="96" y="209" width="144" height="38" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="250" y="237" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">12</text>
+<text x="65" y="299" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">丙</text>
+<rect x="96" y="268" width="96" height="38" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="202" y="296" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">8</text>
+<text x="219" y="384" fill="#102d46" font-size="26" font-weight="700" text-anchor="middle">丙最便宜</text>
+<rect x="427" y="123" width="386" height="304" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="466" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">甲</text>
+<rect x="497" y="150" width="216" height="38" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="723" y="178" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">18</text>
+<text x="466" y="240" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">乙</text>
+<rect x="497" y="209" width="144" height="38" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="651" y="237" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">12</text>
+<text x="466" y="299" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">丙</text>
+<rect x="497" y="268" width="240" height="38" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="747" y="296" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">20</text>
+<text x="620" y="384" fill="#102d46" font-size="26" font-weight="700" text-anchor="middle">乙最便宜</text>
+<text x="420" y="461" fill="#006955" font-size="24" font-weight="600" text-anchor="middle">无论是哪一边，乙都比甲便宜 6 元。</text>
+</g></svg>

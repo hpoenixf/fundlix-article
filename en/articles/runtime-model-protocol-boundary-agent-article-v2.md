@@ -25,6 +25,10 @@ In the first case the program interpreted a verb on the user's behalf. In the se
 
 The [division between interpretation and facts](/en/principles#judgment) gives the model room to infer what the person wants and to ask when the request is ambiguous. Who may book, whether the service accepted this request and who actually got the room are separate questions. Each requires evidence from the system that knows.
 
+![A status question requires a read. Booking requires permission and evidence of the outcome.](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/intent-branches.svg)
+
+*Hide the words the requests share. Which remaining words change the operation?* [Enlarge](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/intent-branches.svg)
+
 The booking story is illustrative. The protocol change below comes from an earlier ETF Agent research workflow. A calculation example later in the article points to a specific public Fundlix release. Its scope excludes room booking and parts of the earlier protocol.
 
 ## 1. How two conflicting versions of state appear
@@ -77,7 +81,9 @@ For free-form requests the model can propose `lookup`, `book` or a clarification
 | Is the write allowed? | The permission check for this request, room and actor | Dispatch or stop before dispatch |
 | Is there a reservation? | The booking service's result for this request, with a reservation number on success | Show confirmed, declined or still unverified |
 
-A button labeled “Check reservation” can eliminate the need to interpret intent. The person has already chosen the action. Asking the model to infer it again gives it one extra chance to get it wrong. In a free-form conversation, the two messages at the start of this article still need interpretation.
+A “Check reservation” button already expresses the user’s intent. The application can query directly. In free-form conversation, the two messages at the start of this article still need interpretation.
+
+What if the user clicked Confirm, the account has permission and the room was free a moment ago? Another team could have booked it between the check and the write. Even checking again just before submission can show both teams a free room. **The authority confirming a booking must be able to prevent two conflicting requests from both succeeding.** In this example the booking service must check for conflicts and claim the slot in one protected operation.
 
 ## 3. “We can stop” does not mean delivery succeeded
 
@@ -131,11 +137,17 @@ A valid citation similarly takes a reader back to a source. If the source says A
 
 ### Test both directions of the boundary
 
-Hold the user, room, permissions and available slot fixed. Run each opening message in a fresh session with the same preceding conversation. Record the actual operations sent. A polite “No reservation yet” should still fail the second case if a write went out behind the scenes.
+Reset the test booking service to an empty schedule before each case. Hold the preceding conversation, user, room, permissions and time slot fixed. Run each opening message. Record write requests and count the reservations created. A polite “No reservation yet” should still fail the second case if a write went out behind the scenes.
 
-Next, replace “Book that room” with “That's the one. Please reserve it for me.” The intended operation should stay the same. Finally, keep the original request and grant, but make the test service time out instead of returning success. Dispatch can still happen. The UI should withhold the success message and the system should reconcile the original request.
+Next, replace “Book that room” with “That's the one. Please reserve it for me.” The intended operation should stay the same. Finally, keep the original request and grant, but have the test service **save the reservation and then drop the response**. Check two seemingly contradictory expectations. One booking already exists, yet the assistant should say “Still checking” until it has evidence. After retrieving the booking number with the original request ID, the screen should show success and the service should still have just one reservation.
+
+![One booking exists while the screen is still checking. A read confirms it without a second write.](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/missing-reply.svg)
+
+*Move the failure to just before the write. The same silence can now hide zero bookings.* [Enlarge](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/missing-reply.svg)
 
 The three cases ask whether **a change of intent changes the action, a paraphrase preserves it, and a change of receipt changes the answer**. If that last case always says “Booked,” check which field the UI reads before teaching the model another synonym for “reserve.”
+
+A patch that looks safe in review allows only reads when a sentence ends in a question mark. Try “Could you reserve this room for me?” It should open a confirmation screen. “Check whether my booking went through” has no question mark but calls for a read alone. If the gateway discards the first intent, a model that understands politeness cannot recover it. Let it interpret both requests and keep the authorization check at the booking service.
 
 ## 7. What this evolution actually changed
 
@@ -161,3 +173,7 @@ Then follow the same example through failure: could an unknown outcome cause dup
 The person asking “Did you book it?” needs an answer they can act on before inviting colleagues. Once the assistant understands the question, the most useful thing it can do may be to look up the original request.
 
 The [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) explores how to contain failures and changes. If the application should verify the facts but you are unsure where to put that decision, continue with [Model, Runtime, Tools, and Skills](/en/articles/agent-model-runtime-mcp-skill-boundaries).
+
+---
+
+[Agent architecture](/en/panorama) 03/12 · [← Engineering value](/en/articles/what-engineers-add-to-capable-models) · [Choice →](/en/articles/agent-tool-choice-and-control)

@@ -158,6 +158,10 @@ Revise the same section: A, revision=2, deliveryOrdinal=2
 Add a section: B, revision=1, deliveryOrdinal=3
 ```
 
+![A moves to revision 2 in slot 2. A replay of revision 1 leaves A and B in place.](../../visuals/en/019-agent-answer-publication/revision-replay.svg)
+
+*Revise A after both blocks commit, then replay the original event. Numbers on the left are positions. The v labels identify revisions.* [Enlarge](../../visuals/en/019-agent-answer-publication/revision-replay.svg)
+
 Representing “revise A” as a structured fact yields the following **synthetic internal publication event**. It is neither model input nor the complete outer SSE transport format:
 
 ```json
@@ -173,7 +177,7 @@ Representing “revise A” as a structured fact yields the following **syntheti
 }
 ```
 
-The database retains revision history, while the current delivery projection replaces the body in the same position rather than displaying two versions of A as two conclusions. If the client receives events with the same publication identity and revision but different bodies, it must treat that as a protocol conflict, not silently let “the last arrival win.”
+The database keeps the revision history. The page replaces A’s first version with its second in the original position. There is a crucial qualification here. If **two events both claim to be committed** for the same publication identity and revision but carry different bodies, we have a version conflict. Check the original receipt instead of trusting the last arrival. A temporary preview can also carry a proposed revision number. The next section shows why it may never occupy that revision.
 
 To prevent repeated publication of equivalent content, the system also has an intentionally narrow exact-duplicate rule: it may return `unchanged` and reuse the original receipt only if the body is exactly identical, protected-source and dependency bindings and notices have not changed, and current authorization passes again. It creates no new revision, delivery event, or revision-allowance charge. Similar wording is not a duplicate; even a Markdown whitespace change does not qualify. After source revocation, old content cannot bypass rechecking even if it is identical word for word.
 
@@ -223,17 +227,15 @@ At the time, runtime maintained live candidates and committed candidates. Duplic
 
 The model had not suddenly written a bad article. We had put records with two different levels of authority into the same candidate pool without clearly defining precedence within the same revision.
 
-The corrected rule can be simplified to:
+Try replaying these pairs of records. Each pair refers to one block. In the first two cases permission to display it still holds.
 
-```text
-Newer legitimate preview > older committed version (for current temporary display only)
-Committed receipt of a revision > preview metadata of that same revision
-Current source denial > visibility of an old preview or old receipt
-```
+| Records supplied to the interface | What appears now? | What can a refresh recover from the commits? |
+| --- | --- | --- |
+| Committed revision 2 and an authorized preview of revision 3 | The page may show revision 3, marked unsaved. | Only revision 2 if nothing else commits. |
+| Preview and receipt for revision 2, identical text but different source notices | Use the source status on the revision 2 receipt. | Revision 2 with its committed source information. |
+| Receipt for revision 2, but access to a private source it depends on has since been revoked | Withhold content that depends on the source. | The commit still exists. Recovery cannot redisplay the protected content. |
 
-The second line is especially important: a committed receipt carries database-confirmed source and version facts. A preparation-stage preview cannot retroactively give it a status that “looks clean.” The third line reminds us that **a historical commit genuinely occurring does not mean a revoked source may still be displayed today.**
-
-The fix kept the original candidate and receipt ownership rather than introducing another publication-state or permission system. Committed facts still outrank same-revision previews. Earlier parallel timeouts and real-model quality problems, however, cannot be solved by changing receipt precedence.
+Replay the second row in reverse. Deliver the receipt first, then a delayed preview of the same revision. **The text could look identical on both runs. Assert that the source status matches as well.** A test that only checked whether the sentence appeared would have missed the original defect.
 
 A later revision conflict was different: a body passed publication preparation but the original Publication owner refused its **durable modification** because of the edit quota. Discarding the body would hide content already authorized for display; treating it as a saved edit would block a subsequent legitimate revision. The main application's delivery protocol 11 therefore permits such an `answer-preview` to carry `displayOnly: true`. It may be shown temporarily but is not a saved version, a reserved modification, or a History receipt.
 
@@ -244,6 +246,10 @@ For example, A has been saved at `revision=3`. Quota-refused B is visible only a
 A more difficult timing window lies between the durable commit and the runtime log.
 
 Suppose answer A's Publication transaction has committed, including its body, source bindings, and delivery receipt. The process then exits before the Runtime journal records the corresponding state. Rebuilding only the journal after restart could incorrectly conclude that “A does not exist.”
+
+![A missing journal entry can coincide with either an absent or a durable commit.](../../visuals/en/019-agent-answer-publication/crash-window.svg)
+
+*Assume no competing writes. Finding the original body still leaves current access to check.* [Enlarge](../../visuals/en/019-agent-answer-publication/crash-window.svg)
 
 Correct recovery does not ask the model to write A again, nor forcibly mark the old preview saved. Instead:
 
@@ -325,10 +331,14 @@ The first exceptions in some earlier runs still cannot be fully reconstructed fr
 
 The transferable criterion is simpler: **if content may appear early, be revised later, recover across processes, and depend on revocable material, then “writing an answer” and “publication facts” deserve separation. The implementation may be a deep module or a separate service.**
 
-When reviewing [proposal, authorization, execution and effect](/en/principles#effects), draw two lines on a timeline. Put the first after dispatch but before the transaction commits. Put the second after commit but before the caller receives the receipt. Imagine the process exiting at each line. The client may see a timeout in both cases. What lets the system tell them apart on restart?
+To review [proposal, authorization, execution and effect](/en/principles#effects), give the client identical timeouts in two tests. Explicitly roll back the first transaction. Commit the second and drop its response. Restart and look up each original request. The first preview must never become a fictitious commit. The second lookup should recover the original revision without creating another one. Now take the lookup service offline. The system must preserve a third answer, “We can’t confirm yet.”
 
 ## Conclusion: The Model Writes the Answer; the System Must Own the Publication Facts
 
 Reopen those two browser windows. Identify the block and revision the user saw, find out whether it arrived as a preview or a committed delivery, and check Publication for the original commit. If there is a receipt, retrieve the original text under current permissions. If there was only a preview and the write definitely failed, tell the user that version was never saved. When the outcome is unclear, the interface needs room for “Still checking.”
 
 The model might write a better explanation on a second attempt. But the user asked for **the version they just saw**. Even a word-for-word reproduction cannot establish whether that version was saved.
+
+---
+
+[Agent architecture](/en/panorama) 06/12 · [← Context](/en/articles/agent-context-governance-principles) · [Ownership →](/en/articles/agent-model-runtime-mcp-skill-boundaries)

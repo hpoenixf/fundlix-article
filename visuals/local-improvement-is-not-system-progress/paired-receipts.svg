@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="476" viewBox="0 0 840 476" role="img" aria-labelledby="title desc">
+<title id="title">净增两张，实际有六张改变了结果</title><desc id="desc">按修正标准，01 至 12 号两版都过，13、14 号退步，15 至 18 号改善，19、20 号都未过。旧评分器漏掉了 PNG 票据 15 号的改善。</desc>
+<rect width="840" height="476" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">净增两张，实际有六张改变了结果</text>
+<text x="38" y="95" fill="#485f72" font-size="24" text-anchor="start" font-weight="400">每列代表一张原图，打勾表示合格，打叉表示不合格。</text>
+<rect x="26" y="119" width="788" height="330" rx="12" fill="#fff"/>
+<rect x="107" y="139" width="418" height="221" rx="8" fill="#eaf0f7"/>
+<text x="317.0" y="177" fill="#102d46" font-size="24" text-anchor="middle" font-weight="700">两版都过</text>
+<rect x="527" y="139" width="68" height="221" rx="8" fill="#feeadf"/>
+<text x="562.0" y="177" fill="#a4431d" font-size="24" text-anchor="middle" font-weight="700">退步</text>
+<rect x="597" y="139" width="138" height="221" rx="8" fill="#def4eb"/>
+<text x="667.0" y="177" fill="#006955" font-size="24" text-anchor="middle" font-weight="700">改善</text>
+<rect x="737" y="139" width="68" height="221" rx="8" fill="#eaf0f7"/>
+<text x="772.0" y="177" fill="#485f72" font-size="24" text-anchor="middle" font-weight="700">未过</text>
+<text x="124" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">01</text>
+<circle cx="124" cy="263" r="13" fill="#102d46"/>
+<path d="M118 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="124" cy="323" r="13" fill="#102d46"/>
+<path d="M118 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 372L134 372" stroke="#145995" stroke-width="5" stroke-dasharray="none"/>
+<text x="159" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">02</text>
+<circle cx="159" cy="263" r="13" fill="#102d46"/>
+<path d="M153 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="159" cy="323" r="13" fill="#102d46"/>
+<path d="M153 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149 372L169 372" stroke="#145995" stroke-width="5" stroke-dasharray="none"/>
+<text x="194" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">03</text>
+<circle cx="194" cy="263" r="13" fill="#102d46"/>
+<path d="M188 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="194" cy="323" r="13" fill="#102d46"/>
+<path d="M188 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="229" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">04</text>
+<circle cx="229" cy="263" r="13" fill="#102d46"/>
+<path d="M223 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="229" cy="323" r="13" fill="#102d46"/>
+<path d="M223 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">05</text>
+<circle cx="264" cy="263" r="13" fill="#102d46"/>
+<path d="M258 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="264" cy="323" r="13" fill="#102d46"/>
+<path d="M258 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="299" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">06</text>
+<circle cx="299" cy="263" r="13" fill="#102d46"/>
+<path d="M293 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="299" cy="323" r="13" fill="#102d46"/>
+<path d="M293 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="334" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">07</text>
+<circle cx="334" cy="263" r="13" fill="#102d46"/>
+<path d="M328 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="323" r="13" fill="#102d46"/>
+<path d="M328 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="369" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">08</text>
+<circle cx="369" cy="263" r="13" fill="#102d46"/>
+<path d="M363 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="369" cy="323" r="13" fill="#102d46"/>
+<path d="M363 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">09</text>
+<circle cx="404" cy="263" r="13" fill="#102d46"/>
+<path d="M398 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="404" cy="323" r="13" fill="#102d46"/>
+<path d="M398 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="439" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">10</text>
+<circle cx="439" cy="263" r="13" fill="#102d46"/>
+<path d="M433 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="439" cy="323" r="13" fill="#102d46"/>
+<path d="M433 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="474" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">11</text>
+<circle cx="474" cy="263" r="13" fill="#102d46"/>
+<path d="M468 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="474" cy="323" r="13" fill="#102d46"/>
+<path d="M468 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="509" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">12</text>
+<circle cx="509" cy="263" r="13" fill="#102d46"/>
+<path d="M503 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="509" cy="323" r="13" fill="#102d46"/>
+<path d="M503 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="544" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">13</text>
+<circle cx="544" cy="263" r="13" fill="#a4431d"/>
+<path d="M538 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536 315L552 331" stroke="#a4431d" stroke-width="4" stroke-dasharray="none"/>
+<path d="M536 331L552 315" stroke="#a4431d" stroke-width="4" stroke-dasharray="none"/>
+<text x="579" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">14</text>
+<circle cx="579" cy="263" r="13" fill="#a4431d"/>
+<path d="M573 263l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M571 315L587 331" stroke="#a4431d" stroke-width="4" stroke-dasharray="none"/>
+<path d="M571 331L587 315" stroke="#a4431d" stroke-width="4" stroke-dasharray="none"/>
+<text x="614" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">15</text>
+<path d="M606 255L622 271" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<path d="M606 271L622 255" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="614" cy="323" r="13" fill="#006955"/>
+<path d="M608 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M604 372L624 372" stroke="#145995" stroke-width="5" stroke-dasharray="none"/>
+<text x="649" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">16</text>
+<path d="M641 255L657 271" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<path d="M641 271L657 255" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="649" cy="323" r="13" fill="#006955"/>
+<path d="M643 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="684" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">17</text>
+<path d="M676 255L692 271" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<path d="M676 271L692 255" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="684" cy="323" r="13" fill="#006955"/>
+<path d="M678 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="719" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">18</text>
+<path d="M711 255L727 271" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<path d="M711 271L727 255" stroke="#006955" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="719" cy="323" r="13" fill="#006955"/>
+<path d="M713 323l4 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="754" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">19</text>
+<path d="M746 255L762 271" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M746 271L762 255" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M746 315L762 331" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M746 331L762 315" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<text x="789" y="220" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">20</text>
+<path d="M781 255L797 271" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M781 271L797 255" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M781 315L797 331" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<path d="M781 331L797 315" stroke="#485f72" stroke-width="4" stroke-dasharray="none"/>
+<text x="67" y="220" fill="#485f72" font-size="24" text-anchor="middle" font-weight="600">编号</text>
+<text x="67" y="271" fill="#485f72" font-size="24" text-anchor="middle" font-weight="600">旧版</text>
+<text x="67" y="331" fill="#485f72" font-size="24" text-anchor="middle" font-weight="600">新版</text>
+<text x="420" y="422" fill="#145995" font-size="24" text-anchor="middle" font-weight="600">蓝线标出三张 PNG 票据。只有 15 号从不合格变成合格。</text>
+</g>
+</svg>

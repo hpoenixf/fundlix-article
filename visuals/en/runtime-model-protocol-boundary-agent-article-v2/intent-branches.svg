@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 475" width="840" height="475" role="img" aria-labelledby="title desc">
+<title id="title">One meeting room, two different requests</title><desc id="desc">A status question requires a read. Booking requires permission and evidence of the outcome.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="475" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">One meeting room, two different requests</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Room and time are known. First distinguish a lookup from a booking.</text>
+<rect x="25" y="127" width="790" height="150" rx="14" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="43" y="147" width="245" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="165.5" y="183.16" fill="#145995" font-size="24" font-weight="700" text-anchor="middle">Is it booked?</text>
+<path d="M299 175L333 175" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M321 183L333 175L321 167" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="345" y="147" width="173" height="56" rx="10" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<text x="431.5" y="183.16" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">Look up</text>
+<path d="M530 175L563 175" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M551 183L563 175L551 167" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="575" y="147" width="221" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="685.5" y="183.16" fill="#145995" font-size="21" font-weight="700" text-anchor="middle">Read current status</text>
+<text x="55" y="248" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">An empty room is no reason to book it.</text>
+<rect x="25" y="296" width="790" height="150" rx="14" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="43" y="316" width="245" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="165.5" y="352.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">Book it for me.</text>
+<path d="M299 344L333 344" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M321 352L333 344L321 336" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="345" y="316" width="173" height="56" rx="10" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<text x="431.5" y="352.16" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">Check grant</text>
+<path d="M530 344L563 344" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M551 352L563 344L551 336" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="575" y="316" width="221" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="685.5" y="352.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">Submit if allowed</text>
+<text x="55" y="417" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Only the booking service can establish the outcome.</text>
+</g></svg>

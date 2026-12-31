@@ -57,6 +57,18 @@ test('finance curation and topic headings stay bilingual without a second articl
 
 test('panorama tag curates full-scope essays without a fourth primary class', () => {
   const selected = [
+    'agent-architecture-uncertainty-and-complexity',
+    'what-engineers-add-to-capable-models',
+    'runtime-model-protocol-boundary-agent-article-v2',
+    'agent-tool-choice-and-control',
+    'agent-context-governance-principles',
+    '019-agent-answer-publication',
+    'agent-model-runtime-mcp-skill-boundaries',
+    'agent-veto-authority-and-run-termination',
+    'agent-independent-evolution-panorama',
+    'code-cheaper-systems-harder-to-evolve',
+    '032-ai-development-from-bug-loop-to-task-convergence',
+    'local-improvement-is-not-system-progress',
     'financial-agent-from-talk-to-research',
     'agent-spec-driven-development-panorama',
     'ai-coding-quality-panorama',
@@ -64,16 +76,6 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     '017-prompt-to-answer-six-layer-panorama-v3',
     'agent-task-session-run-worker-schedule',
     'financial-agent-system-panorama',
-    'agent-architecture-uncertainty-and-complexity',
-    'runtime-model-protocol-boundary-agent-article-v2',
-    'agent-tool-choice-and-control',
-    '019-agent-answer-publication',
-    'agent-model-runtime-mcp-skill-boundaries',
-    'agent-veto-authority-and-run-termination',
-    'code-cheaper-systems-harder-to-evolve',
-    '032-ai-development-from-bug-loop-to-task-convergence',
-    'local-improvement-is-not-system-progress',
-    'agent-context-governance-principles',
     'agent-context-governance-actions',
     '025-agent-langfuse-from-trace-to-trustworthy-observability',
     'honest-agent-evaluation',
@@ -87,7 +89,6 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'etf-agent-framework-comparison-panorama',
     'agent-knowledge-retrieval-end-to-end',
     'agent-client-interaction-panorama',
-    'agent-independent-evolution-panorama',
     'agent-from-four-to-six-layers',
     'private-to-open-agent-rebuild-retrospective'
   ]

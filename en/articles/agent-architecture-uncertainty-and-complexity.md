@@ -32,6 +32,10 @@ Watch Hitachi's [recording of single-electron interference](https://www.hitachi.
 
 Let the experiment run. In some places the dots crowd together. Elsewhere the screen remains sparsely populated. Alternating bright and dark bands emerge.
 
+![In the simulation, 12, 160 and 1,600 accumulated dots gradually reveal vertical bands.](../../visuals/en/agent-architecture-uncertainty-and-complexity/interference.svg)
+
+*Dots are sampled from a chosen periodic distribution. The first twelve are identical in all three panels. The experimental recording is linked above.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/interference.svg)
+
 Pause the recording. Ask two questions.
 
 Where will the next electron land? If we keep watching, which parts of the screen will accumulate more dots?
@@ -72,6 +76,10 @@ In 1948, Norbert Wiener published [*Cybernetics*](https://libraries.mit.edu/150b
 
 “In time” is easy to overlook. A chart of yesterday's course makes an excellent aid to investigation. It does little for a ship that ran aground yesterday.
 
+![A mute can prevent a push before the send claim. Past the cutoff, a local change alone gives no guarantee.](../../visuals/en/agent-architecture-uncertainty-and-complexity/feedback-window.svg)
+
+*Assume a send claim closes the cancellation window. Section six zooms in on the two writes competing at that boundary.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/feedback-window.svg)
+
 In 1956, W. Ross Ashby examined the law of requisite variety in [Chapter 11 of *An Introduction to Cybernetics*](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=108). Following his line of thought, let's count the ways our system can respond to the request.
 
 | Available operation | Generate today's report | Push today's notification |
@@ -80,11 +88,17 @@ In 1956, W. Ross Ashby examined the law of requisite variety in [Chapter 11 of *
 | Disable subscription | No | No |
 | What the user wants | Yes | No |
 
-If the only tool is a subscription switch, the last row is out of reach. Send the whole conversation again, give the model ten more rounds to think, or switch to a model with better language comprehension. The options stay the same.
+Suppose the scheduler reads the switch once at eight and uses that value for both generation and delivery. No matter how often you flip it beforehand, the last row stays out of reach. Send the whole conversation again, give the model ten more rounds to think, or switch to a model with better language comprehension. The options stay the same.
 
 Add an operation that skips the push for one edition, and something gets simpler. Once the request has been confirmed, there is no reason to wake up the model at eight to ask whether to send the notification.
 
-We'll encounter this trade-off again. **Giving the system one more way to respond can save the model a great many decisions on the fly.**
+Count the distinct outcomes here. Three tools that flip the same switch still leave us with two outcomes. One tool with separate controls for generation and delivery could reach the third row. **Giving the system one more way to respond can save the model a great many decisions on the fly.**
+
+Now reverse the experiment. Give the eight o'clock worker every action it needs. In two possible histories, one with a mute and one without, it sees identical jobs and has no way to read later changes. How would you program it?
+
+Send, and you interrupt a meeting. Skip, and you let down someone waiting for a notification. Flipping a coin only changes which mistake happens more often. **If two situations demand different responses, someone must be able to tell them apart while there's still time to act.**
+
+A worker with access to the latest agreement can make that decision. What happens when we check the result? Suppose it's just past eight, the report is ready, but the reader can't open it in the app. If time permits, repair the link to the saved report and check again through the reader's authorized entry point. Now an observed discrepancy has changed the next action. That's feedback at work.
 
 But what if the notification was already in a queue at 7:49? Will our new switch still work?
 
@@ -97,6 +111,8 @@ Suppose the first version consists of one scheduled routine. At eight it fetches
 There are several tempting places to make the change. The chat handler sees “skip today” and sets a flag on the job. The scheduler checks the flag and skips delivery. The retry worker gets another check so it won't send a supposedly missing message later. Then someone adds email, and it turns out the flag says nothing about which channel the user meant to silence.
 
 Now a new requirement lands on your desk. A traveler wants to keep receiving reports on the original subscription clock while visiting another time zone. How many places will you have to change the calculation of “today”?
+
+A stronger model may understand “I’m in New York, keep my usual Shanghai time” on the first try. The old workarounds still run. The chat handler converts the time using the phone’s clock and the queue converts it again using the subscription. Understanding the request perfectly does little good when two other components still reinterpret it.
 
 In [a 1972 paper on decomposing systems into modules](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html), David Parnas compared two ways to build a keyword index. One followed the steps of the process, with separate modules for input, circular shifts, sorting, and output. The other began by identifying difficult design decisions and decisions likely to change, then hid each behind a module boundary. Other modules could ask for the contents of a line without knowing how it was stored.
 
@@ -222,12 +238,16 @@ Suppose the sender has just checked that there's no mute. The user presses Confi
 
 Move the check to the line before the send and the gap is still there.
 
-One workable design lets “accept a mute” and “claim the right to send” compete on the same authoritative record. Identify it by subscription, edition, and channel. Both operations can proceed only while the decision is pending. A conditional database update can let one of them win.
+One workable design lets “accept a mute” and “claim the right to send” compete on the same authoritative record. Identify it by subscription, edition, and channel. Both operations can proceed only while the decision is pending. A conditional database update can let one of them win. The subscription service identifies the edition and waits for the mute to commit on that record before confirming it to the user. If it saves “muted” in its own table, confirms the change and sends an update to the delivery service later, the gap has simply moved from between two lines of code to between two services.
 
 - If the mute wins, the sender can no longer claim that edition. Both earlier queue entries and later retries must honor the decision.
 - If the sender wins, the product treats that moment as the cancellation cutoff. The interface must explain that it can no longer guarantee interception. It still can't say the user has received the message.
 
 ![Only one update can claim a pending delivery. A send claim is not a delivery receipt.](../../visuals/en/agent-architecture-uncertainty-and-complexity/delivery-cutoff.svg)
+
+Try an easily missed test. The mute wins, but the confirmation page times out. The user presses the button again. This time the update affects zero rows. Should the page say “too late”?
+
+No. A previous mute and a successful send claim both mean the decision is no longer pending. The application has to read back the record to tell them apart. If it can't, the result is still unknown. The fourth principle, about who can establish that a change took effect, turns out to matter in this particular error handler.
 
 This is a deliberately conservative cutoff. It orders two decisions, but the database write and the external push remain separate actions. The worker could crash after claiming the send. The channel could accept it and lose the reply. Recovery still has to identify the same delivery, reconcile channel records, and decide whether a retry is safe given the channel's actual duplicate protection.
 
@@ -267,7 +287,13 @@ Separate requests made a day ahead, requests made after enqueueing, and requests
 
 Take a deliberately simple example. Both versions handle every advance request correctly. Both get half the requests made after enqueueing right. Give the old version 10 advance requests and 90 queued ones, and it scores 55 out of 100. Reverse the mix for the new version and it scores 95. A forty-point gain, with no improvement on either task.
 
-Along with matching the cases, keep timeouts and unanswered requests in the record, and check whether ordinary notifications got slower. Counting completed tasks alone can hide the price of the change.
+![The scores rise from 55 to 95 just by swapping the mix of early and queued cases.](../../visuals/en/agent-architecture-uncertainty-and-complexity/case-mix.svg)
+
+*Recalculate the totals after giving each version the same proportion of early requests.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/case-mix.svg)
+
+Even with matching cases, a total can hide a regression. Lay the two results for each request side by side. Start with the cases the old version got right and the new one missed, then look at the reverse. If a fix restores a missing notification but breaks a confirmed mute elsewhere, the two cancel out in the score. The promises you made to users still determine whether you can ship.
+
+Keep timeouts and unanswered requests in the record too. When checking whether ordinary notifications got slower, make sure the slowest ones, still unsent at the deadline, haven't dropped out of the comparison.
 
 That's the point of [controlling nuisance factors](https://itl.nist.gov/div898/handbook/pri/section3/pri332.htm) and [measuring whole-system gains](/en/articles/local-improvement-is-not-system-progress). Feedback shows where results diverge from a goal. A well-designed comparison gives us a chance to explain why that gap changed.
 
@@ -287,4 +313,12 @@ A quiet phone in the middle of the meeting.
 
 Tomorrow at eight, business as usual.
 
+If the model is already good enough, how much worthwhile work is left for engineers?
+
+In [the next essay](/en/articles/what-engineers-add-to-capable-models) the same model gives opposite answers in two systems. What made the difference?
+
 [Find the architecture principle or evaluation method that fits your problem](/en/principles)
+
+---
+
+[Agent architecture](/en/panorama) 01/12 · [Engineering value →](/en/articles/what-engineers-add-to-capable-models)

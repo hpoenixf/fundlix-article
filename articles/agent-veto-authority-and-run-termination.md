@@ -48,9 +48,17 @@ readingBrief:
 | “三家里面哪家最便宜？” | 说明乙比甲便宜 6 元 | 宣布乙最便宜。丙可能收 8 元，也可能收 20 元 |
 | “三家都核对完再一起发给我。” | 在授权范围内保留进度 | 把前两家的比较提前发出去 |
 
+![丙若收 8 元，丙最便宜。丙若收 20 元，乙最便宜。两种情形都不改变甲乙价差。](../visuals/agent-veto-authority-and-run-termination/claim-dependency.svg)
+
+*先用两个都符合已知资料的假设试着推翻结论。能被其中一个推翻的那句话，先别写进报告。* [放大查看](../visuals/agent-veto-authority-and-run-termination/claim-dependency.svg)
+
 三次运行，文件读取器报的错一模一样。第一位用户已经可以用这张表了，第二位最关心的问题还悬着，第三位甚至明确拒绝了提前交付。**先从答应用户的那件事往回找，看它依赖哪条缺失的事实。** 再换一种故障试试。假如三份资料共用的披露授权已经撤回，甲、乙的价格即使算得再准，也不能沿用这份授权发出去。
 
 [架构总论](/articles/agent-architecture-uncertainty-and-complexity)里，日报还可以照做，推送却得先停，原因就在这里。两件事各自成立的条件不同。把条件列出来，才知道哪些成果还用得上。
+
+还有个反例。丙的报价页仍然打不开，另一份有效合同却保证，同期同档服务，算上所有折扣，丙最低也要 15 元。现在能回答第二个人了。乙只收 12 元，丙的确切价格填不出来，也影响不了排名。如果合同只写了“挂牌价最低 15 元”，折后价还能往下走，这个推断就得收回。第三个人要求核完三份再发，仍然要等。
+
+评审时不妨问得再窄一点，**在现有证据允许的范围里，把缺的那个数改成什么，能推翻这句话？** 能找出一个数，就先保留疑问。
 
 ## 二、研究便签为什么不能变成总开关
 
@@ -74,9 +82,15 @@ ETF Agent 曾有一份可选的研究问题列表，名为 `Research Needs`。�
 
 没有搜索额度，不一定不能阅读已经取得的资料；普通研究额度耗尽，也不一定连原先预留的最终输出资源都消失。是否能继续，取决于实际剩余的那种资源，而不是一个笼统的“预算不足”。具体实现见[预算与约束治理](agent-runtime-constraint-governance-v2.md)。
 
+把“两次重试”写成“连第一次在内共三次”，账就好算了。假设每一层失败都完整重跑下一层，最坏会向最底层发出 3 × 3 × 3 = 27 次请求。给整个任务四次外部读取机会，就让并行分支在真正发出请求前，向同一份余额原子地领走一次。若还得回查上一次写入，事先给回查留一次。额度耗尽可以报告状态待核实，有剩余额度也不能把回执丢失当作允许再写一次的理由。
+
 ## 四、页面等了很久，先确认时间花在哪里
 
 旧开发记录中，一次页面观察耗时约 **360 秒**，其中约 **347 秒在排队，13 秒在实际执行**，执行本身正常结束。另一次工具在约 **0.15—0.29 秒**内返回，页面却表现为“网络错误”：卡住的是随后约 **30 秒**没有正文的模型续答。
+
+![347 秒等待，13 秒执行。假设等待不变，把执行时间减半也只能省约 6.5 秒。](../visuals/agent-veto-authority-and-run-termination/latency-budget.svg)
+
+*这里固定排队时间，只算一次请求的直接收益。系统负载高时，执行提速也可能缩短后续请求的排队，得另做负载对照。* [放大查看](../visuals/agent-veto-authority-and-run-termination/latency-budget.svg)
 
 这些是历史受控案例，不是今天的性能基线。它们说明：给工具增加重试，并不能解决工具已经成功后的续答问题；调整执行超时，也未必能解决排队过长。
 
@@ -162,3 +176,7 @@ Ousterhout 关于[模块化与信息隐藏](https://web.stanford.edu/~ouster/cgi
 相关判断见[局部失败的影响范围](/principles#failure)与[职责与拒绝评审](/principles#method-2)。进一步排查可读[失败归因](agent-failure-is-a-boundary-problem.md)和[测试与评测](honest-agent-evaluation.md)。
 
 更多文章见 [Fundlix 阅读站](https://hpoenixf.com/fundlix-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供反例。
+
+---
+
+[Agent 架构全景](/panorama) 08/12 · [← 责任归属](/articles/agent-model-runtime-mcp-skill-boundaries) · [独立演进 →](/articles/agent-independent-evolution-panorama)

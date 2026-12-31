@@ -282,6 +282,8 @@ Enterprise agent engineers will use that infrastructure to solve real-world busi
 
 That is the fundamental reason to continue investing in enterprise agent engineering.
 
+Where should the team spend its next week? [Putting the same model into two systems](/en/articles/what-engineers-add-to-capable-models) turns the hiring question into a testable choice between better instructions, better evidence and a new analytical method.
+
 ## Further reading
 
 - [Two Views of Harnesses: Engineering Software and Running Agents](./development-harness-vs-agent-harness.md)

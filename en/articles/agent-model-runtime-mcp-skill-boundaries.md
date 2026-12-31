@@ -104,6 +104,8 @@ A Skill can describe this method, declare allowed tools and required attempts, o
 
 MCP lets applications discover and call those capabilities. Two services can both speak MCP and still use different denominators. Translating the tool name into `read_portfolio` and back leaves that question unanswered.
 
+Separate the tool from the business system behind it. Suppose a portfolio group switches to settled holdings. The portfolio system knows which trades have settled. The tool exposes the basis, cutoff and coverage gaps. Switching from MCP to a local function tomorrow should leave the logic for including a trade untouched.
+
 ### Runtime: process complexity
 
 Runtime records the phase, budget, consumption and cancellation state of a task. It schedules checkpoints, uses receipts to recover or continue work, coordinates publication and determines when the run ends.
@@ -151,9 +153,21 @@ Back to `complete: true`. Suppose the tool contract says these two items cover t
 
 Why keep that last sentence? Construct two portfolios. In one, the funds own exactly the same stocks with identical weights. In the other, they have no stocks in common. **The JSON above could be identical in both portfolios.** Adding 8% and 5.6% again will still give us the group’s share of the portfolio.
 
+![The same two fund positions can conceal either identical or entirely different stocks.](../../visuals/en/agent-model-runtime-mcp-skill-boundaries/two-portfolios.svg)
+
+*Within each row the percentages use that fund’s assets as the denominator. Cover the rows. Can the fund list alone tell you which side is true?* [Enlarge](../../visuals/en/agent-model-runtime-mcp-skill-boundaries/two-portfolios.svg)
+
 The tool promises completeness for the list of funds in the group. If the relationship query establishes only a shared benchmark, that’s all we can report. A weighted overlap ratio requires comparable underlying holdings and weights for the same date or a precomputed result with an explicit definition and coverage. “Too much” depends on whether the user cares about the number of products, concentration risk or another goal.
 
-This makes a small regression test. Supply just those two records. Ask for the group’s value and weight and for an explanation of what’s missing to establish overlap. If the assistant refuses to report even the value, a rule has blocked a supported claim. If it reports 13.6% overlap, use the table above to ask whether the tool omitted the denominator, a hook [dropped the scope from context](/en/articles/agent-context-governance-principles) or the model misread the result.
+Here is a question for the tool maintainer. Does “two requested, two returned” establish that the entire group contains two funds? We might simply have set the page size to two. Quietly add fund C to the test group and read only the first page again. This tests how much the contract actually tells us.
+
+| Verified scope in the test | What the answer can say |
+| --- | --- |
+| A and B constitute the whole group. Currency and weight denominator are known. | The group totals 17,000 yuan, or 13.6% of the portfolio. |
+| Only the page is complete. C is on the next page. | The two items on this page total 17,000 yuan. The group total needs another read. |
+| Scope, currency and weight denominator are unspecified. | We found A and B. Check the field definitions and coverage before reporting totals. |
+
+Start with the raw responses. If they cannot distinguish the first two cases, ask the provider to supply scope or pagination information. If the raw responses differ but the model inputs are identical, check whether a hook [dropped the scope from context](/en/articles/agent-context-governance-principles). If the inputs are clear and the model still calls the group’s weight an overlap ratio, investigate how it interpreted the question.
 
 Runtime can correctly check access, execution, result size and receipt persistence in both portfolios without deciding which one is more diversified.
 
@@ -197,9 +211,7 @@ Date, amount, security code, or exact aliases may be normalized if the mapping i
 
 ### Oversized results must be explicitly unavailable
 
-A complete portfolio list must not silently become "Top N" merely because the full result would not fit the model context.
-
-**Complete-or-unavailable** is safer than a misleading apparent success.
+If the tool promises a whole group in one response, report that the full result is unavailable when it exceeds the limit. Never keep a completeness flag after dropping entries. A different contract can support paging explicitly, stating which page this is, whether more items exist and how to continue. Either design can work if the caller knows which guarantee it has.
 
 ### Removing wrappers must not erase Web source state
 
@@ -253,3 +265,7 @@ Before adding or removing a layer, [review its responsibilities and what it can 
 ## Reading and implementation scope (October 2026)
 
 This essay draws lessons from ETF Agent's design history; it does not claim that every proposed migration became fully active. To inspect a bounded public example, see [Fundlix's fixed v0.11 source](https://github.com/hpoenixf/open-etf-agent/tree/5f42c33892d57ed05e8cd09cad48573e6901995b) and [current instructions](https://github.com/hpoenixf/fundlix/blob/main/README.md). Its document comparison, result consumption, and local PDF demonstrations use synthetic inputs and scripted actions; they are not the full private investment-research system or evidence of real-model quality.
+
+---
+
+[Agent architecture](/en/panorama) 07/12 · [← Effects](/en/articles/019-agent-answer-publication) · [Failures →](/en/articles/agent-veto-authority-and-run-termination)

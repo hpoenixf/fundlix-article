@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="474" viewBox="0 0 840 474" role="img" aria-labelledby="title desc">
+<title id="title">两次采样之间，可能藏着一次上穿</title><desc id="desc">两段行情的采样结果都是 3.0% 和 3.2%。期间可能一直不低于 3%，也可能跌到 2.8% 后重新越线。</desc>
+<rect width="840" height="474" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">两次采样之间，可能藏着一次上穿</text>
+<text x="38" y="95" fill="#485f72" font-size="24" text-anchor="start" font-weight="400">圆点是两次读数。中间是两种假设的行情。</text>
+<rect x="26" y="118" width="788" height="335" rx="12" fill="#ffffff"/>
+<path d="M134 184L758 184" stroke="#d7e2ee" stroke-width="2" stroke-dasharray="none"/>
+<text x="117" y="192" fill="#485f72" font-size="24" text-anchor="end" font-weight="400">3.2%</text>
+<path d="M134 277L758 277" stroke="#485f72" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="117" y="285" fill="#102d46" font-size="24" text-anchor="end" font-weight="600">3.0%</text>
+<path d="M134 370L758 370" stroke="#d7e2ee" stroke-width="2" stroke-dasharray="none"/>
+<text x="117" y="378" fill="#485f72" font-size="24" text-anchor="end" font-weight="400">2.8%</text>
+<path d="M166 146L166 396" stroke="#b3c5d7" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="166" y="431" fill="#485f72" font-size="24" text-anchor="middle" font-weight="600">09:50</text>
+<path d="M728 146L728 396" stroke="#b3c5d7" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="728" y="431" fill="#485f72" font-size="24" text-anchor="middle" font-weight="600">09:55</text>
+<path d="M166 277 L272 216 L432 198 L567 156 L728 184" stroke="#006955" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M166 277 L263 304 L363 370 L469 327 L604 277 L728 184" stroke="#a4431d" stroke-width="5" stroke-dasharray="12 7" fill="none" stroke-linejoin="round"/>
+<text x="336" y="160" fill="#006955" font-size="25" text-anchor="middle" font-weight="700">始终不低于 3%</text>
+<rect x="446" y="350" width="240" height="45" rx="0" fill="#fff"/>
+<text x="566" y="378" fill="#a4431d" font-size="24" text-anchor="middle" font-weight="700">跌破后重新上穿</text>
+<circle cx="166" cy="277" r="13" fill="white"/>
+<circle cx="166" cy="277" r="10" fill="#102d46"/>
+<circle cx="728" cy="184" r="13" fill="white"/>
+<circle cx="728" cy="184" r="10" fill="#102d46"/>
+</g>
+</svg>

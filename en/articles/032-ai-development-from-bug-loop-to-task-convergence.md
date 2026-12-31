@@ -54,6 +54,21 @@ How do we know the acceptance criteria are specific enough? Start with a known g
 
 That first mistake is easy to miss. If a test takes the file ID from the download link and uses that ID to fetch the expected file, the wrong report can match perfectly. **At least one check on which report the user wanted must come from outside the link.**
 
+Try it. Suppose the user asks for this week's return and maximum drawdown. Write down two synthetic series in time order, each rebased to 100.
+
+| Period | Four observations | Return | Largest decline from a previous peak |
+| --- | --- | ---: | ---: |
+| Last week | 100 → 120 → 90 → 99 | −1% | (120 − 90) ÷ 120 = 25% |
+| This week | 100 → 90 → 120 → 99 | −1% | (120 − 99) ÷ 120 = 17.5% |
+
+![Both weeks start at 100 and end at 99. The peak of 120 precedes 90 only last week, when maximum drawdown was 25%. This week it was 17.5%.](../../visuals/en/032-ai-development-from-bug-loop-to-task-convergence/drawdown-order.svg)
+
+*Move 90 ahead of 120 and the 25% drawdown disappears, even though both extremes stay the same.* [Enlarge diagram](../../visuals/en/032-ai-development-from-bug-loop-to-task-convergence/drawdown-order.svg)
+
+Put last week's analysis into this week's template. The filename, date, return, even the high and low all check out. Order makes the difference. This week 90 came **before** 120, and the decline from 100 to 90 was only 10%. Compute 17.5% from the series specified by the original request, then read the figure in the downloaded file. Don't let the report choose the test's input.
+
+Restore the correct body and the test should pass again. If the bad version failed only because the template wouldn't open, the check has yet to demonstrate that it can tell the weeks apart.
+
 The request to [skip today's push notification in the architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) is harder. A quiet phone could mean the mute worked or the delivery worker stopped. Schedule a second, unrelated notification on the same test channel. After the retry window closes, verify that the first item was skipped because of the mute, no attempt reached the channel for it, and the other notification got through. Advance the clock a day to check that delivery resumes. Stop the worker and rerun the test. It should fail.
 
 The user asked for **this edition** of the report, or to skip **this one** notification. Remove those qualifiers and the tests get cheaper. They also lose the part we were most likely to get wrong.
@@ -62,7 +77,7 @@ The user asked for **this edition** of the report, or to skip **this one** notif
 
 The October 14 study left an especially useful counterexample. We independently reconciled stored tool results against their source projection into subsequent requests: **93 groups were stored, but only 21 entered the visible projection**. Nine later numeric result groups and three available catalog groups were excluded.
 
-That changed the diagnosis. We could no longer simply blame the model for “not using retrieved information.” Some material never received the valid source proof required to enter a later request.
+Subtracting 21 from 93 gives 72. Were all 72 omissions? The next request might have needed only a subset. Look for material that it actually required, was authorized to use, and never received. Inspect its source proof before judging whether the model had a chance to use it.
 
 The defect lay in the producer. Cumulative Run-level source proof had incorrectly reused the narrower dependency merger designed for a single Publication. The latter permitted eight dependencies, while Run proof should have supported **64 dependencies and 24 KiB**. Mixing these capacities could discard the ninth valid relationship and those that followed.
 
@@ -84,7 +99,7 @@ Independent arithmetic also checked returns and drawdown in a synthetic case. To
 
 But it was not a continuation of the October 14 natural-language task. Nor did it certify every index-allocation study, independent variation, PDF appearance, or investment conclusion. Later natural-question attempts still encountered Python proposals rejected before execution, failed HTML exports, and successful computations whose source relationships were subsequently lost.
 
-We do not have to turn these observations into a story of “failure, then success, then everything fixed.” They are positive and negative cases from different inputs and scopes. Describing that distinction accurately is more valuable than making the retrospective look neat.
+If you picked up the October 14 investigation, a useful next step would be to trace the inputs missing from that task. The October 16 exercise already demonstrated a file handoff. Exporting another test file would tell us little about whether the October 14 script could get the data it needed.
 
 ## 4. If We Have Success-Rate Figures, Why Can't We Calculate Research Success?
 
@@ -92,9 +107,13 @@ By October 31, 2026, we had a larger—and still carefully scoped—baseline fro
 
 With their actual denominators, the normal Runtime terminal rate was **42/59 = 71.2%**, and the confirmed visible-body persistence rate was **48/59 = 81.4%**. Both are meaningful engineering observations. Neither is a financial-research task success rate. Some failed Runs still retained legitimate answer text; a normally completed Run could omit a required analysis or make an unsupported claim.
 
-The two counts together do tell us something. Even if all 42 normally completed Runs saved text, at least **48 − 42 = 6** failed Runs also saved text. Which ones? Was the text enough to answer the question? The totals don't even identify which tasks fall in both groups. Reviewing their content takes more evidence still.
+How many Runs both completed normally and saved text? At most 42. For the minimum, suppose all 17 failures were among the 48 that saved text. That still leaves **48 − 17 = 31** normal completions with text. Conversely, at least **48 − 42 = 6** failed Runs saved text.
 
-Task success requires returning to the fixed question, required deliverables, source versions, and independent quality criteria, then reviewing the actual result. Reviewed, unreviewed, and indeterminate samples all need to remain visible. The fact that 59 Runs have terminal states does not turn them into 59 semantic-quality verdicts. For this historical cohort, there was still no independently established financial task-success rate, key fact/citation accuracy, or comparable before-and-after improvement measurement.
+![Of 59 runs, 42 completed and 17 failed. The 48 with saved text could split 31 and 17 or 42 and 6 between those groups.](../../visuals/en/032-ai-development-from-bug-loop-to-task-convergence/saved-answer-bounds.svg)
+
+*Both arrangements fit the totals. Match individual run IDs to find the actual overlap.* [Enlarge diagram](../../visuals/en/032-ai-development-from-bug-loop-to-task-convergence/saved-answer-bounds.svg)
+
+The overlap between two engineering signals lies between 31 and 42. **Even if none of those reports met the research requirements, the totals would still add up.** Matching records by Run ID gives the exact overlap. Measuring task success requires reviewing the actual results against the original questions, deliverables, source versions, and independent quality criteria. Keep reviewed, unreviewed, and indeterminate cases visible. These records alone cannot establish research success, fact or citation accuracy, or improvement attributable to a fix.
 
 This also explains the limit of a recent synthetic reference-answer exercise. Independent arithmetic review of reference figures and a repaired report reader did not produce a quality verdict on a genuine model answer. **A correct reference, a working review mechanism, and good performance by the evaluated agent are three different claims.**
 
@@ -110,7 +129,7 @@ A more useful practice is to leave three questions with each coding-agent task.
 
 **When do we continue, and when do we stop?** Repair the behavior where responsibility actually resides, within a bounded scope. Once the evidence excludes a suspected stage, stop adding the same kind of patch. A predefined variant can test similar cases. Closing the original task requires delivering what the user requested and checking it against the original quality criteria. Otherwise record `partial`, failure, or `unassessed` instead of endlessly adding prompts and review loops.
 
-This is **layered verification without ceremony for its own sake**: local code changes get local proofs, mandatory handoffs get real readback checks, and product claims get actual tasks and content review. The layers inform one another, but none can issue the other's verdict.
+When deciding whether to keep a test, I ask what judgment I'd change if it failed tomorrow. If the answer is “I'd have to look into it,” write down the next check too.
 
 
 <span id="we-spent-an-entire-evening-on-a-weekly-report—why-was-the-first-deliverable-still-missing"></span>
@@ -171,3 +190,7 @@ Back to October 16. We could download the file from that Python exercise. The Oc
 That's [Method A · Define success by the user’s task](/en/principles#outcome). Once we know how to judge a single report, a new question arises. If a new version delivers more acceptable reports, how much of the gain can we attribute to the change? See [how to compare versions on the same tasks](/en/articles/local-improvement-is-not-system-progress).
 
 Next time a coding agent works on weekly reports, try a more specific request than “add a download test.” **Have the link return a perfectly good report for last week. Tell me which test fails.**
+
+---
+
+[Agent architecture](/en/panorama) 11/12 · [← Sufficiency](/en/articles/code-cheaper-systems-harder-to-evolve) · [Controlled comparisons →](/en/articles/local-improvement-is-not-system-progress)

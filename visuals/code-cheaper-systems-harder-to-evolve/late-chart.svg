@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 465" width="840" height="465" role="img" aria-labelledby="title desc">
+<title id="title">先画完的，反而是第二版</title><desc id="desc">第一版先保存却后画完。若两张图写进同一文件，第二版正文会配上第一版图。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="465" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">先画完的，反而是第二版</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">两次保存各自发起绘图。先后顺序取决于完成时间。</text>
+<rect x="24" y="122" width="792" height="315" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="50" y="199" fill="#102d46" font-size="24" font-weight="700" text-anchor="start">第一版</text>
+<rect x="190" y="181" width="552" height="22" rx="5" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="190" y="168" fill="#a4431d" font-size="22" font-weight="600" text-anchor="middle">保存</text>
+<text x="742" y="168" fill="#a4431d" font-size="22" font-weight="600" text-anchor="middle">完成</text>
+<path d="M742 207L742 340" stroke="#a4431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<text x="50" y="297" fill="#102d46" font-size="24" font-weight="700" text-anchor="start">第二版</text>
+<rect x="352" y="279" width="180" height="22" rx="5" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="352" y="266" fill="#006955" font-size="22" font-weight="600" text-anchor="middle">保存</text>
+<text x="532" y="266" fill="#006955" font-size="22" font-weight="600" text-anchor="middle">完成</text>
+<path d="M532 305L532 340" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M174 346L775 346" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M763 354L775 346L763 338" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="402" fill="#a4431d" font-size="23" font-weight="600" text-anchor="middle">共用一个文件名，最后写回的旧图就会盖住新图。</text>
+</g></svg>

@@ -48,9 +48,17 @@ Suppose the three documents are fee schedules. A charges 18 and B charges 12 for
 | “Tell me which of the three is cheapest.” | B costs 6 less than A | The winner. C could charge 8 or 20. |
 | “Send one comparison only when all three have been verified.” | Keep the authorized work in progress | Do not send the partial comparison. |
 
+![C wins at 8 and B wins at 20. The difference between A and B survives either way.](../../visuals/en/agent-veto-authority-and-run-termination/claim-dependency.svg)
+
+*Try to overturn a claim with two scenarios consistent with the evidence. Withhold any claim that one of them disproves.* [Enlarge](../../visuals/en/agent-veto-authority-and-run-termination/claim-dependency.svg)
+
 In all three runs the file reader returns the same error. The first user can use the list, the second still needs an answer, and the third has explicitly forbidden early delivery. **Draw the dependency from the promise back to the missing fact.** Now change the failure itself. If the shared permission to disclose these documents has been revoked, even a correct comparison of A and B cannot be released under that permission.
 
 This is why the [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) can keep a report while holding its notification. The two operations have different prerequisites. Check those prerequisites before deciding what can survive.
+
+Here is a counterexample. C’s page still fails, but a binding contract puts a floor of 15 on C’s fee for the same service and period, after all discounts. B at 12 now wins even though C’s exact fee is unknown. A floor on the list price alone would leave room for discounts and undo that inference. The third reader still asked us to verify all three before sending.
+
+A useful review question is **which value for the missing number, consistent with what we know, would overturn this claim?** A single such value is enough to leave it open.
 
 ## 2. A research note should not become a master switch
 
@@ -74,9 +82,15 @@ Different resources may have different owners. Search quota, model concurrency, 
 
 Exhausted search quota does not necessarily prevent reading a source already acquired. An exhausted research allowance does not necessarily consume the original reserve for final output. The next action depends on the actual remaining resource, not a generic “budget exhausted” label. See [Run Budget and Constraint Governance](agent-runtime-constraint-governance-v2.md).
 
+Count two retries as three attempts including the first. If every outer attempt runs the entire inner loop on failure, the innermost service may see 3 × 3 × 3 = 27 requests. With a limit of four external reads per task, concurrent branches should atomically claim from one balance before dispatch. Reserve a read if a prior write may need checking. Exhaustion can leave the result unresolved. Spare budget never authorizes a repeat write just because a receipt went missing.
+
 ## 4. Before adding a timeout, find out where the time went
 
 In one historical controlled case, the page showed roughly **360 seconds** elapsed: around **347 seconds of queuing and 13 seconds of execution**, with execution ending normally. In another, a tool returned in approximately **0.15–0.29 seconds**, yet the page showed a network error. The next model continuation had produced no answer text for roughly **30 seconds**.
+
+![Holding 347 seconds of queue time fixed, halving the 13 seconds of work saves only 6.5 seconds.](../../visuals/en/agent-veto-authority-and-run-termination/latency-budget.svg)
+
+*This calculation holds queueing fixed for one request. Under load, faster work can also shorten the queue for later requests. Measure that separately.* [Enlarge](../../visuals/en/agent-veto-authority-and-run-termination/latency-budget.svg)
 
 These are historical observations, not current performance baselines. They explain why retrying a successful tool cannot repair downstream continuation, and why extending execution timeouts may not solve queue delay.
 
@@ -162,3 +176,7 @@ For the three documents, the judgment is straightforward: compare what was read,
 See [local failure scope](/en/principles#failure) and [responsibility and rejection review](/en/principles#method-2). For further investigation, read [failure diagnosis](agent-failure-is-a-boundary-problem.md) and [testing and evaluation](honest-agent-evaluation.md).
 
 More essays are available at the [Fundlix reading site](https://hpoenixf.com/fundlix-article/). Examples and counterarguments are welcome through the [GitHub collection](https://github.com/hpoenixf/fundlix-article); consider a Star if it helps.
+
+---
+
+[Agent architecture](/en/panorama) 08/12 · [← Ownership](/en/articles/agent-model-runtime-mcp-skill-boundaries) · [Evolution →](/en/articles/agent-independent-evolution-panorama)

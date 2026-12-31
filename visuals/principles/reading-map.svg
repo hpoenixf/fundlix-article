@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 606" width="840" height="606" role="img" aria-labelledby="title desc">
+<title id="title">模型变强以后，工程师要重新问三件事</title><desc id="desc">控制论串起语义、选择、上下文和执行，信息隐藏串起责任、故障、演进和机制，两组判断都要检验用户任务与改动收益。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="606" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">模型变强以后，工程师要重新问三件事</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">先找到用户需要的结果，再决定要增加、守住和撤掉什么。</text>
+<rect x="31" y="136" width="378" height="70" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="220.0" y="179.5" fill="#145995" font-size="25" font-weight="700" text-anchor="middle">不确定性  ·  控制论</text>
+<rect x="430" y="136" width="378" height="70" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="619.0" y="179.5" fill="#006955" font-size="25" font-weight="700" text-anchor="middle">复杂性  ·  信息隐藏</text>
+<path d="M220 217L220 244" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M212 232L220 244L228 232" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="33" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="220" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">语义、选择</text>
+<text x="220" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">上下文、执行</text>
+<path d="M220 374L220 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M220 400L420 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619 217L619 244" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M611 232L619 244L627 232" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="432" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="619" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">责任、故障</text>
+<text x="619" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">演进、机制</text>
+<path d="M619 374L619 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619 400L420 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M420 400L420 431" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M412 419L420 431L428 419" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="31" y="442" width="777" height="132" rx="14" fill="#102d46" stroke="none" stroke-width="2"/>
+<text x="420" y="492" fill="#ffffff" font-size="24" font-weight="600" text-anchor="middle">验收  ·  用户想要的结果发生了吗？</text>
+<text x="420" y="536" fill="#9af0dc" font-size="24" font-weight="600" text-anchor="middle">对照  ·  哪项改动带来了差异？</text>
+</g></svg>

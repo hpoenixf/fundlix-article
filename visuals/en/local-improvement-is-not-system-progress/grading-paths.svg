@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img" aria-labelledby="title desc">
+<title id="title">From 12 to 16 passes, what changed when?</title><desc id="desc">From 12 to 16 passes, fixing the grader first gives gains of two and two. Changing the system first gives gains of one and three.</desc>
+<rect width="840" height="498" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">From 12 to 16 passes, what changed when?</text>
+<text x="38" y="95" fill="#485f72" font-size="24" text-anchor="start" font-weight="400">Across, fix the grader. Down, switch systems. Circles count passes.</text>
+<rect x="26" y="118" width="788" height="356" rx="12" fill="white"/>
+<path d="M222 188L600.0 188.0" stroke="#006955" stroke-width="5" stroke-dasharray="none"/>
+<path d="M600.0 180.0L613 188L600.0 196.0Z" fill="#006955"/>
+<rect x="301" y="162" width="238" height="52" rx="0" fill="#fff"/>
+<text x="420" y="196" fill="#006955" font-size="26" text-anchor="middle" font-weight="700">Fix grader  +2</text>
+<path d="M222 402L600.0 402.0" stroke="#a4431d" stroke-width="5" stroke-dasharray="12 7"/>
+<path d="M600.0 394.0L613 402L600.0 410.0Z" fill="#a4431d"/>
+<rect x="301" y="376" width="238" height="52" rx="0" fill="#fff"/>
+<text x="420" y="410" fill="#a4431d" font-size="26" text-anchor="middle" font-weight="700">Fix grader  +3</text>
+<path d="M175 234L175.0 342.0" stroke="#a4431d" stroke-width="5" stroke-dasharray="12 7"/>
+<path d="M183.0 342.0L175 355L167.0 342.0Z" fill="#a4431d"/>
+<rect x="53" y="269" width="244" height="50" rx="0" fill="white"/>
+<text x="175" y="303" fill="#a4431d" font-size="25" text-anchor="middle" font-weight="700">Switch system  +1</text>
+<path d="M665 234L665.0 342.0" stroke="#006955" stroke-width="5" stroke-dasharray="none"/>
+<path d="M673.0 342.0L665 355L657.0 342.0Z" fill="#006955"/>
+<rect x="543" y="269" width="244" height="50" rx="0" fill="white"/>
+<text x="665" y="303" fill="#006955" font-size="25" text-anchor="middle" font-weight="700">Switch system  +2</text>
+<circle cx="175" cy="188" r="42" fill="#102d46"/>
+<text x="175" y="199" fill="white" font-size="33" text-anchor="middle" font-weight="700">12</text>
+<circle cx="665" cy="188" r="42" fill="#ddf2eb"/>
+<text x="665" y="199" fill="#006955" font-size="33" text-anchor="middle" font-weight="700">14</text>
+<circle cx="175" cy="402" r="42" fill="#fce9df"/>
+<text x="175" y="413" fill="#a4431d" font-size="33" text-anchor="middle" font-weight="700">13</text>
+<circle cx="665" cy="402" r="42" fill="#102d46"/>
+<text x="665" y="413" fill="white" font-size="33" text-anchor="middle" font-weight="700">16</text>
+</g>
+</svg>

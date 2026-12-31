@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 493" width="840" height="493" role="img" aria-labelledby="title desc">
+<title id="title">把累计利润拆开，单季才看得清</title><desc id="desc">去年上半年 200，第三季度 100。今年合计 360，既可以是 270 加 90，也可以是 240 加 120。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="493" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">把累计利润拆开，单季才看得清</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">虚构金额  ·  蓝色是上半年，右边一段是第三季度。</text>
+<text x="32" y="184" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">去年</text>
+<rect x="181" y="146" width="290.0" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="326.0" y="185" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">200</text>
+<rect x="471.0" y="146" width="145.0" height="58" rx="0" fill="#102d46" stroke="none" stroke-width="2"/>
+<text x="543.5" y="185" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">100</text>
+<text x="629.0" y="184" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 300</text>
+<text x="32" y="280" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">今年</text>
+<rect x="181" y="242" width="391.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="376.75" y="281" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">270</text>
+<rect x="572.5" y="242" width="130.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="637.75" y="281" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">90</text>
+<text x="716.0" y="280" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 360</text>
+<text x="32" y="376" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">另一种可能</text>
+<rect x="181" y="338" width="348.0" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="355.0" y="377" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">240</text>
+<rect x="529.0" y="338" width="174.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="616.0" y="377" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">120</text>
+<text x="716.0" y="376" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 360</text>
+<path d="M36 420L804 420" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="463" fill="#102d46" font-size="24" font-weight="600" text-anchor="middle">同样累计增长 20%，单季可能下降 10%，也可能增长 20%。</text>
+</g></svg>

@@ -100,7 +100,7 @@ The model's own earlier judgments also need to retain their identity. “I think
 
 Run two pairs of fund reports through the same summarizer. Both times you get this line.
 
-> In the same reporting period, Fund A held X and Y. Fund B held X and Z.
+> At market close on the same date, Fund A held X and Y. Fund B held X and Z.
 
 Suppose we have already verified the identities of these stocks. The user asks, “Is X the only stock the two funds have in common?” Before comparing the names, put back the headings that the summary dropped.
 
@@ -109,11 +109,23 @@ Suppose we have already verified the identities of these stocks. The user asks, 
 | Both list all equity holdings for the period | Yes. The intersection contains only X. | Report the count with the date and scope. |
 | Each lists its two largest stock positions | At least X. Other shared positions remain possible. | To establish exclusivity, get the remaining holdings or a reliable comparison using the complete portfolios. |
 
-In the second case, both funds could also hold W. If W ranks third in each, neither table would change by a single character. **Once compression makes two situations that call for different answers look identical, no model can distinguish them from that line alone.** It can recognize the gap and ask to read the original tables.
+In the second case, both funds could also hold W. If W ranks third in each, the stock names in the two tables remain exactly the same. **Once compression makes two situations that call for different answers look identical, no model can distinguish them from that line alone.**
 
-Now change the question to “Do both funds hold X?” Either summary will do. Ask for overlap by weight, and even the complete list of names falls short. We need weights and a definition of overlap. How far we can compress depends on the judgment the evidence will have to support.
+Do we have to put every holding into the window on every turn? Try giving the model a short note instead.
 
-There is a connection here to [tool choice and control](/en/articles/agent-tool-choice-and-control). Tools can narrow the range of possible actions. Their observations must still help the model decide whether to answer or to look further. Keeping both options while erasing the basis for choosing between them leaves the model guessing.
+> The complete equity lists at the same market close were matched by security ID. The intersection is X. See the recorded versions of A and B for the original tables.
+
+If that result comes from a verifiable comparison of the complete lists, the note suffices to answer “Only X?” Even copying every decimal place from two top-ten lists would leave the question open. **How much detail to keep depends on which distinction changes the answer.**
+
+Ask for overlap by weight and the note falls short. We need to agree on a measure of overlap and retrieve the weights from each original version. If there’s no time for another read, we can still report the verified intersection and explain which question remains open.
+
+This is where observation matters in [tool choice and control](/en/articles/agent-tool-choice-and-control). If the system expects the model to choose between answering and investigating further, it needs to show the scope of the comparison.
+
+### Can a stale summary crowd out current evidence?
+
+Replace today’s full holdings with screenshots of the top ten. Put last month’s “only one shared holding” back in the summary. One overlap happens to be visible today too. “Still one” sounds convincing.
+
+Remove the summary and ask again. If the conclusion changes, check whether the model borrowed last month’s coverage. If it still claims exactly one, check whether the tool passed along “top ten only.” Finally restore both full current lists. A blanket instruction to plead insufficient evidence can survive the first two trials and fail the last.
 
 ### With three slots left, what must survive?
 
@@ -277,3 +289,7 @@ At your next [review of the evidence behind a decision](/en/principles#context),
 Both essays stand on their own. [Principles](/en/articles/agent-context-governance-principles) develops the overall model; [Practice](/en/articles/agent-context-governance-actions) explains implementation.
 
 Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf/fundlix). If the series helps your work, a Star is welcome. The repository documents the actual scope of its public implementation.
+
+---
+
+[Agent architecture](/en/panorama) 05/12 · [← Choice](/en/articles/agent-tool-choice-and-control) · [Effects →](/en/articles/019-agent-answer-publication)

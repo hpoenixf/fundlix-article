@@ -66,13 +66,13 @@ Establish a reproducible business baseline. A customer has $800,000 in assets, d
 
 *Figure 2 · The illustrative portfolio has 15% direct and 2% indirect exposure, totaling 17% against a 15% limit.*
 
-This calculation holds quantities, fund weights, other assets and exchange rates constant, excluding transaction costs, nonlinear derivative effects and asset interactions. Real fund disclosures may lag. If holdings data are missing, 17% cannot be inferred. If only direct exposure is known, state what is known and what remains unknown rather than assigning zero to the indirect component.
+Estimate exposure using the holdings and fund weights immediately before the shock. Assume no rebalancing, constant values for other assets, and unchanged exchange rates. Ignore transaction costs, nonlinear derivative effects and asset interactions. The weight of X in the fund will change when X falls. The loss calculation only needs the amount held before the fall. Real fund disclosures may lag. If holdings data are missing, 17% cannot be inferred. If only direct exposure is known, state what is known and what remains unknown rather than assigning zero to the indirect component.
 
 Pi may read the portfolio before reading fund holdings; AI SDK may first identify the need for look-through analysis and query the two sources in parallel. Claude and GPT Sol may produce different language, structure and analytical perspectives. As long as facts, applicable dates, risk boundaries, authorization and required answers hold, the business need not demand identical step-by-step actions.
 
 Authorization covers research, not trading. An agent suggesting a portfolio adjustment does not thereby gain trading permission. Reports must also be saved and reopenable, and the briefing delivered to an authenticated recipient by the agreed time.
 
-Freeze these **business invariants** before migration: facts, constraints and service commitments technology must not silently change, together with research quality, customer experience and operating measures that should improve over time.
+Write down the **business invariants** before migrating. Given the same portfolio snapshot, evidence cutoff and calculation method, a change of engine should still produce 17% total exposure. A different cutoff could change the answer. Track research quality, customer experience and operating performance separately so improvements can be measured.
 
 Architecturally, the example contains three kinds of commitments with different stability. Financial facts and authorization are hard constraints. Report content, personalization and research methods are evolving business policies. Search order, tool batching, summarization and wording are execution choices. Neither freeze the last two as immutable rules nor reduce the first to suggestions in a prompt.
 
@@ -159,9 +159,21 @@ A new engine generates a perfect first report. Before declaring the switch a suc
 | --- | --- | --- |
 | Replace the model | The same subscription and edition are muted | Was a previous interpretation stored only in a chat transcript? |
 | Replace the execution engine | The old job is still identifiable and can finish once | Does a business operation depend on a vendor session ID? |
-| Replace the delivery provider | A mute also covers the new route, and an uncertain prior send still needs reconciliation | Was the delivery decision buried in an adapter? |
+| Replace the mobile push provider | The mute still applies on that channel, and an uncertain prior send still needs reconciliation | Was the delivery decision buried in a provider adapter? |
+
+“Replace the provider” is deliberate. The customer muted mobile push for today. Changing the company that handles mobile push leaves that agreement intact. Moving from email to a Lark group could change who receives the message and who can see it. Check both again. If the interface calls both operations a channel change, a developer has little guidance about which decisions carry over.
 
 This is the practical test of [information hiding](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html). A detail is still exposed if every consumer must learn it during a switch. If the new channel cannot look up an old receipt, route that lookup to the old adapter until outstanding sends are reconciled. You can retire the old writer before retiring its reader.
+
+### The field stays the same and the chart invents a purchase
+
+Run the same test on our $800,000 portfolio. Suppose `exposurePct` originally meant direct exposure. The page showed 15%, exactly at the limit. A new version keeps the field name and number type but includes the fund, giving 17%. Open an old report. Will the type checker object when the new page labels the old 15% “total exposure”?
+
+A trend chart can be even more persuasive. Join the old 15% to the new 17% and it looks as if the customer bought more stock. We used the same holdings both times.
+
+Upgrade readers first. Teach them both definitions and label old readings “direct exposure” before writers start producing reports tagged with the new definition. To draw a comparable series, recalculate separately under one method only where the fund disclosures available at the original cutoff survive. Label the recalculated values and leave gaps where evidence is missing. Preserve the original reports.
+
+Before shipping, try the reverse. Give the old reader a new report. If it mistakes total exposure for direct holdings, a rollback must keep a compatible reader available or restrict the reports the old reader can handle. **You need separate evidence that you can route traffic back and that you can still read what you wrote.**
 
 ## 4. Design the execution layer so the loop is a replaceable implementation
 
@@ -372,7 +384,9 @@ If a combination cannot support the necessary tool calling, native capability or
 
 Start with one question to verify actual calls, source data, tool outcomes and receipts, then expand to representative tasks. If interactions are negligible, economical single-variable regression may suffice. If model effects vary materially by Harness, the combination is the real release unit.
 
-For illustration, suppose qualified-task rates on a fixed dataset are A 80%, B 85%, C 90% and D 82%. These figures are invented teaching values, not measured results. Individual improvements do not add up when combined. Examine per-question errors, actual tool use and spending behavior before approving D. With small samples, differences may also reflect random variation; add independent samples or appropriate repetitions and report uncertainty.
+For illustration, suppose qualified-task rates on a fixed dataset are A 80%, B 85%, C 90% and D 82%. These figures are invented teaching values, not measured results. Look at what happens when we change models. On Pi, going from A to C raises the pass rate. On AI SDK, going from B to D reverses the direction. Comparing A with D alone would miss that signal.
+
+Look for cases where C gets the answer right and D misses indirect exposure. If there are any, check whether both runs retrieved the same fund holdings and whether the calculation reached each model before it answered. If D ran out of tool budget early, rerun both with identical evidence and calculation receipts supplied up front. Does the gap persist? That tests a possible explanation. Keep the results of this experiment separate from the original end-to-end scores. With small samples, differences may also reflect random variation; add independent samples or appropriate repetitions and report uncertainty.
 
 [![Hypothetical pass rates illustrate a model–Harness interaction, not measured performance.](../../visuals/en/agent-independent-evolution-panorama/07-factorial.svg)](../../visuals/en/agent-independent-evolution-panorama/07-factorial.svg)
 
@@ -448,6 +462,26 @@ Service orchestration deserves its own small experiment: use a controlled clock 
 
 For the existing Eval workbench, this is an extension rather than a new platform. Reuse datasets, rules, review, baseline and version retesting; add Harness execution evidence and service delivery evidence to extend "answer quality" to "complete product service." That extension and the real paired Pi → AI SDK and Claude → GPT-6.2 Sol experiments remain proposed research, not completed work.
 
+### Five planning calls become one. When can the old planner shut down?
+
+Narrow the change to the research planner for [our fictional third-quarter report](/en/articles/what-engineers-add-to-capable-models). Suppose the old version calls the planner before finding filings, again before checking periods, then before reconstructing quarterly amounts, explaining changes and drafting the report. The candidate plans once at the start. The research loop then chooses tools based on what it reads. Five and one count only dedicated planning requests. Retrieval, checks and writing still cost time and money. End-to-end savings remain to be measured. This migration is hypothetical and separate from the Daily Worker experiment in Section 8.
+
+Here’s a compatibility question. At step three the old interface lets a user pause, substitute a corrected filing and continue. The new planner has no step three. Can the user still do that?
+
+If the step number only drove a progress bar, the new version could show which evidence it has retrieved. If users actually get to change the inputs before calculation, preserve that opportunity. Record “awaiting confirmation of filing version” and calculate from the confirmed version. **We can retire the planning call that got us here while preserving the user’s decision.**
+
+Try a shadow run from the same authorized snapshot. Introduce the correction just before the scheduled calculation and inspect which version each path uses. The candidate reads isolated inputs and saves separate results. It cannot overwrite the original plan, confirmation or progress, or make real paid queries or deliveries. If it needs something outside the snapshot, record a gap in the comparison. Feeding it the old planner’s final answer would do the very evidence selection we were trying to test.
+
+I’d deliberately leave three jobs around for the cutover rehearsal.
+
+| Job at cutover | Exercise after the switch |
+| --- | --- |
+| An old job is paused, waiting for confirmation of a correction. | Change the default version and click Resume. Use the job’s binding to find the original execution path. Check that confirmation is consumed once. Never feed an old step number to the new planner without a verified state conversion. |
+| A new job is running when we discover the candidate missed an adjustment. | Hold the affected delivery. Route subsequent new work back to the old version. Assign responsibility for correcting this job and track the handoff separately so rollback cannot orphan it. |
+| An old report was delivered long ago. Someone downloads it today. | Stop the old planner in the test environment. Verify that download returns the original report and citations with zero planning calls. |
+
+After closing the old intake, check paused jobs, delayed retries and queued callbacks. Zero calls today could simply mean a customer won’t confirm until next week. Retire the planner once the last old job has finished under its original terms or has a verified handoff that prevents the former executor from writing again, and historical reads are independent. If the rollback plan still says “switch back,” rehearse its replacement before deletion. **Don’t leave the on-call engineer with a switch that no longer works.**
+
 ## 12. Prepare from the first release without overdesign
 
 For a prototype with simple queries and no foreseeable model or framework migration, registering a few business tools directly in an SDK may be more appropriate than maintaining elaborate adapters. Keep meaningful business tools, independent authorization and result contracts; do not preemptively implement cross-framework session conversion, exhaustive capability matrices and unified event systems.
@@ -473,3 +507,7 @@ When operations changes mail or scheduling and product adds portfolio research, 
 - OpenAI: [API documentation](https://developers.openai.com/api/docs/); verify protocol and capabilities against the actual integration.
 - Fundlix: [public source (pinned)](https://github.com/hpoenixf/open-etf-agent/tree/01ddb97e4322d0f1acc0303958ab316201c7faa5), [scheduled research and delivery](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md).
 - Related reading: [Four-way ETF Agent architecture comparison](https://hpoenixf.com/fundlix-article/en/articles/etf-agent-framework-comparison-panorama), [Agent evaluation panorama](https://hpoenixf.com/fundlix-article/en/articles/honest-agent-evaluation), [Scheduled research after the conversation ends](https://hpoenixf.com/fundlix-article/en/articles/agent-autonomous-scheduled-research).
+
+---
+
+[Agent architecture](/en/panorama) 09/12 · [← Failures](/en/articles/agent-veto-authority-and-run-termination) · [Sufficiency →](/en/articles/code-cheaper-systems-harder-to-evolve)

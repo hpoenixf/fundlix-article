@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+<title id="title">从 55 分到 95 分，哪道题学会了？</title><desc id="desc">旧版与新版的两组正确率相同。把提前题从 10 道换成 90 道，总分就从 55 变成 95。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="480" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">从 55 分到 95 分，哪道题学会了？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">两版都答对全部提前题，排队后才提的要求都只能答对一半。</text>
+<rect x="42" y="134" width="23" height="23" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="76" y="155" fill="#006955" font-size="24" font-weight="600" text-anchor="start">提前 · 对</text>
+<rect x="264" y="134" width="23" height="23" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="298" y="155" fill="#145995" font-size="24" font-weight="600" text-anchor="start">排队后 · 对</text>
+<rect x="535" y="134" width="23" height="23" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="569" y="155" fill="#a4431d" font-size="24" font-weight="600" text-anchor="start">排队后 · 错</text>
+<text x="37" y="233" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">旧版</text>
+<rect x="130" y="196" width="55.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="157.5" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">10</text>
+<rect x="185.0" y="196" width="247.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="308.75" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">45</text>
+<rect x="432.5" y="196" width="247.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="556.25" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">45</text>
+<text x="748" y="236" fill="#102d46" font-size="25" font-weight="700" text-anchor="middle">55/100</text>
+<text x="37" y="338" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">新版</text>
+<rect x="130" y="301" width="495.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="377.5" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">90</text>
+<rect x="625.0" y="301" width="27.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="638.75" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="652.5" y="301" width="27.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="666.25" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<text x="748" y="341" fill="#102d46" font-size="25" font-weight="700" text-anchor="middle">95/100</text>
+<text x="420" y="425" fill="#465f74" font-size="24" font-weight="400" text-anchor="middle">两版都改用 50 道提前题和 50 道排队题</text>
+<text x="420" y="459" fill="#006955" font-size="26" font-weight="700" text-anchor="middle">同一套题，两版都是 75 分。</text>
+</g></svg>
