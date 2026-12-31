@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-01 · 更新 · [Agent 架构设计的两大难题：不确定性与复杂性](articles/agent-architecture-uncertainty-and-complexity.md)
+- 2027-01-01 · 更新 · [为什么给 Agent 更多工具，却希望它做更少的决定？](articles/agent-tool-choice-and-control.md)
 - 2026-12-31 · 更新 · [超长研究全景：让 Agent 跨越上下文、中断与时间继续交付](articles/agent-long-horizon-research-panorama.md)
-- 2026-12-31 · 更新 · [Subagent 全景：独立上下文、专业协作与真实成果交接](articles/agent-subagent-context-specialization.md)
-- 2026-12-31 · 更新 · [金融 Agent 全景：连接研究、业务与责任的系统架构](articles/financial-agent-system-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

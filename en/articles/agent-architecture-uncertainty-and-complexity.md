@@ -146,7 +146,7 @@ A narrower operation can take just the verified subscription, edition, and chann
 
 There's another option worth keeping. If the provider has already taken the notification and offers no way to withdraw it, the assistant needs to be able to stop and explain that it's too late. Force it to choose between “success” and “stop sending from tomorrow,” and you've given it a choice between two errors.
 
-To decide [how much a tool should leave to the model](/en/articles/agent-tool-choice-and-control), try a counterexample. Remove an option, pick a real request that might need it, and see whether the remaining actions can still deliver.
+Tools first change what a system can observe and do. A search-only assistant may lack a verifiable current quote; adding a timestamped market-data API creates another path to evidence. But an additional tool also adds a choice, and whether to use it depends on the current information gap. To decide [how much a tool should leave to the model](/en/articles/agent-tool-choice-and-control), try a counterexample. Remove an option, pick a real request that might need it, and see whether the remaining actions can still deliver.
 
 Ask the same question one step later. At 07:49 the system checked and found no mute request. That finding was correct. If the job remembers it and acts on it at eight, what good is the user’s request at 07:50?
 
