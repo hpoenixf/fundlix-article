@@ -1,8 +1,8 @@
 # Optional site analytics
 
-The canonical hpoenixf.com deployment uses the existing GA4 web stream
-`G-TPTFGQ4C1H`. The independent blog and article reader both need their own
-client adapter. They share the same versioned consent choice on this origin.
+The product site and article reader on fundlix.net use the existing GA4 stream
+`G-TPTFGQ4C1H`. They share one consent choice on fundlix.net. The legacy
+hpoenixf.com origin retains its own consent and cookies.
 The ID is public configuration, not a credential.
 
 ## Consent and data
@@ -33,7 +33,7 @@ The singleton belongs to a document, not a UI component: StrictMode and theme
 remounts do not load another Google tag. Its expiry/storage listeners intentionally
 remain until the document unloads, even when the visible control unmounts.
 Existing Google tag/GTM code makes this integration fail closed rather than
-adding a second owner. Tracking is disabled outside HTTPS hpoenixf.com, including
+adding a second owner. Tracking is disabled outside HTTPS fundlix.net and hpoenixf.com, including
 localhost, preview deployments and the legacy github.io hostname.
 
 ## Verification

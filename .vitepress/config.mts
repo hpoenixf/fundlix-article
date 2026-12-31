@@ -69,6 +69,9 @@ export default defineConfig({
   base: ARTICLE_BASE,
   vite: { define: { __FUNDLIX_PUBLICATION_PROFILE__: JSON.stringify(PUBLICATION_PROFILE) }, build: { assetsInlineLimit: architectureDiagramInlining } },
   cleanUrls: true,
+  // Keep unmounted sidebar route strings out of every brand HTML document.
+  // The rendered links still use /article/ and VitePress loads its own metadata.
+  metaChunk: PUBLICATION_PROFILE === 'brand',
   lastUpdated: true,
   sitemap: {
     hostname: SITE_URL,

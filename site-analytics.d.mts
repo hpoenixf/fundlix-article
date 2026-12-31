@@ -8,7 +8,7 @@ export interface SiteAnalytics {
   subscribe(listener: (choice: ConsentChoice | null) => void): () => void
 }
 export function cleanLocation(value: string): string | null
-export function cleanReferrer(value: string): string
+export function cleanReferrer(value: string, origin?: string): string
 export function readConsent(storage: Pick<Storage, 'getItem'>, now?: number): ConsentChoice | null
 export function createAnalytics(win: Window, doc: Document): SiteAnalytics | null
 export function mountAnalyticsConsent(win: Window, doc: Document): () => void

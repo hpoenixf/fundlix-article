@@ -6,9 +6,9 @@ Search the [issues](https://github.com/hpoenixf/fundlix-article/issues) and [pul
 
 ## 找到原稿 / Find the source
 
-[中文目录](book.mjs) 决定文章标识、分类和顺序。[英文登记表](book.en.mjs) 记录英文标题和完整译文。以一处英文措辞修订为例，在仓库根目录执行以下命令，按同一标识找到[中文原文](articles/open-source-contribution-loop.md)和[英文译文](en/articles/open-source-contribution-loop.md)。
+[中文目录](https://github.com/hpoenixf/fundlix-article/blob/main/book.mjs) 决定文章标识、分类和顺序。[英文登记表](https://github.com/hpoenixf/fundlix-article/blob/main/book.en.mjs) 记录英文标题和完整译文。以一处英文措辞修订为例，在仓库根目录执行以下命令，按同一标识找到[中文原文](articles/open-source-contribution-loop.md)和[英文译文](en/articles/open-source-contribution-loop.md)。
 
-[book.mjs](book.mjs) owns article IDs, categories and order. [book.en.mjs](book.en.mjs) records English titles and complete translations. For example, to check English wording against the Chinese original, run these commands at the repository root.
+[book.mjs](https://github.com/hpoenixf/fundlix-article/blob/main/book.mjs) owns article IDs, categories and order. [book.en.mjs](https://github.com/hpoenixf/fundlix-article/blob/main/book.en.mjs) records English titles and complete translations. For example, to check English wording against the Chinese original, run these commands at the repository root.
 
 ```sh
 slug=open-source-contribution-loop
@@ -27,9 +27,9 @@ git ls-files --error-unmatch "articles/$slug.md" "en/articles/$slug.md"
 | 任何正文修改 / Any article edit | 在完整 Git 历史下重新生成两份 README，提交有变化的文件。Use a full checkout, regenerate the READMEs and include any changes. Run `npm run readme:sync` and `npm run check:catalog`. |
 | 事实、链接、路由或图表 / Claims, links, routes or diagrams | 另行构建，检查两种语言的页面、跳转和图意。Also run `npm run docs:build` and review both editions, navigation and diagram meaning. |
 
-两份 README 都由工具生成，入口文案改[模板](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme)。参见[维护指南](MAINTENANCE.md)和[检查命令](package.json)。在 PR 中写明实跑命令、结果及未验证项。
+两份 README 都由工具生成，入口文案改[模板](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme)。参见[维护指南](MAINTENANCE.md)和[检查命令](https://github.com/hpoenixf/fundlix-article/blob/main/package.json)。在 PR 中写明实跑命令、结果及未验证项。
 
-Both READMEs are generated. Edit the [templates](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme) for README copy. See the [maintenance guide](MAINTENANCE.md) and [check scripts](package.json). Report commands, results and skipped checks in the PR.
+Both READMEs are generated. Edit the [templates](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme) for README copy. See the [maintenance guide](MAINTENANCE.md) and [check scripts](https://github.com/hpoenixf/fundlix-article/blob/main/package.json). Report commands, results and skipped checks in the PR.
 
 ## 来源与许可 / Sources and licensing
 
