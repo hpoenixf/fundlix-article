@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-31 · New · [Inside DSH Pass: A Technology Stack for Memories Users Choose to Share](en/articles/dsh-pass-architecture.md)
+- 2026-12-31 · New · [A Memory Vault You Control for DeepSeek Harness: Meet Fundlix DSH Pass](en/articles/dsh-pass-getting-started.md)
 - 2026-12-31 · Updated · [The Two Challenges of Agent Architecture: Uncertainty and Complexity](en/articles/agent-architecture-uncertainty-and-complexity.md)
-- 2026-12-31 · New · [Why Can Trying Harder Lead an Agent into a Dead End?](en/articles/agent-memory-and-control-order.md)
-- 2026-12-31 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
