@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 tags: [finance]
 description: "Why total assets are not enough: Fundlix's public cash-floor, retirement-gap, and career-break calculations keep occurred facts, assumptions, constraints and life choices separate."
 readingBrief:
@@ -39,9 +43,13 @@ In the [fixed test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37
 
 The horizon is explicitly `[60,70)`, not a forecast of financial adequacy after 70. A simple “you're fine for ten retirement years” would be more dangerous than exposing the 240,000 shortfall.
 
+If pension payments start immediately, try the [retirement gap calculator](https://fundlix.net/calculators/retirement-gap/) with fixed cash flows. The five years before payments start in this example need a separate budget.
+
 ## 3. Career breaks impose two constraints, not one sum
 
 In another public synthetic case, available cash is 60,000 yuan, the floor 30,000, living expenses 6,000 per month, permitted additional retirement gap 12,000. The original monthly retirement saving of 3,000 is paused. Living costs are funded separately from retirement savings: pausing contributions changes the long-term projection, not an extra cash withdrawal for the same living expenses.
+
+Enter 60,000, 30,000 and 6,000 in the [emergency fund calculator](https://fundlix.net/calculators/emergency-fund/). Cash covers five full months. Now check whether the retirement constraint binds earlier.
 
 ```mermaid
 flowchart TB

@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 title: "Long-Horizon Research Panorama: Continuing Across Context, Interruptions and Time"
 description: Long research needs more than a running model. Follow a fund comparison to see how evidence changes decisions, when supported findings should reach the user, and how context, recovery and delivery retain their separate responsibilities.
 readingBrief:
@@ -55,6 +59,8 @@ This separation may be unnecessary for a one-shot answer. A normal request and c
 ### Progress changes a judgment, not an activity list
 
 Return to the fund comparison. The lead model plans to calculate exact holdings overlap, then discovers that one fund discloses only its top ten holdings while the other discloses a full portfolio. Ten more searches for the same summary, or another specialist restating it, may add no value. Useful next steps could be finding comparable disclosures, calculating the known contribution of disclosed holdings, or withdrawing the currently unsupported goal of exact overlap.
+
+Try the [holdings overlap calculator](https://fundlix.net/calculators/fund-overlap/) with weights from the same reporting date. A top-ten list gives only a lower bound.
 
 Ask: **which part of the original question changed because of this information?** Progress may fill a factual gap, reject a hypothesis, expose a contradiction or establish that only a narrower answer is supported. Narrowing a conclusion can be progress. Quietly turning unknowns into zero is not.
 

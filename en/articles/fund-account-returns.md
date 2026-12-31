@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 title: "The Fund Gained 20%. Why Didn't My Account?"
 date: 2026-12-23
 tags:
@@ -76,6 +80,8 @@ You can check this without a spreadsheet. Suppose the money grows at a constant 
 - Together they are exactly 12,600 yuan, matching the statement.
 
 The 5% here is an equivalent rate that balances the cash flows. Actual returns in the two periods were 20%, then zero. Compounding the equivalent rate over the full 182 days gives **1.05² − 1 = 10.25%**. Extending it to a year yields **1.05^(365/91) − 1 ≈ 21.62%**. Conversely, calculate `=(1+XIRR(B2:B4,A2:A4))^(182/365)-1` with the unrounded spreadsheet result to get back to 10.25%.
+
+Paste the three dates and amounts into the [XIRR calculator](https://fundlix.net/calculators/xirr/) to check the annualized and holding-period figures. Then [reverse the order of gains and losses](https://fundlix.net/learn/account-returns/) to see how contribution timing matters.
 
 Now the comparison is meaningful. Over the same 182 days, the account's time-weighted return was **20%**, and its money-weighted return was **10.25%**. The latter is lower because most of the invested principal experienced only the flat second half. Neither calculation changes the **800 yuan** you earned.
 

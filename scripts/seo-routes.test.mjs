@@ -37,7 +37,7 @@ test('consolidated notices preserve old section fragments and link to actual rec
 })
 
 test('contributor documentation is excluded without hiding reader pages', () => {
-  for (const route of ['README.md', 'MAINTENANCE', '/fundlix-article/MAINTENANCE.html', SITE_URL + 'en/README', 'HOME-READING-ROUTES.md', '/fundlix-article/HOME-READING-ROUTES.html', SITE_URL + 'OPEN-MODULE-MAP-MAINTENANCE', 'OPEN-MODULE-MAP-MAINTENANCE/']) {
+  for (const route of ['CONTRIBUTING', 'public/downloads/ai-coding-quality-panorama/practice-guide.en', 'public/downloads/ai-coding-quality-panorama/practice-guide.zh', 'README.md', 'MAINTENANCE', '/fundlix-article/MAINTENANCE.html', SITE_URL + 'en/README', 'HOME-READING-ROUTES.md', '/fundlix-article/HOME-READING-ROUTES.html', SITE_URL + 'OPEN-MODULE-MAP-MAINTENANCE', 'OPEN-MODULE-MAP-MAINTENANCE/']) {
     assert.equal(isNonReaderRoute(route), true)
     assert.deepEqual(filterSitemapItems([{ url: route }]), [])
   }

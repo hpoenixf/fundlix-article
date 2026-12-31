@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 title: Financial Agents in Context — Systems, Lifecycles, and Accountability
 description: Follow a portfolio question through system responsibilities, research loops, data and calculations, collaboration, trustworthy delivery, ongoing review, and business operations. Give research room to explore while controlling real effects.
 readingBrief:
@@ -143,6 +147,8 @@ Likewise, a portfolio rising from 100 to 110 has not necessarily earned 10% if m
 ### Share-class fees and distributions: product rules change the answer
 
 If a user plans to hold a fund's A or C share class for eighteen months, which has lower total cost? “A is for long-term holders and C is for short-term holders” is not a calculation rule. Identify the exact share class, sales channel, discount, holding period and applicable terms, then compare using deterministic methods. The [CSRC's revised fund sales fee provisions](https://www.csrc.gov.cn/csrc/c101954/c7606091/content.shtml), issued December 31, 2025 and effective January 1, 2026, end sales service fees on non-money-market fund shares held longer than one year. Product contracts, effective dates and transitional arrangements still need checking; a regulation summary is not a fund-specific quote.
+
+For an 18-month holding with only 12 chargeable months, enter both periods in the [share class fee calculator](https://fundlix.net/calculators/fund-fees/). Check redemption costs at month 18.
 
 The holding period does not necessarily begin when a subscription button is pressed. The [Shenzhen CSRC explains](https://www.csrc.gov.cn/shenzhen/c105614/c7602071/content.shtml) that fund holding duration generally follows the **subscription and redemption confirmation dates**. Confirmation is commonly T+1, but special products can take longer. After a fund [distribution](https://investor.amac.org.cn/community/tzzhdzthd/ylj/202307/t20230706_14858.html), per-share NAV generally falls correspondingly, while cash distributions or reinvestment change the investor's cash or unit holdings. Comparing two displayed NAV points alone does not establish the investor's actual return.
 

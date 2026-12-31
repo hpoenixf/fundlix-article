@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 description: "When does another expert earn its cost? Follow one fund-research question through general Children, specialist methods, Reviewer and Bull/Bear exchanges, tracing evidence into independent contexts and results back to Main while weighing repeated preparation against verifiable contributions."
 readingBrief:
   takeaways:
@@ -163,6 +167,8 @@ We also want users to preserve their own research habits. Some check fees first;
 An ETF Agent personal expert is a Profile with account ownership, a revision, and a content fingerprint. Main receives a bounded catalog rather than everyone's full instructions. Once precisely selected, the method reaches the corresponding Child with its proper provenance. A Run freezes its snapshot. Later user edits apply to future Runs; Recovery reads the original revision. The expert catalog, favorites/presets, and explicit `@` selection are discovery or preference surfaces; they do not prove a Child was dispatched.
 
 Another valuable distinction is **freeze the method, not an incorrect task description**. Main may initially request “precise complete-holdings overlap.” If Child learns that only top-ten holdings are available, it can submit a bounded `update` so that later work becomes “compute overlap within disclosed coverage and preserve the unknown remainder.” That does not rewrite the original user text, dispatch receipt, or tool permissions. A soft `relationHint` can express that another expert ought to check a finding, but text cannot create an automatic dependency scheduler or actual result consumption.
+
+Try [calculating overlap from the disclosed holdings](https://fundlix.net/calculators/fund-overlap/). Delete all but one row in one list. The remaining security should keep its original weight.
 
 Mid-research user corrections have a similar rule: sending a question does not establish that its answer entered the intended Child. Adoption requires the response to reach the correct executor's actual subsequent model input. See [how user replies re-enter the original research](agent-durable-human-interaction-response-adoption.md).
 

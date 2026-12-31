@@ -77,6 +77,11 @@ export default defineConfig({
     hostname: SITE_URL,
     transformItems: filterSitemapItems
   },
+  // The English download lives outside VitePress's en/ locale.
+  transformHtml(html, _file, { page }) {
+    if (page === 'public/downloads/ai-coding-quality-panorama/practice-guide.en.md')
+      return html.replace('<html lang="zh-CN"', '<html lang="en"')
+  },
   transformPageData(pageData) {
     const relativePath = pageData.relativePath
     if (!relativePath.endsWith('.md') || relativePath === '404.md') return
@@ -85,7 +90,7 @@ export default defineConfig({
     const noindex = legacy || isNonReaderRoute(relativePath)
     const heads = (pageData.frontmatter.head ??= [])
     migratePublicationHead(heads)
-    const english = relativePath.startsWith('en/')
+    const english = relativePath.startsWith('en/') || relativePath.endsWith('/practice-guide.en.md')
     const description = seoDescription({
       title: pageData.title,
       headers: pageData.headers,

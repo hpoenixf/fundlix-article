@@ -81,13 +81,14 @@ for (const page of ['README', 'CONTENTS']) {
 }
 assert.deepEqual([...allLinkedBooks].sort(), shelfBooks, 'Every published handbook must be reachable from the shelf')
 
-for (const route of ['README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE', 'HOME-READING-ROUTES', 'OPEN-MODULE-MAP-MAINTENANCE']) {
+for (const route of ['CONTRIBUTING', 'public/downloads/ai-coding-quality-panorama/practice-guide.en', 'public/downloads/ai-coding-quality-panorama/practice-guide.zh', 'README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE', 'HOME-READING-ROUTES', 'OPEN-MODULE-MAP-MAINTENANCE']) {
   if (!existsSync(route + '.md')) continue
   assert.ok(!listed.has(SITE_URL + route) && !listed.has(SITE_URL + route + '.html'),
     'Contributor documentation must not enter reader sitemap: ' + route)
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   assert.match(html, /<meta\b[^>]*name="robots"[^>]*content="noindex,\s*follow"/,
     'Contributor documentation must remain accessible but noindex: ' + route)
+  if (route.endsWith('practice-guide.en')) assert.match(html, /<html lang="en"/)
   assert.equal(structuredNodes(html).length, 0, 'No reader schema on contributor documentation: ' + route)
 }
 
@@ -124,7 +125,8 @@ for (const slug of legacy) {
     const robots = html.match(/<meta\b[^>]*\bname="robots"[^>]*>/g) ?? []
     assert.equal(robots.length, 1, 'Expected one robots meta tag: ' + route)
     assert.match(robots[0], /content="noindex,\s*follow"/, 'Legacy page should be noindex: ' + route)
-    assert.equal(structuredNodes(html).length, 0, 'No reader schema on historical/compatibility pages: ' + route)
+    if (route.endsWith('practice-guide.en')) assert.match(html, /<html lang="en"/)
+  assert.equal(structuredNodes(html).length, 0, 'No reader schema on historical/compatibility pages: ' + route)
     preserved++
   }
 }

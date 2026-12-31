@@ -79,7 +79,10 @@ const exercises = computed(() => entries.value.flatMap(entry => {
 <template>
   <section class="getting-started-topic" aria-labelledby="getting-started-title">
     <h1 id="getting-started-title">{{ english ? 'Getting started' : '新人入门' }}</h1>
-    <div class="intro-summary"><slot /></div>
+    <div class="intro-summary"><slot />
+      <p><a :href="withBase(english ? '/en/glossary' : '/glossary')">{{ english ? 'Look up Agent engineering terms' : '查看 Agent 工程术语速查' }}</a>
+        · <a :href="withBase('/public/downloads/agent-handbooks/README')">{{ english ? 'Engineering handbooks (Chinese PDFs)' : '下载 Agent 工程手册与辞典' }}</a></p>
+    </div>
     <section class="intro-exercises" aria-labelledby="intro-exercises-title">
       <h2 id="intro-exercises-title">{{ english ? 'Eight short exercises, in order' : '从这八个短练习开始' }}</h2>
       <p>{{ english ? 'Use the version shown for each exercise. The linked lesson has the setup steps; use a separate checkout for each version. Initial downloads need a network connection and the commands write local practice files. Follow only the offline steps shown here; no model key is needed.' : '按每题标出的版本操作，安装步骤在对应文章里。不同版本请用不同目录。首次下载需要联网，运行会写本地练习文件。只做这里列出的离线步骤，不需要模型密钥。' }}</p>

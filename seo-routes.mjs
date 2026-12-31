@@ -32,7 +32,8 @@ export function isLegacyArticleRoute(value) {
 // Public contributor documentation remains accessible, but is not reader content.
 export function isNonReaderRoute(value) {
   const route = routePath(value)
-  return /^(?:(?:en|public)\/)?test-output(?:\/|$)/.test(route) || /^(?:en\/)?(?:README|MAINTENANCE|HOME-READING-ROUTES|OPEN-MODULE-MAP-MAINTENANCE)$/.test(route)
+  return /^public\/downloads\/ai-coding-quality-panorama\/practice-guide\.(?:zh|en)$/.test(route) ||
+    /^(?:(?:en|public)\/)?test-output(?:\/|$)/.test(route) || /^(?:en\/)?(?:CONTRIBUTING|README|MAINTENANCE|HOME-READING-ROUTES|OPEN-MODULE-MAP-MAINTENANCE)$/.test(route)
 }
 
 export function canonicalUrl(relativePath) {

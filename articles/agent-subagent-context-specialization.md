@@ -1,4 +1,8 @@
 ---
+articleMetadata:
+  author:
+    name: "hpoenixf"
+    url: "https://hpoenixf.com/about"
 description: "什么时候值得把研究交给另一位专家？通过同一基金问题，比较通用 Child、专业方法、Reviewer 与 Bull/Bear 的分工，追踪资料如何进入独立上下文、成果怎样回到 Main，并权衡重复准备成本与可验证贡献。"
 readingBrief:
   takeaways:
@@ -163,6 +167,8 @@ Main 可以先自己完成确定性计算，或者让一个 Child 核对原披�
 ETF Agent 的个人专家是有账户归属、修订号和内容指纹的 Profile。Main 先看到有界目录，不必加载所有人的完整指引；精确选中后，方法以正确来源进入对应 Child。运行开始时冻结快照，后续用户修改只影响新研究；旧 Run 恢复仍沿原版本。普通专家目录、常用组合和 `@` 显式选择只是发现或偏好信息，不能自动证明那些 Child 已经派发。
 
 另一个很有价值的取舍是：**冻结方法，不冻结错误的任务描述**。Main 最初让 Child “计算精确持仓重叠”，Child 发现只有前十大披露时，可以提交有界 `update`，把后续任务改为“计算已披露部分，保留未覆盖范围”，而不改写用户原话、原始派发回执或工具权限。软性的 `relationHint` 可以表达“结果供下一位专家检查”，却不会凭一段文字自动生成依赖调度和真实读取。
+
+可以用[已披露持仓试算](https://fundlix.net/zh-CN/calculators/fund-overlap/)检查这个区别。把一份持仓表删到只剩一行，剩下那只证券的权重应当保持原值。
 
 用户中途纠正研究时也有类似约束：提问已发出，不等于原 Child 已收到回复；回复真正进入正确执行实例的后续输入，才构成消费。持久人机交互的具体路径见[原研究如何采用用户回复](agent-durable-human-interaction-response-adoption.md)。
 
