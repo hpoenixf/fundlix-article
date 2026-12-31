@@ -1,8 +1,9 @@
 ---
 title: "Why Give an Agent More Tools and Fewer Decisions?"
-description: "Two changes cut four price alerts down to two. They keep entirely different alerts. Replay the morning to see which decisions a tool can take over and what the system still needs to get right."
+description: "Search or a market-data API for the same stock? Why do two alert rules keep entirely different alerts? Use possibility space, tool choice and feedback to decide which capabilities to add and which decisions the model can delegate."
 readingBrief:
   takeaways:
+    - "Tools change what can be observed and what actions are available. Choose the next step by the information gap, permission, freshness and cost, not tool count."
     - "Find out which events the user wants to keep. Counting alerts alone can give opposite outcomes the same score."
     - "Before removing an option, check whether the component making the decision can see the relevant difference in time and act on it."
     - "Once the rule is clear, an upstream service can calculate a crossing. One bit then suffices downstream, and the model need not reconsider every five minutes."
@@ -16,6 +17,14 @@ readingBrief:
 # Why Give an Agent More Tools and Fewer Decisions?
 
 **Control theory, part one** · Start with the choices a tool gives the model. [Part two runs three experiments](/en/articles/agent-memory-and-control-order) to find out which choices survive an action.
+
+In *From Front-End Veteran to Agent Engineer*, I use a deceptively simple question: what is this stock trading at now? Web search can find a price, and a market-data API can return a price. Which tool should the model choose?
+
+Imagine that at 14:30 a search snippet shows CNY 20.00 without a quote timestamp, while an authorized API returns a last trade of CNY 20.60 at 14:29:58, along with the instrument, market, currency and freshness. These are fictional teaching inputs. If the user wants the latest trade in the current session, the latter offers a better opportunity to verify the answer. But if the API only has data delayed by fifteen minutes and search finds a public quote with the required timestamp, the choice needs reconsideration. A tool's name is not evidence.
+
+If the user then asks why the stock rose today, market data establishes the actual gain and search helps locate announcements and news, with original documents read when necessary. Neither price movements nor a single news story establish causation.
+
+**Adding a tool changes what the system can observe and do. Choosing tools determines the path it takes.** Now take the question one step further, from looking up a price to changing an alert rule.
 
 There are two ways to cut four price alerts down to two.
 
@@ -75,6 +84,10 @@ As long as the rule is “current gain at least as large as a fixed number,” n
 I generally like to keep tools simple. This example adds a step before I simplify one. I try to fill in the parameters for a handful of outcomes people care about and watch for the first outcome I can't express.
 
 ## 2. Which possibilities should control eliminate?
+
+Starting with available information, authorized tools and finite time, what states could a system reach through a sequence of permitted actions? I call this its possibility space here. It borrows the control-theoretic ideas of state and reachability, without claiming a precisely computable state space for natural-language tasks.
+
+For a price query, a suitable tool can expand the range of facts that can be obtained and verified. For changing an alert, a new tool can also expand the rules that it is possible to modify. The agent does not control the market; it regulates its own actions and evidence state. Permissions, budget and service availability constrain this space: a technical path is not an available choice if it is unauthorized or cannot finish in time. Conversely, with only a fixed threshold, the original user's goal is unreachable.
 
 If the objective is “fewer messages,” turning every alert off is remarkably effective.
 
@@ -180,6 +193,23 @@ There's one more wrinkle. Before the next meeting, the user raises the threshold
 Two functions make the choice easy to explain. An existing partial update operation can work just as well if it preserves omitted fields and validates combinations. Anthropic's [guide to writing tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) discusses consolidating frequently chained operations inside a tool. When deciding what to combine, I look for a point where the user still has a choice to make. A preview before confirmation and a write afterward deserve to stay separate.
 
 A replay needs historical data. A question adds a turn. When someone has already said “Keep 3% and tell me only when it crosses back up,” skip the conversation about options. If history is unavailable, hypothetical examples can explain the difference, provided the assistant doesn't present them as the messages the user received.
+
+### How do we choose between search and a market-data API?
+
+Return to the price query. Tools offer multiple possible paths, but the current information gap determines which next step is worth taking. These fictional situations illustrate a design decision, not routing behavior claimed for an existing product.
+
+| What is known? | What is missing? | A more suitable next step |
+| --- | --- | --- |
+| Only the company name, possibly with multiple or ambiguous listings | Instrument identity and market | Resolve the identifier first, asking if needed rather than retrieving an exact price for the wrong listing |
+| The instrument is known and the user wants its latest trade | A matching quote and timestamp | Prefer an authorized market-data source covering the market at the required freshness |
+| The API only returns delayed quotes | Another source that can verify the requested time | Look for an authorized alternative; otherwise label the quote as old |
+| Price and gain are confirmed, and the user asks why | Announcements and relevant events | Search for originals, distinguishing facts, plausible explanations and unknowns |
+
+The choice is not about the strongest tool. It is about what can close the current gap, at what cost in time and money. Five search interfaces hitting the same outdated index do not make a fresh price available. A timestamped quote reduces uncertainty about time but cannot replace reading an announcement. Redundant tools and complementary tools have different value.
+
+When conditions are clear, the program can take the deterministic query path directly. Leave a choice to the model only where a decision actually depends on new information. Once the price is verified and the user only asked for the price, there is no reason to search for news. Feedback signals when evidence is sufficient and it is time to stop, not just when to try a different action.
+
+Back to the alert: if the request is ambiguous, read-only replay can distinguish between changing the threshold and repeated alerts. If the user already specified “keep 3% and alert on re-entry only,” replay need not be mandatory.
 
 ### The reply that should make the assistant put the edit tool down
 
@@ -304,6 +334,17 @@ print(len(choices)**3, pairwise, shared, pairwise - shared)  # 343 175 169 6
 Neither experiment used a language model or real prices. The 243 paths cover every sequence of five readings that these rules can distinguish by comparing gains to 3% and 5%. Add a rule based on the size of the increase since the last reading and 3.1% and 4.9% may need separate treatment. The enumeration tests the specified rules. It can't tell us how often people encounter these mistakes in production.
 
 To evaluate the replay tool itself, I'd run the same model on the same tasks with the same permissions. Both versions could change thresholds and repeat rules. Only one would have access to replay. Script the user's underlying intent in advance to answer any follow-ups. Along with “send me fewer,” include explicit threshold changes and cases of duplicate delivery within a minute. Compare missed events, extra interruptions, unwanted edits and additional turns. If even straightforward requests now require a replay, narrow the conditions under which it's used.
+
+### How can we test the value of a tool separately from the selection mechanism?
+
+Suppose a new price-query version adds a market-data API, changes tool selection and adds timestamp verification at the same time. Better results cannot be attributed to any one of these changes. Following [NIST's introduction to experimental design](https://itl.nist.gov/div898/handbook/pri/section1/pri11.htm), we can treat tool availability and the selection-and-verification mechanism as two factors and construct four configurations.
+
+| | Free choice | Gap-driven selection and verification |
+| --- | --- | --- |
+| Web search only | A | C |
+| Search and market-data API | B | D |
+
+Compare A with B for tool availability, and B with D for the mechanism; to distinguish selection itself from final verification, separate those factors further. Hold the model, tasks, permissions, quote time, tool responses and budget fixed. Include counterexamples with fresher search results than the API and cases where neither source has a current quote. Measure both incorrect quotes prevented and verifiable quotes actually delivered, as well as extra tool calls and latency. Rejecting every task would yield zero incorrect deliveries and is not a useful result. This is a proposed experiment, not measured model performance.
 
 ## 7. One last look at 09:55
 
