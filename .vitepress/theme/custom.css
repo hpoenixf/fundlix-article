@@ -189,6 +189,7 @@
   font-size: 11px; font-weight: 800; letter-spacing: .16em;
 }
 .flagship-entry__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.flagship-entry__grid > .flagship-entry__card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .flagship-entry__card {
   display: flex; flex-direction: column; min-width: 0; gap: 10px;
   position: relative; padding: 26px 27px 23px; overflow: hidden;

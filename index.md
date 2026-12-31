@@ -21,6 +21,8 @@ hero:
 
 ---
 
+<HomeSeriesEntries />
+
 <HomeCuratedReading />
 
 <ContinueReading />

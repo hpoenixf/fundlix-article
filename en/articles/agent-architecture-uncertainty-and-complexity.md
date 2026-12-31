@@ -16,6 +16,10 @@ readingBrief:
 
 # The Two Challenges of Agent Architecture: Uncertainty and Complexity
 
+Working on agents, I sometimes come to an awkward stop: I've found the request, recovered the exact words the model saw, and sent them again. This time it gets the answer right. As a front-end developer, I used to expect that recovering the conditions of a failure would usually make it repeatable.
+
+Now imagine that the model tries to read someone else's account. I cannot accept that failure as just one more unlucky sample. How can engineers build a system whose actions remain reliable when its next decision is not fully predictable? It helps to start with an older question about prediction.
+
 ## 1. Where will the next electron land?
 
 In [1814](https://catalogue.bnf.fr/ark%3A/12148/cb30739024c), Pierre-Simon Laplace asked his readers to imagine an extraordinary intelligence.
@@ -41,10 +45,6 @@ Pause the recording. Ask two questions.
 Where will the next electron land? If we keep watching, which parts of the screen will accumulate more dots?
 
 In this experiment, quantum mechanics gives us the probability of detection at different positions. The exact landing point of the next electron remains unpredictable. [Feynman devotes much of a lecture](https://www.feynmanlectures.caltech.edu/III_01.html) to explaining precisely what we can predict about such an experiment.
-
-I spent nearly a decade in front-end development. When a button did nothing, I would put a breakpoint in its event handler. Did the request go out? What arguments did we send? Which line returned early? Get enough of the original conditions back in place and I could usually make the program fail again.
-
-Working on agents, I sometimes come to an awkward stop. I've found the request. I've recovered the exact words the model saw. I send them again. This time it gets the answer right.
 
 Model sampling and changes in the execution environment have entirely different causes from electron interference. Classical physics has long dealt in probabilities, and software engineers have long wrestled with concurrency, retries, and elusive failures. What interests me about this experiment is the distinction between two questions. **How well can we predict one event? How well can we understand the pattern across many events?**
 
@@ -226,6 +226,8 @@ Back to our unfinished question. To deliver on time, the system put a push job i
 
 If “send” was decided at enqueue time and the eight o'clock worker simply follows instructions, the mute record can be perfectly correct and the unwanted notification can arrive in the meeting right on time.
 
+A conventional button often starts with a known action and structured parameters. An agent must first turn phrases such as ‘today’ and ‘tomorrow as usual’ into a concrete edition; a further turn, a lost acknowledgement or an autonomous retry may produce another tool call for the same intent. This is why the classical concurrency problem is especially visible in an agent: the system must resolve the subscription, edition, channel and operation identity before admitting a change, rather than trusting the model to remember what was decided.
+
 Follow one notification through the system to find where the decision belongs.
 
 | Time | Event | What we can establish |
@@ -249,9 +251,11 @@ One workable design lets “accept a mute” and “claim the right to send” c
 
 ![Only one update can claim a pending delivery. A send claim is not a delivery receipt.](../../visuals/en/agent-architecture-uncertainty-and-complexity/delivery-cutoff.svg)
 
+*The two updates compete on the same pending record; neither a successful send claim nor a missing acknowledgement is a delivery receipt.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/delivery-cutoff.svg)
+
 Try an easily missed test. The mute wins, but the confirmation page times out. The user presses the button again. This time the update affects zero rows. Should the page say “too late”?
 
-No. A previous mute and a successful send claim both mean the decision is no longer pending. The application has to read back the record to tell them apart. If it can't, the result is still unknown. The fourth principle, about who can establish that a change took effect, turns out to matter in this particular error handler.
+No. A previous mute and a successful send claim both mean the decision is no longer pending. Read back the authoritative record and, using the stable change identifier from principle 04, check the recorded outcome of this exact request and its bound subscription, edition and channel. Seeing ‘muted’ alone proves a current state, not which request wrote it. If another device or a later allowed change has since altered the state, distinguish the original request's proven effect from the current decision. Without that evidence, the outcome of this request remains unknown; do not turn the retry into a new change or promise delivery. The fourth principle thus becomes a specific error-handling rule.
 
 This is a deliberately conservative cutoff. It orders two decisions, but the database write and the external push remain separate actions. The worker could crash after claiming the send. The channel could accept it and lose the reply. Recovery still has to identify the same delivery, reconcile channel records, and decide whether a retry is safe given the channel's actual duplicate protection.
 

@@ -27,3 +27,12 @@ test('native page, home and doc layout slots each own exactly one real edition s
   assert.match(theme, /'doc-before':.*h\(LanguagePreference\)/)
   assert.doesNotMatch(theme, /'nav-bar-content-after':.*LanguagePreference/)
 })
+
+
+test('language selection uses a font-independent decorative chevron and keeps the native select', () => {
+  const source = readFileSync(new URL('../.vitepress/theme/UiLocaleSelect.vue', import.meta.url), 'utf8')
+  assert.match(source, /<svg class="locale-chevron"[^>]*aria-hidden="true"[^>]*focusable="false"/)
+  assert.ok(!source.includes('⌄'))
+  assert.match(source, /<select[^>]*:aria-label=/)
+  assert.match(source, /v-for="locale in uiLocales"/)
+})

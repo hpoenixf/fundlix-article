@@ -327,3 +327,41 @@ test('the guided readings do not require detours to hand off a preference, chang
   }
   assert.deepEqual(...exercises, 'Both editions teach the same executable exercise')
 })
+
+
+test('principles is a direct reference, with contextual backlinks and an optional learning route', async () => {
+  const {createMarkdownRenderer} = await import('vitepress')
+  const md = await createMarkdownRenderer(process.cwd(), {highlight: code => code})
+  const anchors = ['judgment', 'choice', 'context', 'effects', 'ownership', 'failure', 'evolution', 'sufficiency', 'outcome', 'comparison']
+  const byNumber = Object.fromEntries(anchors.map((anchor, index) => [index < 8 ? String(index + 1).padStart(2, '0') : index === 8 ? 'A' : 'B', anchor]))
+  for (const prefix of ['', 'en/']) {
+    const source = read(prefix + 'principles.md')
+    assert.ok(!source.includes('<FlagshipEntry'), prefix + 'principles must not contain the full reading-route grid')
+    const firstHeading = prefix ? '## Managing uncertainty' : '## 管理不确定性'
+    const reviewHeading = prefix ? '## Questions for a design review' : '## 评审时还可以从哪里入手？'
+    const route = '(/' + prefix + 'articles/agent-in-15-minutes)'
+    assert.ok(source.indexOf(firstHeading) < source.indexOf(reviewHeading))
+    assert.ok(source.indexOf(route) > source.indexOf(reviewHeading))
+    assert.ok(!source.includes('](/' + prefix + 'principles)'))
+    for (const anchor of anchors) assert.equal((source.match(new RegExp('id="' + anchor + '"', 'g')) ?? []).length, 1)
+    const rows = source.split('\n').filter(line => /id="method-[1-7]"/.test(line))
+    assert.equal(rows.length, 7)
+    for (const row of rows) {
+      const links = [...row.matchAll(/\[(0[1-8]|[AB])\]\(#([a-z]+)\)/g)]
+      assert.ok(links.length >= 2, row)
+      for (const [, number, target] of links) assert.equal(byNumber[number], target)
+    }
+    const refactor = read(prefix + 'articles/agent-refactor-with-stable-contracts.md')
+    const promiseAnchor = prefix ? 'start-with-the-promises-that-must-survive' : '一、先写下这次不能改掉什么'
+    const renderedRefactor = md.render(refactor, {})
+    assert.ok(renderedRefactor.includes('id="' + promiseAnchor + '"'))
+    assert.ok(rows[6].includes('agent-refactor-with-stable-contracts#' + promiseAnchor))
+    const renderedMap = md.render(source, {})
+    for (const row of rows) for (const [, , target] of row.matchAll(/\[(0[1-8]|[AB])\]\(#([a-z]+)\)/g)) assert.ok(renderedMap.includes('href="#' + target + '"'))
+    const retrospective = prefix ? 'why-did-one-subagent-change-hold-up-our-work-for-an-entire-day' : '一个-subagent-改动-为什么拖住了我们整整一天'
+    assert.ok(refactor.includes('id="' + retrospective + '"'))
+    assert.ok(rows[1].includes('#' + retrospective))
+  }
+  const css = read('.vitepress/theme/custom.css')
+  assert.match(css, /\.flagship-entry__grid\s*>\s*\.flagship-entry__card:last-child:nth-child\(odd\)\s*\{\s*grid-column:\s*1\s*\/\s*-1/)
+})
