@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+<title id="title">From 55 to 95. Which skill improved?</title><desc id="desc">The scores rise from 55 to 95 just by swapping the mix of early and queued cases.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="480" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">From 55 to 95. Which skill improved?</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Both pass every early request and half of the queued ones.</text>
+<rect x="42" y="134" width="23" height="23" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="76" y="155" fill="#006955" font-size="24" font-weight="600" text-anchor="start">Early pass</text>
+<rect x="264" y="134" width="23" height="23" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="298" y="155" fill="#145995" font-size="24" font-weight="600" text-anchor="start">Queued pass</text>
+<rect x="535" y="134" width="23" height="23" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="569" y="155" fill="#a4431d" font-size="24" font-weight="600" text-anchor="start">Queued miss</text>
+<text x="37" y="233" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">Old</text>
+<rect x="130" y="196" width="55.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="157.5" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">10</text>
+<rect x="185.0" y="196" width="247.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="308.75" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">45</text>
+<rect x="432.5" y="196" width="247.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="556.25" y="235" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">45</text>
+<text x="748" y="236" fill="#102d46" font-size="25" font-weight="700" text-anchor="middle">55/100</text>
+<text x="37" y="338" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">New</text>
+<rect x="130" y="301" width="495.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="377.5" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">90</text>
+<rect x="625.0" y="301" width="27.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="638.75" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="652.5" y="301" width="27.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="666.25" y="340" fill="#ffffff" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<text x="748" y="341" fill="#102d46" font-size="25" font-weight="700" text-anchor="middle">95/100</text>
+<text x="420" y="425" fill="#465f74" font-size="24" font-weight="400" text-anchor="middle">Give each version 50 early and 50 queued requests.</text>
+<text x="420" y="459" fill="#006955" font-size="26" font-weight="700" text-anchor="middle">With the same mix, both score 75.</text>
+</g></svg>

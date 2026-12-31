@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Which claim changes when the missing fee changes?</title><desc id="desc">C wins at 8 and B wins at 20. The difference between A and B survives either way.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="480" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="29" font-weight="700" text-anchor="start">Which claim changes when the missing fee changes?</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">A costs 18 and B costs 12. The two prices for C are hypothetical.</text>
+<rect x="26" y="123" width="386" height="304" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="65" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">A</text>
+<rect x="96" y="150" width="216" height="38" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="322" y="178" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">18</text>
+<text x="65" y="240" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">B</text>
+<rect x="96" y="209" width="144" height="38" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="250" y="237" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">12</text>
+<text x="65" y="299" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">C</text>
+<rect x="96" y="268" width="96" height="38" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="202" y="296" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">8</text>
+<text x="219" y="384" fill="#102d46" font-size="26" font-weight="700" text-anchor="middle">C is cheapest</text>
+<rect x="427" y="123" width="386" height="304" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="466" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">A</text>
+<rect x="497" y="150" width="216" height="38" rx="4" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="723" y="178" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">18</text>
+<text x="466" y="240" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">B</text>
+<rect x="497" y="209" width="144" height="38" rx="4" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="651" y="237" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">12</text>
+<text x="466" y="299" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">C</text>
+<rect x="497" y="268" width="240" height="38" rx="4" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="747" y="296" fill="#102d46" font-size="25" font-weight="700" text-anchor="start">20</text>
+<text x="620" y="384" fill="#102d46" font-size="26" font-weight="700" text-anchor="middle">B is cheapest</text>
+<text x="420" y="461" fill="#006955" font-size="24" font-weight="600" text-anchor="middle">B costs 6 less than A in both cases.</text>
+</g></svg>

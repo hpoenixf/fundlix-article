@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="526" viewBox="0 0 840 526" role="img" aria-labelledby="title desc">
+<title id="title">同样从 100 到 99，最大回撤却不同</title><desc id="desc">两周净值都从 100 到 99。上周先到 120 再到 90，最大回撤为 25%。本周先到 90 再到 120，最大回撤为 17.5%。</desc>
+<rect width="840" height="526" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">同样从 100 到 99，最大回撤却不同</text>
+<text x="38" y="95" fill="#485f72" font-size="24" text-anchor="start" font-weight="400">两图用相同的刻度。粗线标出从高点到随后低点的最大跌幅。</text>
+<rect x="26" y="118" width="386" height="383" rx="12" fill="white"/>
+<text x="219" y="160" fill="#102d46" font-size="27" text-anchor="middle" font-weight="700">上周</text>
+<path d="M61 230L377 230" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M61 330L377 330" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M61 380L377 380" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M78 330L172 230" stroke="#738798" stroke-width="4" stroke-dasharray="none"/>
+<path d="M172 230L266 380" stroke="#a4431d" stroke-width="8" stroke-dasharray="none"/>
+<path d="M266 380L360 335" stroke="#738798" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="78" cy="330" r="11" fill="white"/>
+<circle cx="78" cy="330" r="8" fill="#102d46"/>
+<text x="73" y="308" fill="#102d46" font-size="25" text-anchor="middle" font-weight="700">100</text>
+<circle cx="172" cy="230" r="11" fill="white"/>
+<circle cx="172" cy="230" r="8" fill="#a4431d"/>
+<text x="172" y="208" fill="#a4431d" font-size="25" text-anchor="middle" font-weight="700">120</text>
+<circle cx="266" cy="380" r="11" fill="white"/>
+<circle cx="266" cy="380" r="8" fill="#a4431d"/>
+<text x="266" y="417" fill="#a4431d" font-size="25" text-anchor="middle" font-weight="700">90</text>
+<circle cx="360" cy="335" r="11" fill="white"/>
+<circle cx="360" cy="335" r="8" fill="#102d46"/>
+<text x="365" y="313" fill="#102d46" font-size="25" text-anchor="middle" font-weight="700">99</text>
+<rect x="45" y="438" width="348" height="48" rx="12" fill="#fae9df"/>
+<text x="219" y="471" fill="#a4431d" font-size="26" text-anchor="middle" font-weight="700">最大回撤  25%</text>
+<rect x="428" y="118" width="386" height="383" rx="12" fill="white"/>
+<text x="621" y="160" fill="#102d46" font-size="27" text-anchor="middle" font-weight="700">本周</text>
+<path d="M463 230L779 230" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M463 330L779 330" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M463 380L779 380" stroke="#dce6f0" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M480 330L574 380" stroke="#738798" stroke-width="4" stroke-dasharray="none"/>
+<path d="M574 380L668 230" stroke="#738798" stroke-width="4" stroke-dasharray="none"/>
+<path d="M668 230L762 335" stroke="#006955" stroke-width="8" stroke-dasharray="none"/>
+<circle cx="480" cy="330" r="11" fill="white"/>
+<circle cx="480" cy="330" r="8" fill="#102d46"/>
+<text x="475" y="308" fill="#102d46" font-size="25" text-anchor="middle" font-weight="700">100</text>
+<circle cx="574" cy="380" r="11" fill="white"/>
+<circle cx="574" cy="380" r="8" fill="#102d46"/>
+<text x="574" y="417" fill="#102d46" font-size="25" text-anchor="middle" font-weight="700">90</text>
+<circle cx="668" cy="230" r="11" fill="white"/>
+<circle cx="668" cy="230" r="8" fill="#006955"/>
+<text x="668" y="208" fill="#006955" font-size="25" text-anchor="middle" font-weight="700">120</text>
+<circle cx="762" cy="335" r="11" fill="white"/>
+<circle cx="762" cy="335" r="8" fill="#006955"/>
+<text x="767" y="313" fill="#006955" font-size="25" text-anchor="middle" font-weight="700">99</text>
+<rect x="447" y="438" width="348" height="48" rx="12" fill="#dcf2ea"/>
+<text x="621" y="471" fill="#006955" font-size="26" text-anchor="middle" font-weight="700">最大回撤  17.5%</text>
+</g>
+</svg>

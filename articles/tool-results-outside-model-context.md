@@ -262,4 +262,4 @@ node src/cli.mjs --case retrieve-reread --output runs/article-reread
 
 这些代码可以复现本地文档范围、不可变原件与精确回读，但没有复现前文 50 → 20 的原系统故障，也不是完整的字段选区、覆盖分母、账户授权或 Reviewable 发布链。这里的容量是字节预算，不是对任意模型 token 窗口的估计。[首批真实模型记录](https://github.com/hpoenixf/open-etf-agent/blob/d075068ac99a6c798d012c46bff4fe0c33eb9979/docs/verification/live-v01-v05-first-batch.md)虽取得过结果引用，却没有执行查询驱动检索或 `read_result`；上述实验因此说明可执行机制，而不替代模型是否正确选择、使用和解释材料的评估。
 
-把完整结果留在上下文之外，对应[原则 5「Context 是工作台，不是事实数据库」](/principles#principle-5)。模型只需按当前任务选取材料，但结果身份、选区范围、完整性与权限必须留在能被复核的原始记录中，而不是依赖它记住一段摘要。
+把完整结果留在上下文之外，对应[Context 是工作台，不是事实数据库](/principles#context)。模型只需按当前任务选取材料，但结果身份、选区范围、完整性与权限必须留在能被复核的原始记录中，而不是依赖它记住一段摘要。

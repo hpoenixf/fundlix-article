@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" width="840" height="460" role="img" aria-labelledby="title desc">
+<title id="title">Does the new model still need the Skill?</title><desc id="desc">Run each model with and without the same Skill. Use the new model’s two runs for today’s decision.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="460" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">Does the new model still need the Skill?</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Use the same cases throughout. Within each row, vary only the Skill.</text>
+<text x="346" y="153" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">Skill available</text>
+<text x="663" y="153" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">Skill removed</text>
+<text x="36" y="226" fill="#465f74" font-size="24" font-weight="700" text-anchor="start">Old model</text>
+<rect x="220" y="180" width="252" height="76" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="346.0" y="226.16" fill="#465f74" font-size="24" font-weight="700" text-anchor="middle">Original design</text>
+<rect x="535" y="180" width="252" height="76" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="661.0" y="226.16" fill="#465f74" font-size="24" font-weight="700" text-anchor="middle">Why add it then?</text>
+<path d="M480 218L526 218" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M514 226L526 218L514 210" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="36" y="329" fill="#006955" font-size="24" font-weight="700" text-anchor="start">New model</text>
+<rect x="220" y="283" width="252" height="76" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="346.0" y="329.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">Keep it</text>
+<rect x="535" y="283" width="252" height="76" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="661.0" y="329.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">Remove it</text>
+<path d="M480 321L526 321" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M514 329L526 321L514 313" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="414" fill="#006955" font-size="22" font-weight="600" text-anchor="middle">Compare the bottom pair first. Which cases improved or regressed?</text>
+</g></svg>

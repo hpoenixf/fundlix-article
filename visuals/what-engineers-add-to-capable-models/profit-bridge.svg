@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 522" width="840" height="522" role="img" aria-labelledby="title desc">
+<title id="title">第三季度少赚了，前九个月怎么还多了 60？</title><desc id="desc">从去年前三季的 300 起算，上半年多赚 70，第三季少赚 10，今年前三季合计 360。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="522" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">第三季度少赚了，前九个月怎么还多了 60？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">各段增减使用相同的金额单位。虚线连接相邻两步的水平。</text>
+<rect x="65" y="211.0" width="108" height="210.0" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="119" y="195.0" fill="#145995" font-size="26" font-weight="600" text-anchor="middle">300</text>
+<text x="119" y="465" fill="#102d46" font-size="22" font-weight="600" text-anchor="middle">去年前三季</text>
+<path d="M174 211.0L265 211.0" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="265" y="162.0" width="108" height="49.0" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="319" y="146.0" fill="#006955" font-size="26" font-weight="600" text-anchor="middle">+70</text>
+<text x="319" y="465" fill="#102d46" font-size="22" font-weight="600" text-anchor="middle">上半年增量</text>
+<path d="M374 162.0L465 162.0" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="465" y="162.0" width="108" height="7.0" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="519" y="146.0" fill="#a4431d" font-size="26" font-weight="600" text-anchor="middle">−10</text>
+<text x="519" y="465" fill="#102d46" font-size="22" font-weight="600" text-anchor="middle">第三季增量</text>
+<path d="M574 169.00000000000003L665 169.00000000000003" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="665" y="169.00000000000003" width="108" height="251.99999999999997" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="719" y="153.00000000000003" fill="#145995" font-size="26" font-weight="600" text-anchor="middle">360</text>
+<text x="719" y="465" fill="#102d46" font-size="22" font-weight="600" text-anchor="middle">今年前三季</text>
+<path d="M44 422L793 422" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="361" fill="#102d46" font-size="31" font-weight="700" text-anchor="middle">+70 − 10 = +60</text>
+<text x="420" y="401" fill="#145995" font-size="25" font-weight="600" text-anchor="middle">60 ÷ 300 = 20%</text>
+</g></svg>

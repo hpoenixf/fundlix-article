@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 464" width="840" height="464" role="img" aria-labelledby="title desc">
+<title id="title">One booking, two different clocks</title><desc id="desc">One booking exists while the screen is still checking. A read confirms it without a second write.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="464" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">One booking, two different clocks</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">The test service saves the booking, then drops its reply.</text>
+<rect x="26" y="123" width="788" height="320" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="240" y="171" fill="#465f74" font-size="23" font-weight="600" text-anchor="middle">Start</text>
+<path d="M240 192L240 358" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 7"/>
+<text x="394" y="171" fill="#465f74" font-size="23" font-weight="600" text-anchor="middle">Save</text>
+<path d="M394 192L394 358" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 7"/>
+<text x="548" y="171" fill="#465f74" font-size="23" font-weight="600" text-anchor="middle">Reply lost</text>
+<path d="M548 192L548 358" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 7"/>
+<text x="702" y="171" fill="#465f74" font-size="23" font-weight="600" text-anchor="middle">Look up ID</text>
+<path d="M702 192L702 358" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 7"/>
+<text x="48" y="237" fill="#102d46" font-size="24" font-weight="700" text-anchor="start">Bookings</text>
+<text x="48" y="328" fill="#102d46" font-size="24" font-weight="700" text-anchor="start">Screen</text>
+<rect x="174" y="201" width="132" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="240.0" y="237.16" fill="#145995" font-size="24" font-weight="700" text-anchor="middle">0</text>
+<rect x="328" y="201" width="132" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="394.0" y="237.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<rect x="482" y="201" width="132" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="548.0" y="237.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<rect x="636" y="201" width="132" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="702.0" y="237.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<rect x="174" y="291" width="132" height="56" rx="10" fill="#ffe7d6" stroke="none" stroke-width="2"/>
+<text x="240.0" y="327.16" fill="#a4431d" font-size="24" font-weight="700" text-anchor="middle">Pending</text>
+<rect x="328" y="291" width="132" height="56" rx="10" fill="#ffe7d6" stroke="none" stroke-width="2"/>
+<text x="394.0" y="327.16" fill="#a4431d" font-size="24" font-weight="700" text-anchor="middle">Checking</text>
+<rect x="482" y="291" width="132" height="56" rx="10" fill="#ffe7d6" stroke="none" stroke-width="2"/>
+<text x="548.0" y="327.16" fill="#a4431d" font-size="24" font-weight="700" text-anchor="middle">Checking</text>
+<rect x="636" y="291" width="132" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="702.0" y="327.16" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">Booked</text>
+<text x="420" y="408" fill="#006955" font-size="23" font-weight="600" text-anchor="middle">The evidence changes. The number of bookings stays at one.</text>
+</g></svg>

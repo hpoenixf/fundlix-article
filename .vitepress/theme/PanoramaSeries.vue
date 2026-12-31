@@ -11,7 +11,7 @@ const chineseTitles = new Map<string, string>(
 )
 
 // Descriptions are editorial labels, not another index of article IDs or ownership.
-const descriptions: Record<string, { zh: [string, string]; en: [string, string] }> = {
+const descriptions: Record<string, { zh: [string, string, string?]; en: [string, string, string?] }> = {
   'financial-agent-from-talk-to-research': {
     zh: ['专业研究全景', '从用户目的定义研究产物，沿组合比较理解事实、方法与计算怎样形成有用的判断，并在前提变化时修订。'],
     en: ['PROFESSIONAL RESEARCH', 'Define research by the user’s purpose, then follow a portfolio comparison from facts and methods to a useful judgment that can be revised.']
@@ -40,13 +40,49 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['金融业务全景', '从投资者、机构和责任治理三个视角，分清研究、金融数据、业务授权与真实交易效果。'],
     en: ['FINANCIAL SYSTEMS', 'Connect investors, institutions and accountability while distinguishing research, financial data, authorization and real effects.']
   },
-  'one-report-nine-architecture-judgments': {
-    zh: ['架构决策全景', '以一份可回读的文档报告贯穿九个架构判断：分工、权限、证据、恢复、交付和长期演进。'],
-    en: ['ARCHITECTURE DECISIONS', 'Use one verifiable document report to explore nine design judgments about ownership, permissions, evidence, recovery, delivery and evolution.']
+  'agent-architecture-uncertainty-and-complexity': {
+    zh: ['架构总论', '一条已排队的日报推送还能拦住吗？从预测的限度出发，理解控制与信息隐藏怎样帮助架构设计。'],
+    en: ['AGENT ARCHITECTURE', 'Can you stop a queued push? Explore the limits of prediction, feedback and information hiding.']
+  },
+  'what-engineers-add-to-capable-models': {
+    zh: ['工程价值', '同一个模型，为什么一边说涨了 20%，另一边说跌了 10%？分清缺口径、缺数据和缺方法，再决定哪些工作值得做。'],
+    en: ['ENGINEERING VALUE', 'One model reports both a 20% gain and a 10% loss. Find out when a label helps, when evidence is missing and when a Skill earns its place.']
+  },
+  'runtime-model-protocol-boundary-agent-article-v2': {
+    zh: ['语义与事实', '模型说任务做完了，程序该相信哪一部分？沿着一次调用划分语义判断、规则和执行记录。', '语义交给模型，事实和规则交给系统'],
+    en: ['JUDGMENT AND FACT', 'Trace a tool call and distinguish a model’s interpretation from the rules and records that establish what happened.', 'Let the Model Interpret Intent and the System Own Facts and Rules']
+  },
+  'agent-tool-choice-and-control': {
+    zh: ['工具与控制', '两套规则都把四条提醒减到两条，为什么留下来的时刻完全不同？用回放判断该把什么选择留给模型。'],
+    en: ['TOOL CHOICE', 'Two filters keep two alerts each, at entirely different times. Replay the decisions to see what the model should choose.']
+  },
+  '019-agent-answer-publication': {
+    zh: ['发布与生效', '跟踪一份答案从候选稿到实际可见的过程，区分批准、执行和最终效果。', '提议、批准、执行、生效是不同的事实'],
+    en: ['PUBLICATION', 'Follow a draft to a visible answer and separate approval, execution and observable effects.', 'Proposal, Approval, Execution and Effect Are Separate Facts']
+  },
+  'agent-model-runtime-mcp-skill-boundaries': {
+    zh: ['模块分工', '模型、运行时、工具和技能各自需要知道什么？找出一条规则真正应该维护在哪里。', '复杂度归属真正掌握它的模块'],
+    en: ['OWNERSHIP', 'Decide which rules belong to the model, runtime, tool or skill and where to maintain them.', 'Let the Module That Understands the Complexity Own It']
+  },
+  'agent-veto-authority-and-run-termination': {
+    zh: ['故障范围', '一份资料打不开，哪些结论还成立？跟随失败、重试和恢复判断何时应该结束任务。', '局部失败，只影响依赖它的部分'],
+    en: ['FAILURE SCOPE', 'When one source fails, which claims survive? Follow retries, recovery and the final decision to stop.', 'Limit Failures to What Depends on Them']
+  },
+  'code-cheaper-systems-harder-to-evolve': {
+    zh: ['最小充分机制', '加了一张可选图表，谁开始为它付费？看清普通路径的成本与旧机制退出的条件。', '坚持最小充分机制'],
+    en: ['SUFFICIENCY', 'Who pays for an optional chart? Count the costs on the ordinary path and decide when an old mechanism can retire.', 'Use the Simplest Mechanism That Suffices']
+  },
+  '032-ai-development-from-bug-loop-to-task-convergence': {
+    zh: ['用户任务验收', '从一份迟迟交不出的周报，倒推第一份可用结果需要什么证据。', '用用户任务定义成功'],
+    en: ['USER OUTCOMES', 'Work back from a missing weekly report to the evidence needed for a first usable result.', 'Define Success by the User’s Task']
+  },
+  'local-improvement-is-not-system-progress': {
+    zh: ['对照与归因', '同一批任务里，谁获益、谁退步？从局部指标走到用户结果，查清差异来自哪里。', '用对照测评证明改动有效'],
+    en: ['COMPARISON', 'Compare the same tasks, including regressions, and trace a local metric to its consequences for users.', 'Test Improvements with Controlled Comparisons']
   },
   'agent-context-governance-principles': {
-    zh: ['上下文治理·原则篇', '目标、依据、边界、记忆、探索与进展怎样形成同一份任务视图，让每一步判断围绕目标展开。'],
-    en: ['CONTEXT · PRINCIPLES', 'How goals, evidence, boundaries, memory, discovery and progress form one task view and keep decisions aligned with the goal.']
+    zh: ['上下文治理·原则篇', '目标、依据、边界、记忆、探索与进展怎样形成同一份任务视图，让每一步判断围绕目标展开。', '上下文是工作台，事实要有自己的出处'],
+    en: ['CONTEXT · PRINCIPLES', 'How goals, evidence, boundaries, memory, discovery and progress form one task view and keep decisions aligned with the goal.', 'Context Is a Workbench. Facts Need Sources.']
   },
   'agent-context-governance-actions': {
     zh: ['上下文治理·行动篇', '从系统提示词和记忆召回，到结果回读、进展更新、纠正遗忘、压缩与接续，讲清具体交接。'],
@@ -97,8 +133,8 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     en: ['END-TO-END RAG', 'Follow a notice through parsing, chunking, retrieval, context and cited answers, with framework and implementation comparisons.']
   },
   'agent-independent-evolution-panorama': {
-    zh: ['架构演进全景', '沿基金研究任务，从业务契约、依赖方向、状态归属与服务编排出发，设计可独立迭代的模型与 Harness，并用独立 Eval 保障业务。'],
-    en: ['INDEPENDENT EVOLUTION', 'Design independent evolution around business contracts, dependency direction, state ownership, service orchestration and independent Eval.']
+    zh: ['架构演进全景', '沿基金研究任务，从业务契约、依赖方向、状态归属与服务编排出发，设计可独立迭代的模型与 Harness，并用独立 Eval 保障业务。', '按变化原因划分边界，让能力独立演进'],
+    en: ['INDEPENDENT EVOLUTION', 'Design independent evolution around business contracts, dependency direction, state ownership, service orchestration and independent Eval.', 'Separate What Changes for Different Reasons']
   },
   'agent-from-four-to-six-layers': {
     zh: ['应用六层全景', '沿一份基金日报看客户端、模型与 Harness、检索和外部服务、持久化及部署怎样独立演进，并用观测与测评决定能否切换。'],
@@ -120,9 +156,9 @@ const cards = computed(() => panoramaSeriesSlugs.map((slug: string, index: numbe
     ordinal: String(index + 1).padStart(2, '0'),
     type: copy[0],
     summary: copy[1],
-    title: english.value
+    title: copy[2] ?? (english.value
       ? (englishTitles as Record<string, string>)[slug]
-      : chineseTitles.get(slug),
+      : chineseTitles.get(slug)),
     href: english.value ? englishArticlePath(slug) : '/articles/' + slug
   }
 }))

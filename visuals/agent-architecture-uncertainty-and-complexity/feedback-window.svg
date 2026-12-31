@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 518" width="840" height="518" role="img" aria-labelledby="title desc">
+<title id="title">同一条反馈，早到和晚到能做什么？</title><desc id="desc">同一次静音请求，在取得发送资格前处理可以阻止推送，过了截止点只凭本地状态就无法保证。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="518" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">同一条反馈，早到和晚到能做什么？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">今天的目标  ·  照常生成日报，只停本期手机推送。</text>
+<rect x="23" y="122" width="794" height="365" rx="15" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M59 234L783 234" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M771 242L783 234L771 226" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M59 389L783 389" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M771 397L783 389L771 381" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M476 170L476 256" stroke="#a4431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M476 301L476 325" stroke="#a4431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M476 371L476 411" stroke="#a4431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<text x="476" y="158" fill="#a4431d" font-size="23" font-weight="700" text-anchor="middle">取消截止点</text>
+<circle cx="149" cy="234" r="9" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="149" y="211" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">读到静音</text>
+<circle cx="356" cy="234" r="9" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="356" y="211" fill="#006955" font-size="24" font-weight="700" text-anchor="middle">阻止派发</text>
+<circle cx="270" cy="389" r="9" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="270" y="366" fill="#145995" font-size="24" font-weight="700" text-anchor="middle">仍计划发送</text>
+<circle cx="476" cy="389" r="9" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="476" y="366" fill="#a4431d" font-size="24" font-weight="700" text-anchor="middle">取得发送资格</text>
+<circle cx="668" cy="389" r="9" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="668" y="366" fill="#a4431d" font-size="24" font-weight="700" text-anchor="middle">才读到静音</text>
+<text x="58" y="286" fill="#006955" font-size="25" font-weight="700" text-anchor="start">早到  ·  改变本次动作，再核对跳过记录。</text>
+<path d="M57 315L782 315" stroke="#d9e2e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="58" y="447" fill="#a4431d" font-size="25" font-weight="700" text-anchor="start">晚到  ·  查证发送结果，不能再承诺拦下。</text>
+</g></svg>

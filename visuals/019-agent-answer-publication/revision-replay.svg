@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 492" width="840" height="492" role="img" aria-labelledby="title desc">
+<title id="title">到达得晚，就该排在最后吗？</title><desc id="desc">第 2 位的 A 更新为第二版。旧事件再次到达后，A 仍是第二版，第 3 位的 B 保持原样。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="492" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">到达得晚，就该排在最后吗？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">同一段换了版本，保留它在文章里的位置。</text>
+<rect x="33" y="138" width="225" height="264" rx="14" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="145" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">最初的正文</text>
+<text x="65" y="248" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">2</text>
+<rect x="87" y="208" width="150" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="162.0" y="244.84" fill="#145995" font-size="26" font-weight="700" text-anchor="middle">A · v1</text>
+<text x="65" y="337" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">3</text>
+<rect x="87" y="297" width="150" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="162.0" y="333.84" fill="#145995" font-size="26" font-weight="700" text-anchor="middle">B · v1</text>
+<path d="M266 280L299 280" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M287 288L299 280L287 272" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="307" y="138" width="225" height="264" rx="14" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="419" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">收到 A 的修订</text>
+<text x="339" y="248" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">2</text>
+<rect x="361" y="208" width="150" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="436.0" y="244.84" fill="#006955" font-size="26" font-weight="700" text-anchor="middle">A · v2</text>
+<text x="339" y="337" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">3</text>
+<rect x="361" y="297" width="150" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="436.0" y="333.84" fill="#145995" font-size="26" font-weight="700" text-anchor="middle">B · v1</text>
+<path d="M540 280L573 280" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M561 288L573 280L561 272" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="581" y="138" width="225" height="264" rx="14" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="693" y="181" fill="#102d46" font-size="24" font-weight="700" text-anchor="middle">旧事件重放</text>
+<text x="613" y="248" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">2</text>
+<rect x="635" y="208" width="150" height="56" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
+<text x="710.0" y="244.84" fill="#006955" font-size="26" font-weight="700" text-anchor="middle">A · v2</text>
+<text x="613" y="337" fill="#465f74" font-size="25" font-weight="600" text-anchor="middle">3</text>
+<rect x="635" y="297" width="150" height="56" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
+<text x="710.0" y="333.84" fill="#145995" font-size="26" font-weight="700" text-anchor="middle">B · v1</text>
+<text x="420" y="457" fill="#006955" font-size="25" font-weight="600" text-anchor="middle">位置 2 始终属于 A。迟到的 v1 不能盖住 v2。</text>
+</g></svg>

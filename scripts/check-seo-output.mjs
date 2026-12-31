@@ -317,9 +317,20 @@ console.log('Article provenance verified:', authoredSchemas, 'explicit authors,'
 
 // Panorama tag pages and article badges must be real, crawlable built pages.
 const panoramaIds = [
+  'agent-architecture-uncertainty-and-complexity',
+  'what-engineers-add-to-capable-models',
+  'runtime-model-protocol-boundary-agent-article-v2',
+  'agent-tool-choice-and-control',
+  'agent-context-governance-principles',
+  '019-agent-answer-publication',
+  'agent-model-runtime-mcp-skill-boundaries',
+  'agent-veto-authority-and-run-termination',
+  'agent-independent-evolution-panorama',
+  'code-cheaper-systems-harder-to-evolve',
+  '032-ai-development-from-bug-loop-to-task-convergence',
+  'local-improvement-is-not-system-progress',
   '017-prompt-to-answer-six-layer-panorama-v3',
   'financial-agent-system-panorama',
-  'one-report-nine-architecture-judgments',
   'agent-knowledge-retrieval-end-to-end'
 ]
 for (const prefix of ['', 'en/']) {

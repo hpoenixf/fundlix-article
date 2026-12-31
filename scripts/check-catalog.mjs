@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { collections, chapters, articleCount, mergedArticles, historicalEditions } from '../book.mjs'
+import { collections, chapters, articleCount, panoramaSeriesSlugs, mergedArticles, historicalEditions } from '../book.mjs'
 
 if (collections.length !== 4 || collections.map(entry => entry.id).join(',') !== 'modules,thinking,engineering,application') {
   console.error('The site must expose four canonical reading perspectives.')
@@ -158,13 +158,57 @@ console.log('English navigation:', englishKeys.length, 'current IDs; complete cu
 
 // Curated principles are reciprocal editorial links, not another mandatory article category.
 const principleMap = readFileSync('principles.md', 'utf8')
+// Each reading path has one named target and a reciprocal link in both languages.
+// Numbered destinations are permanent aliases for the original subject.
+const destinations = [
+  ['judgment', 1, 'runtime-model-protocol-boundary-agent-article-v2'],
+  ['choice', 0, 'agent-tool-choice-and-control'],
+  ['context', 5, 'agent-context-governance-principles'],
+  ['effects', 3, '019-agent-answer-publication'],
+  ['ownership', 2, 'agent-model-runtime-mcp-skill-boundaries'],
+  ['failure', 4, 'agent-veto-authority-and-run-termination'],
+  ['evolution', 7, 'agent-independent-evolution-panorama'],
+  ['sufficiency', 6, 'code-cheaper-systems-harder-to-evolve'],
+  ['outcome', 8, '032-ai-development-from-bug-loop-to-task-convergence'],
+  ['comparison', 9, 'local-improvement-is-not-system-progress'],
+]
+for (const prefix of ['', 'en/']) {
+  const map = readFileSync(prefix + 'principles.md', 'utf8')
+  const overview = readFileSync(prefix + 'articles/agent-architecture-uncertainty-and-complexity.md', 'utf8')
+  const sequence = ['agent-architecture-uncertainty-and-complexity',
+    'what-engineers-add-to-capable-models', ...destinations.map(row => row[2])]
+  for (const [index, slug] of sequence.entries()) {
+    const source = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
+    const route = id => '](/' + prefix + 'articles/' + id + ')'
+    if (panoramaSeriesSlugs[index] !== slug || !map.includes(route(slug))) {
+      throw Error('Architecture reading order or map mismatch: ' + prefix + slug)
+    }
+    for (const other of [sequence[index - 1], sequence[index + 1]].filter(Boolean)) {
+      if (!source.includes(route(other))) throw Error('Missing reading link: ' + prefix + slug + ' to ' + other)
+    }
+  }
+  for (const [key, legacy, slug] of destinations) {
+    const row = map.split('\n').filter(line => line.includes('id="' + key + '"'))
+    if (!overview.includes('](/' + prefix + 'articles/' + slug + ')')) {
+      throw Error('Overview missing companion essay: ' + prefix + slug)
+    }
+    if (row.length !== 1 || !row[0].includes('](/' + prefix + 'articles/' + slug + ')') ||
+        (legacy && !row[0].includes('id="principle-' + legacy + '"'))) {
+      throw Error('Invalid architecture destination: ' + prefix + key)
+    }
+    const article = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
+    if (!article.includes('](/' + prefix + 'principles#' + key + ')')) {
+      throw Error('Missing architecture return link: ' + prefix + slug)
+    }
+  }
+}
 const principleLinks = new Map()
 for (const row of principleMap.split('\n')) {
-  const anchor = row.match(/id="(principle-[1-9]|method-[1-7])"/)?.[1]
-  if (!anchor) continue
+  const anchors = [...row.matchAll(/<span id="([a-z0-9-]+)">/g)].map(match => match[1])
+  if (!anchors.length) continue
   for (const [, slug] of row.matchAll(/\]\(\/articles\/([a-z0-9-]+)\)/g)) {
     if (!principleLinks.has(slug)) principleLinks.set(slug, new Set())
-    principleLinks.get(slug).add(anchor)
+    for (const anchor of anchors) principleLinks.get(slug).add(anchor)
   }
 }
 for (const [slug, anchors] of principleLinks) {

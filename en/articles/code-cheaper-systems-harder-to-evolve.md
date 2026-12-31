@@ -19,9 +19,9 @@ A reporting system already generates a readable body. The next feature is a char
 
 Later, replacing the chart library requires changes in all those places. The original function was short. The assumptions built around it have spread throughout the system.
 
-This is a teaching simulation. Its business setting and events explain architectural choices; they are not an ETF Agent report incident. The question is practical: **new code may be easy to produce, but someone must also maintain the knowledge added to callers, the cost imposed on ordinary tasks, and the eventual exit work.**
+Imagine reviewing this hypothetical design. When would you agree to introduce a queue? When would you insist that a function call is enough?
 
-All of these belong in the cost of a capability.
+I'd ask the person proposing a queue to try a subtraction. **Take the queue out. Which user loses what, and under what conditions?** If we can answer, let's actually run that case. We'll try it with this report.
 
 ## 1. Who Now Needs to Understand the Chart Renderer?
 
@@ -53,6 +53,20 @@ ETF Agent's publication work exposed a related real problem: a publisher could p
 
 The practical repair is to trace where “chart failed” becomes “entire report failed,” then confine the refusal to the effect that component owns. Adding a coordinator does not automatically fix the scope of that decision.
 
+### Both renders succeeded. The reader got the wrong chart.
+
+Slow down the chart for the first version of a report. The user notices a mistake in the selected data and saves a correction. The second chart appears quickly. A moment later, the first render finishes and writes to the same attachment location. Refresh the page. New text, old chart.
+
+Every function returned successfully. By the rendering success metric, we got both jobs right.
+
+One constraint is missing. **Each chart belongs to the revision that produced it.** If reports already have revision IDs, pass one into the render job, store the files separately by revision and fetch the chart for the revision being read. If you also keep a pointer to the current attachment, check the revision when updating it. A database check offers little protection if both renders overwrite the same file.
+
+![Revision 1 saves first and finishes last, overwriting revision 2 if they share a file.](../../visuals/en/code-cheaper-systems-harder-to-evolve/late-chart.svg)
+
+*Look up each attachment by report revision. Reversing completion order should leave both reports unchanged.* [Enlarge](../../visuals/en/code-cheaper-systems-harder-to-evolve/late-chart.svg)
+
+To test this, finish the renders in reverse order. Open the page and download the report. Both should show the new chart. If the older revision is retained and the reader is still authorized, it should still show the old chart. How much would another queue help with this bug?
+
 ## 3. An Optional Feature Can Cost Something Even When Unused
 
 Imagine that every report creates a rendering job before checking whether the user wants a chart. Skipping the render later does not undo job registration, status queries, or added dependencies.
@@ -71,6 +85,28 @@ In the teaching system, only a report requesting charts might enter the renderin
 
 Likewise, saving input space does not justify silently dropping tools already admitted for the current request or omitting necessary protections. Removing irrelevant overhead and reducing promised capability are separate decisions.
 
+### What would justify a queue?
+
+Take a hypothetical batch of 1,000 reports. Only 40 request a chart. Creating a render job for every report writes 1,000 job records. Checking the option first writes 40, saving 960 registrations. It still renders 40 charts. A 96% reduction in registrations says nothing yet about the time a reader waits.
+
+![One design registers all 1,000 jobs, the other only 40. Both render 40 charts.](../../visuals/en/code-cheaper-systems-harder-to-evolve/optional-work.svg)
+
+*Colored tiles show registrations. Measure wait time separately for reports with and without charts.* [Enlarge](../../visuals/en/code-cheaper-systems-harder-to-evolve/optional-work.svg)
+
+Now ask why even those 40 jobs need a queue. If a chart is cheap, its caller can wait and a retry is harmless, a direct call on request may suffice. Change the promise to “close the page now and your chart will be waiting when you return.” Terminate the process after the report has been saved but before rendering starts. Who now knows a chart is owed?
+
+| What survives a restart? | Smallest change worth testing | How could we disprove it? |
+| --- | --- | --- |
+| The report already records a pending chart and a worker can resume it | Reuse that record and worker | Interrupt right after saving, then verify that the chart appears once |
+| Only the text survives | Persist the intent with the report and provide a recovery path | Interrupt between saving and dispatch, then check for a lost request |
+| Recovery works but a burst of charts blocks ordinary reports | Bound rendering concurrency, considering a separate queue if needed | Replay the burst and measure ordinary delivery time and chart backlog separately |
+
+Two different problems can lead to a request for a queue. Surviving a restart requires a durable record of the chart request. Keeping charts from slowing down ordinary reports requires control over the resources they share. Even with separate queues, text reports will wait if renderers can exhaust a shared pool of database connections.
+
+Where can we stop? Save the chart request with the report and let the existing worker pick it up. Slow rendering down deliberately and find out where ordinary reports wait. If they're waiting for database connections, cap the number renderers can hold at once. Replay the same workload. If ordinary reports recover, check whether the last chart still meets its deadline. If both promises hold, there's a good reason to stop here. If the chart backlog keeps growing, moving the wait elsewhere won't create processing capacity.
+
+This is the [smallest sufficient mechanism](/en/principles#sufficiency) in practice. Remove a proposed part, name the first user promise that can now fail and construct the interruption that exposes it. If the existing worker already passes, a second queue needs a different justification. If no record survives, adding retries in memory will never recover the missing intent.
+
 ## 4. Replacement Is Finished When the Old Burden Can Leave
 
 Now replace the old chart library. One tempting upgrade adds a wrapper that tries the new renderer and falls back to the old one. Both result formats remain, and the page understands both sets of states.
@@ -78,6 +114,8 @@ Now replace the old chart library. One tempting upgrade adds a wrapper that trie
 This can be a necessary transition. Without exit conditions, however, it becomes permanent maintenance of two implementations and their compatibility rules.
 
 Record the conditions in the existing migration task: the new renderer covers chart types still in use; new jobs no longer call the old library; retained historical files remain readable; and no in-flight jobs depend on the old format. Once these conditions hold, remove the old wiring, dependency, and states used only by the retired library.
+
+How can you tell whether the last caller has gone? Remove the old library in a test environment. Open a historical report produced by the old renderer, then download it. The page might serve a saved image while the download path quietly renders the chart again to build a document. Only the second action exposes the dependency. If users were promised the original file, retaining and serving that file may suffice. If they can request a different page size, test whether the new library can lay out the old data.
 
 The existing retention and deletion agreements still decide what happens to saved images. Deleting a renderer does not justify deleting files users remain entitled to read.
 
@@ -98,6 +136,24 @@ The useful lesson is to consider how a capability leaves. It does not require tu
 - **Can it be removed after retirement?** Can obsolete branches, dependencies, and requirements leave?
 
 The answers need not match. Clearing a timer cannot recall a file already sent. Replacing code cannot erase an actual operation record. Without a real replacement need, there is little reason to build a complex hot-swapping framework in advance.
+
+### Can we apply the same subtraction test to prompts, Skills and workflows?
+
+Suppose the chart finally arrives on time. The user opens it and reads “Q3 growth of 20%.” Look back at [the underlying earnings figures](/en/articles/what-engineers-add-to-capable-models). The first nine months grew 20%. Profit for the third quarter alone fell 10%.
+
+Three proposals come up in review. Add a prompt, write an earnings Skill or require a verification workflow for every chart. Before voting, open the rendering request. Did it contain a bare `20%` or a full row with dates and a definition of the measure?
+
+If it got only a number, pass the period through first. For a standard chart, the report fields may be enough to generate the title in code. That branch can skip the model entirely. Consider the remaining cases where a model has room to interpret the figures.
+
+| Candidate | When to introduce it | When to try removing it |
+| --- | --- | --- |
+| Standing prompt | Across reports with clear dates, captions repeatedly omit the period. Try “Make it clear which two periods the caption compares.” | Code supplies standard captions, or free-form captions still cover the periods on unseen cases without the reminder. |
+| On-demand Skill | Analysts often need to reconcile cumulative growth with a quarterly decline, and the model repeatedly mixes denominators. Provide the reconciliation method and when it applies. | Skip it for ordinary charts. If complex analyses also hold up independently, disable the method and revisit the cases most prone to error. |
+| Fixed workflow | External delivery requires a designated reviewer to see this chart revision. Approval may come tomorrow. The system must remember who, which revision and what to resume. | If the existing publication process can verify attachment versions and resume delivery, retire the chart-specific workflow and keep the review obligation. |
+
+How do we keep the new mechanism from learning only the meeting example? Leave “Q3 fell 10%” out of the prompt. Keep the evaluation chart and its answer out of the Skill’s examples. Use a company held back from development where quarterly profit rises and cumulative profit falls. Add a question asking only about the cumulative figure. Isolate answers from earlier conversations too. **The system should know how to verify the periods without needing to remember the verdict on this case.**
+
+Try one last removal test. Disable the chart-specific workflow. Have the reviewer approve the first revision, replace the attachment with a second revision and try sending it through the ordinary publication path. If the second chart can borrow the first approval, we removed more than duplicate orchestration. Restore the version check at the point that actually sends the attachment and try again. The promise is that the reviewer saw the chart about to go out. The user probably doesn’t care how many workflows we maintain.
 
 ## 6. Bring Five Principles into an Ordinary Review
 
@@ -124,6 +180,10 @@ That gives a developer somewhere to begin and a reviewer a way to assess whether
 - [Publication: Why Answers Need an Independent Publishing System](019-agent-answer-publication.md): the mechanisms behind bodies, attachments, and publication facts.
 - [Local Improvements Are Not System Progress](local-improvement-is-not-system-progress.md): check benefits and additional costs.
 - [Docs, code, and tests evolving together](docs-code-tests-evolve-together.md#do-not-discard-the-old-tests-as-a-group): remove obsolete requirements from routine regression runs.
-- [Architecture Principles](/en/principles): see [capability introduction and exit](/en/principles#principle-7), [feature choices](/en/principles#method-1), and [knowledge retirement](/en/principles#method-6).
+- [Architecture Principles](/en/principles): see [the smallest sufficient mechanism](/en/principles#sufficiency), [independent evolution](/en/principles#evolution), [feature choices](/en/principles#method-1), and [knowledge retirement](/en/principles#method-6).
 
 More articles are available in the [reading catalog](/en/catalog) and [public GitHub collection](https://github.com/hpoenixf/fundlix-article). Consider a Star or share a counterexample if these ideas help your work.
+
+---
+
+[Agent architecture](/en/panorama) 10/12 · [← Evolution](/en/articles/agent-independent-evolution-panorama) · [Task acceptance →](/en/articles/032-ai-development-from-bug-loop-to-task-convergence)

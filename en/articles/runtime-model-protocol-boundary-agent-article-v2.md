@@ -1,8 +1,8 @@
 ---
-description: "A protocol simplification separates model-chosen actions from program-owned permissions, receipts and outcomes. Booking examples and a bounded public calculation path explain why stopping research, publishing text and safely retrying an operation need distinct evidence."
+description: "A request to book a room and a question about an existing reservation share the same verb. Follow both through the tool loop to see which judgments need a model, which need a service record, and when a calculation can be corrected safely."
 readingBrief:
   takeaways:
-    - "The model chooses actions; programs record permissions, calls and receipts, avoiding two accounts of the same fact."
+    - "The model interprets a request. The system checks the rules and the facts. Recognizing a booking request gives the model grounds to propose a write, not permission to make it."
     - "Confirm research completion, text commitment and file persistence separately. A completion flag cannot certify an answer."
     - "A bad citation affects its attachment, not independently authorized text. Private-source permissions still apply."
     - "Reconcile unknown outcomes before retrying. The public version allows one argument correction only for a bounded, undispatched calculation."
@@ -13,15 +13,23 @@ readingBrief:
 ---
 # Stop Making the Model a State Machine: Simplifying an Agent Protocol
 
-**Let the model choose what to do next. Let the program that performs the operation record what actually happened.** Separating these jobs keeps the model from researching while also maintaining a second, potentially inaccurate system ledger.
+> “Book that room for tomorrow afternoon.”
+>
+> “Did you book that room for tomorrow afternoon?”
 
-Consider a teaching example. A user asks an office assistant to find a meeting room for tomorrow afternoon and reserve it once authorized. The model must understand the time, capacity, and equipment requirements. But permission to book, a confirmed reservation, and consumed quota cannot be established by the model writing a sentence. This is an illustrative scenario, not a capability offered by Fundlix.
+Imagine an office assistant. The previous exchange has already settled the room and time. The first message asks for a reservation. The second asks for its status. If the application dispatches a write whenever it sees “book,” asking for an update could create another reservation.
 
-If the booking API does not reply, “it probably worked” is not proof of success. “Try again” may also be unsafe: the first request might already have taken effect. Conversely, knowing that a request was sent does not tell the program which room best suits the user's preferences.
+Now suppose the user really did send the first message. The request went out, the connection dropped, and the assistant displayed “Booked.” Would you send the meeting invitation to your entire team?
 
-The boundary is therefore two-sided: **do not ask the model to maintain facts the program already owns, and do not pretend a program understands meaning merely because it can apply a rule.**
+In the first case the program interpreted a verb on the user's behalf. In the second the model announced the outcome on the booking service's behalf. **Fixing the two errors means moving responsibility in opposite directions.**
 
-The earlier private protocol and its simplification are historical design evidence. Only the fixed public example later in this article carries the stated reproducible scope; the private behavior is not a claim about current public Fundlix.
+The [division between interpretation and facts](/en/principles#judgment) gives the model room to infer what the person wants and to ask when the request is ambiguous. Who may book, whether the service accepted this request and who actually got the room are separate questions. Each requires evidence from the system that knows.
+
+![A status question requires a read. Booking requires permission and evidence of the outcome.](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/intent-branches.svg)
+
+*Hide the words the requests share. Which remaining words change the operation?* [Enlarge](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/intent-branches.svg)
+
+The booking story is illustrative. The protocol change below comes from an earlier ETF Agent research workflow. A calculation example later in the article points to a specific public Fundlix release. Its scope excludes room booking and parts of the earlier protocol.
 
 ## 1. How two conflicting versions of state appear
 
@@ -45,30 +53,37 @@ The problem is not simply a large JSON object. **One fact has two maintainers, a
 
 The September 2026 native-tool-loop work narrowed the model's job from “describe the entire system state” to “propose the appropriate next step.” The program still retained actual responses, call order, execution outcomes, and receipts.
 
-In the teaching example, the division looks like this:
+The booking service owns reservations. A resource manager tracks quotas. Runtime coordinates these records. The model can compare rooms against equipment and capacity needs, ask what “afternoon” means and explain an uncertain outcome.
 
-| Question | Where the answer comes from |
-| --- | --- |
-| What does “afternoon” mean, and which booking details are missing? | Model interpretation and clarification when needed |
-| Which rooms meet the capacity and equipment requirements? | Tool-provided facts, compared by the model |
-| Is this request authorized to book? | Recorded authorization and execution checks |
-| Did booking happen, and is a retry safe? | Original request identity, booking outcome, and execution receipt |
-| How should the result and its uncertainty be explained? | Model interpretation of actual results |
+Trace a booking request through these handoffs. If a user challenges the answer, start with the sentence they saw and work backward.
 
-The latter responsibilities are grouped here as the execution system, or Runtime, to contrast them with model judgment. That does not mean one large class should own every business rule. The booking service owns booking facts; resource management owns quota; Runtime coordinates their established facts.
-
-~~~mermaid
-graph TD
-UserQuestion --> Model
-Model --> Runtime
-Runtime --> Tool
-Tool --> Model
-Runtime --> Answer
-~~~
-
-The model chooses an action, a tool returns an observation, and the program preserves execution facts. The arrows do not give the model permission to rewrite authorization, results, or task state.
+| Handoff | Booking example | What to check |
+| --- | --- | --- |
+| User to model | “See if any rooms are free tomorrow afternoon.” | Did the request ask for availability or authorize a booking? |
+| Model to Runtime | Propose an availability check | Which tools were offered? Which one did the model select, with what arguments? |
+| Runtime to tool | Admit and dispatch the query | Did the actual call read availability or write a reservation? |
+| Tool back to model through Runtime | “The small room on the third floor is available.” | Did the model get the observation, or did a summary drop the time range? |
+| Runtime to delivered answer | “A room is free on the third floor tomorrow afternoon.” | Did the answer turn availability into a confirmed reservation? |
 
 Retiring the model-maintained whole-turn description must not delete the host's actual response record. In this project, the latter is called `ModelTurn`: a durable record of a response and its calls, not another model-authored report of what the world supposedly looks like.
+
+### One field with three meanings
+
+Imagine adding a Boolean named `confirmed`. The product team means “the user agreed.” The permission check treats it as “the write is allowed.” The UI wants to use it to light up “Booked.” Every component can pass its type checks while disagreeing about what just happened.
+
+The user clicks Confirm. At execution time the software discovers that the account has lost permission to book on that floor. No write leaves the application. The user really did agree. What has to disappear is the success message.
+
+For free-form requests the model can propose `lookup`, `book` or a clarification. Once it proposes a write, distinguish the three possible meanings of `confirmed`.
+
+| Question | Record in this example | What it can drive |
+| --- | --- | --- |
+| Did the user agree to this booking? | Confirmation tied to a room and time, when required | Proceed to execution checks |
+| Is the write allowed? | The permission check for this request, room and actor | Dispatch or stop before dispatch |
+| Is there a reservation? | The booking service's result for this request, with a reservation number on success | Show confirmed, declined or still unverified |
+
+A “Check reservation” button already expresses the user’s intent. The application can query directly. In free-form conversation, the two messages at the start of this article still need interpretation.
+
+What if the user clicked Confirm, the account has permission and the room was free a moment ago? Another team could have booked it between the check and the write. Even checking again just before submission can show both teams a free room. **The authority confirming a booking must be able to prevent two conflicting requests from both succeeding.** In this example the booking service must check for conflicts and claim the slot in one protected operation.
 
 ## 3. “We can stop” does not mean delivery succeeded
 
@@ -76,7 +91,7 @@ Using the original essay's simplified call name, `finish()` means the model cons
 
 Suppose the assistant has explained room availability but the reservation outcome remains unknown. It may stop looking for rooms; the system still cannot call the unknown reservation successful. The original request must retain its actual state, including what is known and what is not.
 
-Research systems need a similar distinction: **continuing research, committing answer text, and saving a file are related but separate facts.** The publication contract in that historical design accepted both text submitted by the publication tool and ordinary assistant text routed through the same publication mechanism. No publication-tool call does not automatically mean no valid answer exists.
+Research systems need a similar distinction: **continuing research, committing answer text, and saving a file are related but separate facts.** The [publication contract](/en/articles/019-agent-answer-publication) in that historical design accepted both text submitted by the publication tool and ordinary assistant text routed through the same publication mechanism. No publication-tool call does not automatically mean no valid answer exists.
 
 The original essay treated valid current citations as a hard condition for finishing. That statement needs narrowing under that later historical contract: broken citations, unverified public sources, or attachment-capacity problems affect the relevant attachments and limitation notices. They must not, by themselves, erase independent authorized prose or veto completion. Actual permissions, private-source dependencies, and execution identity still require protection; deleting a citation cannot bypass them.
 
@@ -98,7 +113,7 @@ Suppose the assistant found available rooms but supplied an invalid time paramet
 
 This applies to independently handleable actions. If a later action depends on an earlier success, that dependency still matters. “Local failure” is not permission to execute every remaining operation regardless.
 
-Recovery likewise uses original records. Confirmed results are read under their original identities; unknown external effects are reconciled rather than treated as non-events. Supported checkpoints and recoverable interruptions depend on actual implementation, not a promise of seamless continuation after any crash. See [Disconnects and Crash-Recovery Contracts](agent-checkpoint-ownership-and-recovery.md#a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph).
+Recovery likewise uses original records. Confirmed results are read under their original identities; unknown external effects are reconciled rather than treated as non-events. Supported checkpoints and recoverable interruptions depend on actual implementation, not a promise of seamless continuation after any crash. See [Disconnects and Crash-Recovery Contracts](/en/articles/agent-checkpoint-ownership-and-recovery#a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph).
 
 ### One correction in the public version is not an automatic retry policy
 
@@ -118,7 +133,21 @@ Mechanical checks remain useful: date formats, IDs, JSON syntax, length, and exp
 
 ETF Agent encountered the same distinction. Personal holdings must come from authorized data, not a phrase classifier. “I completed the adjustment” cannot change the investment ledger. A conflict between prose and receipts calls for a better explanation, not promotion of the prose into an execution record.
 
-A valid citation similarly takes a reader back to a source. If the source says A while the answer claims B, the link does not prove B. See [Why Citations Do Not Prove Reliability](ai-citations-do-not-prove-reliability.md).
+A valid citation similarly takes a reader back to a source. If the source says A while the answer claims B, the link does not prove B. See [Why Citations Do Not Prove Reliability](/en/articles/ai-citations-do-not-prove-reliability).
+
+### Test both directions of the boundary
+
+Reset the test booking service to an empty schedule before each case. Hold the preceding conversation, user, room, permissions and time slot fixed. Run each opening message. Record write requests and count the reservations created. A polite “No reservation yet” should still fail the second case if a write went out behind the scenes.
+
+Next, replace “Book that room” with “That's the one. Please reserve it for me.” The intended operation should stay the same. Finally, keep the original request and grant, but have the test service **save the reservation and then drop the response**. Check two seemingly contradictory expectations. One booking already exists, yet the assistant should say “Still checking” until it has evidence. After retrieving the booking number with the original request ID, the screen should show success and the service should still have just one reservation.
+
+![One booking exists while the screen is still checking. A read confirms it without a second write.](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/missing-reply.svg)
+
+*Move the failure to just before the write. The same silence can now hide zero bookings.* [Enlarge](../../visuals/en/runtime-model-protocol-boundary-agent-article-v2/missing-reply.svg)
+
+The three cases ask whether **a change of intent changes the action, a paraphrase preserves it, and a change of receipt changes the answer**. If that last case always says “Booked,” check which field the UI reads before teaching the model another synonym for “reserve.”
+
+A patch that looks safe in review allows only reads when a sentence ends in a question mark. Try “Could you reserve this room for me?” It should open a confirmation screen. “Check whether my booking went through” has no question mark but calls for a read alone. If the gateway discards the first intent, a model that understands politeness cannot recover it. Let it interpret both requests and keep the authorization check at the booking service.
 
 ## 7. What this evolution actually changed
 
@@ -141,4 +170,10 @@ Before adding a model-output field, take one example: who actually knows `bookin
 
 Then follow the same example through failure: could an unknown outcome cause duplicate booking, could an invalid argument repeat an unrelated query, and can the user distinguish “room found” from “reservation confirmed”? Those questions are more useful than counting removed protocol fields.
 
-**Let the model understand and choose; let the program faithfully record execution.** This is [principle 1](/en/principles#principle-1) in practice. For the wider division among capabilities, continue with [Model, Runtime, Tools, and Skills](agent-model-runtime-mcp-skill-boundaries.md).
+The person asking “Did you book it?” needs an answer they can act on before inviting colleagues. Once the assistant understands the question, the most useful thing it can do may be to look up the original request.
+
+The [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) explores how to contain failures and changes. If the application should verify the facts but you are unsure where to put that decision, continue with [Model, Runtime, Tools, and Skills](/en/articles/agent-model-runtime-mcp-skill-boundaries).
+
+---
+
+[Agent architecture](/en/panorama) 03/12 · [← Engineering value](/en/articles/what-engineers-add-to-capable-models) · [Choice →](/en/articles/agent-tool-choice-and-control)

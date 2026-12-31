@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 493" width="840" height="493" role="img" aria-labelledby="title desc">
+<title id="title">Split the total to see the quarter</title><desc id="desc">Last year 200 plus 100 made 300. This year either 270 plus 90 or 240 plus 120 gives 360.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="493" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">Split the total to see the quarter</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Fictional profit units  ·  Blue represents the first half. The rest is Q3.</text>
+<text x="32" y="184" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">Prior year</text>
+<rect x="181" y="146" width="290.0" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="326.0" y="185" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">200</text>
+<rect x="471.0" y="146" width="145.0" height="58" rx="0" fill="#102d46" stroke="none" stroke-width="2"/>
+<text x="543.5" y="185" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">100</text>
+<text x="629.0" y="184" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 300</text>
+<text x="32" y="280" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">This year</text>
+<rect x="181" y="242" width="391.5" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="376.75" y="281" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">270</text>
+<rect x="572.5" y="242" width="130.5" height="58" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="637.75" y="281" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">90</text>
+<text x="716.0" y="280" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 360</text>
+<text x="32" y="376" fill="#102d46" font-size="23" font-weight="600" text-anchor="start">Alternative</text>
+<rect x="181" y="338" width="348.0" height="58" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<text x="355.0" y="377" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">240</text>
+<rect x="529.0" y="338" width="174.0" height="58" rx="0" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="616.0" y="377" fill="#ffffff" font-size="25" font-weight="700" text-anchor="middle">120</text>
+<text x="716.0" y="376" fill="#102d46" font-size="24" font-weight="600" text-anchor="start">= 360</text>
+<path d="M36 420L804 420" stroke="#b6c8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="463" fill="#102d46" font-size="24" font-weight="600" text-anchor="middle">Both totals rise 20%. Q3 alone could fall 10% or rise 20%.</text>
+</g></svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" role="img" aria-labelledby="title desc">
+<title id="title">六分钟里，程序真正跑了多久？</title><desc id="desc">347 秒等待，13 秒执行。假设等待不变，把执行时间减半也只能省约 6.5 秒。</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="840" height="440" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
+<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
+<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">六分钟里，程序真正跑了多久？</text>
+<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">历史观察，约 360 秒。横轴从开始排队算起。</text>
+<rect x="24" y="125" width="792" height="290" rx="10" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="60" y="225" width="694" height="50" rx="0" fill="#145995" stroke="none" stroke-width="2"/>
+<rect x="754" y="225" width="26" height="50" rx="0" fill="#a4431d" stroke="none" stroke-width="2"/>
+<text x="400" y="202" fill="#145995" font-size="25" font-weight="600" text-anchor="middle">排队 347 秒</text>
+<text x="780" y="173" fill="#a4431d" font-size="23" font-weight="700" text-anchor="end">执行 13 秒</text>
+<path d="M767 185L767 219" stroke="#a4431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M60 277L60 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="60" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">0 分</text>
+<path d="M180 277L180 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="180" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">1 分</text>
+<path d="M300 277L300 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="300" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">2 分</text>
+<path d="M420 277L420 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">3 分</text>
+<path d="M540 277L540 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="540" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">4 分</text>
+<path d="M660 277L660 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="660" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">5 分</text>
+<path d="M780 277L780 287" stroke="#465f74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="780" y="318" fill="#465f74" font-size="22" font-weight="400" text-anchor="middle">6 分</text>
+<text x="420" y="381" fill="#102d46" font-size="24" font-weight="600" text-anchor="middle">只让执行快一倍，约 360 秒会变成 353.5 秒。</text>
+</g></svg>

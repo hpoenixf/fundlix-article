@@ -1,4 +1,13 @@
 ---
+date: 2026-12-31
+search: false
+head:
+  - - meta
+    - name: robots
+      content: noindex, follow
+  - - link
+    - rel: canonical
+      href: https://hpoenixf.com/fundlix-article/en/articles/agent-architecture-uncertainty-and-complexity
 description: "Follow a document-comparison report through reading, saving, missing pages and recovery. Nine architectural judgments connect ownership, partial results and replaceable components to a checkable user outcome, while separating hypothetical design choices from implemented behavior."
 readingBrief:
   takeaways:
@@ -13,6 +22,8 @@ readingBrief:
     - "Building nine mandatory components, or treating design examples and small live samples as proof of complete implementation or reliability."
 ---
 # Nine Architecture Judgments Behind One Report
+
+> **Historical edition, archived 2026-12-31.** For the current framework, read [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity).
 
 ![Two sources converge into a report whose origins can still be traced](../../visuals/one-report-nine-architecture-judgments/cover.png)
 

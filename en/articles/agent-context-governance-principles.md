@@ -1,13 +1,13 @@
 ---
 title: "Agent Context Governance Panorama · Principles: Keep Every Decision Aligned with the Goal"
-description: "Three memory slots and a tuition deadline illustrate how to budget context. Use goals, evidence, permissions and progress to decide what must be visible now and what can wait."
+description: "Two identical summaries support different claims about shared holdings. Use that puzzle, a tuition deadline and a corrected portfolio to decide what can be compressed and what must survive."
 article_type: panorama
 tags: ["Panorama series"]
 series: "Agent Context Governance Panorama"
 part: "Principles"
 readingBrief:
   takeaways:
-    - "Each model input should make the goal, available evidence and remaining questions clear enough to choose a next step."
+    - "Test compression against the decision ahead. If two situations require different answers, preserve the evidence that distinguishes them."
     - "Stored, previously read and currently visible are different states. Keep source, version and coverage information, and check permissions separately."
     - "Memory must support correction and forgetting. Old preferences cannot override the current request, and past judgments are not new evidence."
     - "Measure progress by remaining gaps. After compaction or handoff, keep important corrections, open questions and sources retrievable."
@@ -95,6 +95,37 @@ Unknowns also differ. Not yet searched, searched without a result, access denied
 The model's own earlier judgments also need to retain their identity. “I think overlap is high” can be a hypothesis to test. Repeating it in history does not create an independent source of fact.
 
 **This part of context tells the model what its judgments can rest on and how far that support extends.** Accurate input does not guarantee an accurate answer, but it is an important prerequisite for checking one.
+
+### The difference between “only one” and “at least one”
+
+Run two pairs of fund reports through the same summarizer. Both times you get this line.
+
+> At market close on the same date, Fund A held X and Y. Fund B held X and Z.
+
+Suppose we have already verified the identities of these stocks. The user asks, “Is X the only stock the two funds have in common?” Before comparing the names, put back the headings that the summary dropped.
+
+| Scope in the original tables | What the evidence supports | What to do next |
+| --- | --- | --- |
+| Both list all equity holdings for the period | Yes. The intersection contains only X. | Report the count with the date and scope. |
+| Each lists its two largest stock positions | At least X. Other shared positions remain possible. | To establish exclusivity, get the remaining holdings or a reliable comparison using the complete portfolios. |
+
+In the second case, both funds could also hold W. If W ranks third in each, the stock names in the two tables remain exactly the same. **Once compression makes two situations that call for different answers look identical, no model can distinguish them from that line alone.**
+
+Do we have to put every holding into the window on every turn? Try giving the model a short note instead.
+
+> The complete equity lists at the same market close were matched by security ID. The intersection is X. See the recorded versions of A and B for the original tables.
+
+If that result comes from a verifiable comparison of the complete lists, the note suffices to answer “Only X?” Even copying every decimal place from two top-ten lists would leave the question open. **How much detail to keep depends on which distinction changes the answer.**
+
+Ask for overlap by weight and the note falls short. We need to agree on a measure of overlap and retrieve the weights from each original version. If there’s no time for another read, we can still report the verified intersection and explain which question remains open.
+
+This is where observation matters in [tool choice and control](/en/articles/agent-tool-choice-and-control). If the system expects the model to choose between answering and investigating further, it needs to show the scope of the comparison.
+
+### Can a stale summary crowd out current evidence?
+
+Replace today’s full holdings with screenshots of the top ten. Put last month’s “only one shared holding” back in the summary. One overlap happens to be visible today too. “Still one” sounds convincing.
+
+Remove the summary and ask again. If the conclusion changes, check whether the model borrowed last month’s coverage. If it still claims exactly one, check whether the tool passed along “top ten only.” Finally restore both full current lists. A blanket instruction to plead insufficient evidence can survive the first two trials and fail the last.
 
 ### With three slots left, what must survive?
 
@@ -203,11 +234,21 @@ Progress can also move backward. A changed input can require recalculation. New 
 
 Once goals, evidence, boundaries, memory, discovery and progress are clear, context governance is no longer a one-time preparation step.
 
-When personal holdings change, the system preserves the correction's origin and the new input identity so the model can reassess affected calculations. Fee terms may remain applicable, so there is no need to reacquire everything. New evidence may change whether a previous conclusion holds. Correcting a memory must also prevent subsequent requests from automatically carrying the old revision.
+The user uploads a second portfolio. “I sent the wrong file. Use this one.” If the handoff says only “Holdings reviewed, calculations complete,” the next writer could produce a polished report using obsolete figures.
+
+Cross out the first file on paper. Which claims still stand?
+
+| Claim in the report | What changes with the replacement |
+| --- | --- |
+| Both funds held X in the reporting period | The sources are the funds’ own disclosures. Changing the personal portfolio leaves this claim intact. |
+| How much exposure the user has to X through A and B | The estimate used the old file. Recalculate with the new one, or flag missing weights if they are still unavailable. |
+| Which fee schedules apply | Check the products and share classes in the new file. Reuse the terms if the identities match and the terms still apply. |
+
+A more useful handoff would read, “The user replaced the first portfolio with the second. Shared fund holdings verified. Personal exposure needs recalculation.” Keep the correcting message, the identities of both inputs and a record of which one fed each calculation. Now we can explain yesterday’s figure without using it to answer today’s question. A correction to long-term memory should likewise retire the old version from future requests.
 
 The ongoing process is: **compare with the goal, identify a gap, choose an admitted action, obtain an observation, update evidence and progress, then decide again.** It is feedback, not endless mechanical message appending.
 
-As the window grows, older material can become exact readback references and old exploration can become a summary. The connections among current goals, important corrections, unresolved questions and evidence must remain. Summaries support continuity of understanding; original sources and execution records stay outside the window.[6]
+As the window grows, older material can become exact readback references and old exploration can become a summary. The connections among current goals, important corrections, unresolved questions and evidence must remain. Treat context as a workbench. It can hold the statement “use the second portfolio” alongside a reference to the file. Keep the original message, versioned files and execution records outside the window.[6] If a teammate asks “Which upload was the second one?”, a new process should be able to identify it without guessing from the order of a compressed conversation. Under current access rules, it can then retrieve the correct file or explain why it cannot.
 
 Delegation constructs a local task view. A fee-checking child needs product identity, share class, the fee question and relevant constraints—not necessarily all personal holdings. Its handoff should contain findings, conditions, evidence and remaining questions so Main can reconnect the work to the overall goal. “Lower fees” is not enough.[7]
 
@@ -225,26 +266,30 @@ Evaluate a context design through concrete changes: does a user correction affec
 
 Shorter requests, more memory and richer tools describe local changes. The real question is how those conditions help a task reach an accurate, clear result.
 
-**Good context governance does not require an agent to know everything at all times. It lets the agent know what to rely on now, what remains missing, and how its next step can move closer to the goal.**
+At your next [review of the evidence behind a decision](/en/principles#context), change “all holdings” to “two largest holdings” and keep everything else fixed. Inspect the model input before and after compaction, then read the answer. If the inputs have become indistinguishable, fix compression or readback first. If the scope survived but the answer still says “only X,” investigate how the model used the evidence. If the original tool never stated its scope, first decide [who owns that definition](/en/articles/agent-model-runtime-mcp-skill-boundaries).
 
 ## References and further reading
 
 [1] Anthropic, September 29, 2025, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). A conceptual reference for context engineering; this article's goal-oriented organization synthesizes engineering practice.
 
-[2] [Why tool results do not always belong in model context](https://hpoenixf.com/fundlix-article/en/articles/tool-results-outside-model-context). External results, actual input coverage and exact readback, including the controlled 50-to-20 example.
+[2] [Why tool results do not always belong in model context](/en/articles/tool-results-outside-model-context). External results, actual input coverage and exact readback, including the controlled 50-to-20 example.
 
-[3] [The agent has the tool—why can the model not see it?](https://hpoenixf.com/fundlix-article/en/articles/agent-model-capability-presentation-tool-surface). Tool purpose, admission and final model-visible capabilities.
+[3] [The agent has the tool—why can the model not see it?](/en/articles/agent-model-capability-presentation-tool-surface). Tool purpose, admission and final model-visible capabilities.
 
-[4] [The full Agent Memory lifecycle](https://hpoenixf.com/fundlix-article/en/articles/026-agent-memory-forget-durable-effects). Application memory writing, recall and lifecycle; not knowledge in model parameters.
+[4] [The full Agent Memory lifecycle](/en/articles/026-agent-memory-forget-durable-effects). Application memory writing, recall and lifecycle; not knowledge in model parameters.
 
-[5] [Why AI agents also need Thinking, Fast and Slow](https://hpoenixf.com/fundlix-article/en/articles/agent-thinking-fast-slow-research-needs). Task routing and revisable research questions.
+[5] [Why AI agents also need Thinking, Fast and Slow](/en/articles/agent-thinking-fast-slow-research-needs). Task routing and revisable research questions.
 
-[6] [Within-Run context compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-main-run-context-compaction) and [cross-Run conversation-history compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-conversation-history-compaction-source-boundaries). Historical reduction at different scales and the boundaries of source authority.
+[6] [Within-Run context compaction](/en/articles/agent-main-run-context-compaction) and [cross-Run conversation-history compaction](/en/articles/agent-conversation-history-compaction-source-boundaries). Historical reduction at different scales and the boundaries of source authority.
 
-[7] [Subagents: context isolation and specialization](https://hpoenixf.com/fundlix-article/en/articles/agent-subagent-context-specialization). Local tasks, exploration and evidence handoff.
+[7] [Subagents: context isolation and specialization](/en/articles/agent-subagent-context-specialization). Local tasks, exploration and evidence handoff.
 
 ---
 
 Both essays stand on their own. [Principles](/en/articles/agent-context-governance-principles) develops the overall model; [Practice](/en/articles/agent-context-governance-actions) explains implementation.
 
 Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf/fundlix). If the series helps your work, a Star is welcome. The repository documents the actual scope of its public implementation.
+
+---
+
+[Agent architecture](/en/panorama) 05/12 · [← Choice](/en/articles/agent-tool-choice-and-control) · [Effects →](/en/articles/019-agent-answer-publication)

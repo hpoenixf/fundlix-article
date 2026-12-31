@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="488" viewBox="0 0 840 488" role="img" aria-labelledby="title desc">
+<title id="title">同一条记录，两种先后顺序</title><desc id="desc">同一条待决定的投递记录，静音与发送资格只有一方能先写入。取得资格还不能证明已送达。</desc>
+<rect width="840" height="488" rx="22" fill="#f4f7fb"/>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<text x="38" y="53" fill="#102d46" font-size="32" text-anchor="start" font-weight="700">同一条记录，两种先后顺序</text>
+<text x="39" y="93" fill="#485f72" font-size="22" text-anchor="start" font-weight="400">订阅、期次、渠道相同。只有“待决定”时，写入才会成功。</text>
+<rect x="26" y="123" width="788" height="155" rx="12" fill="#ffffff"/>
+<rect x="45" y="145" width="155" height="60" rx="12" fill="#e9eff6"/>
+<text x="122" y="184" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">待决定</text>
+<path d="M212 175L248 175" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M238 167l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<path d="M503 175L539 175" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M529 167l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<rect x="263" y="145" width="227" height="60" rx="12" fill="#daefe6"/>
+<text x="376" y="184" fill="#006955" font-size="24" text-anchor="middle" font-weight="700">静音先写入</text>
+<text x="673" y="184" fill="#485f72" font-size="23" text-anchor="middle" font-weight="500">发送申请被拒</text>
+<text x="53" y="250" fill="#006955" font-size="23" text-anchor="start" font-weight="600">可以答复“本期已静音”。旧队列重试也发不出去。</text>
+<rect x="26" y="295" width="788" height="155" rx="12" fill="#ffffff"/>
+<rect x="45" y="317" width="155" height="60" rx="12" fill="#e9eff6"/>
+<text x="122" y="356" fill="#102d46" font-size="24" text-anchor="middle" font-weight="600">待决定</text>
+<path d="M212 347L248 347" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M238 339l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<path d="M503 347L539 347" stroke="#485f72" stroke-width="3" stroke-dasharray="none"/>
+<path d="M529 339l10 8-10 8" fill="none" stroke="#485f72" stroke-width="3"/>
+<rect x="263" y="317" width="227" height="60" rx="12" fill="#fae8da"/>
+<text x="376" y="356" fill="#a4431d" font-size="24" text-anchor="middle" font-weight="700">先取得发送资格</text>
+<text x="673" y="356" fill="#485f72" font-size="23" text-anchor="middle" font-weight="500">静音申请被拒</text>
+<text x="53" y="422" fill="#a4431d" font-size="23" text-anchor="start" font-weight="600">已经过了取消截止点。消息是否送达，还要查渠道回执。</text>
+</g>
+</svg>
