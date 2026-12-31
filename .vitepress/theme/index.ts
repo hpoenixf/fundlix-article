@@ -13,7 +13,7 @@ import OpenEtfTopic from './OpenEtfTopic.vue'
 import OpenEtfTopicEntry from './OpenEtfTopicEntry.vue'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
-import type { Theme } from 'vitepress'
+import { withBase, type Theme } from 'vitepress'
 import ChapterCatalog from './ChapterCatalog.vue'
 import FlagshipEntry from './FlagshipEntry.vue'
 import ContinueReading from './ContinueReading.vue'
@@ -49,7 +49,23 @@ export default {
     'doc-footer-before': () => [h(ArticleStar), h(WeChatFollow, { articleOnly: true })],
     'layout-bottom': () => [h(ReadingTracker), h(SiteAnalytics), h(DiagramZoom)]
   }) }),
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
+    // VitePress intercepts all same-origin HTML links, even outside its mount.
+    // On the independent domain /article/ and the product site share an origin.
+    // A route that belongs to the other app must load a real document, not a
+    // VitePress page module. Preserve the destination query and fragment.
+    if (typeof window !== 'undefined') {
+      const mount = withBase('/')
+      const previous = router.onBeforeRouteChange
+      router.onBeforeRouteChange = async (href) => {
+        const destination = new URL(href, window.location.href)
+        if (destination.origin === window.location.origin && destination.pathname !== mount.replace(/\/$/, '') && !destination.pathname.startsWith(mount)) {
+          window.location.assign(destination.href)
+          return false
+        }
+        return previous?.(href)
+      }
+    }
     app.component('GettingStartedTopic', GettingStartedTopic)
     app.component('ArchitectureGallery', ArchitectureGallery)
     app.component('ArticleReadingBrief', ArticleReadingBrief)

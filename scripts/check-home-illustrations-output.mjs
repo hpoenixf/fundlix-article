@@ -125,6 +125,45 @@ try {
     results.push({ id, images: 5, overflow: false, recommended: links.length, tabs: 'six curated links visible, secondary directories expandable; all six tabs clicked; Home/End/ArrowRight focus and selection passed' })
     await page.close()
   }
+  // Reproduce the mounted-domain topology. The browser must actually click
+  // product links from the hydrated article app, not merely inspect hrefs or
+  // navigate to the product URL independently. All responses here are local
+  // built article files or a small, explicitly separate product document.
+  if (ARTICLE_BASE === '/article/') {
+    const page = await browser.newPage()
+    await page.setRequestInterception(true)
+    page.on('request', async request => {
+      const url = new URL(request.url())
+      if (url.origin !== 'https://fundlix.net') return request.abort()
+      if (['/learn/', '/zh-CN/learn/'].includes(url.pathname)) {
+        return request.respond({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Independent product fixture</title><main id="product-document"><section id="finance">Finance</section><section id="wealth-life">Wealth</section><section id="financial-records">Records</section></main>' })
+      }
+      if (!url.pathname.startsWith(ARTICLE_BASE)) return request.respond({ status: 404, body: 'Not found' })
+      const relative = decodeURIComponent(url.pathname).slice(ARTICLE_BASE.length)
+      let file = resolve(root, relative.endsWith('/') || !relative ? relative + 'index.html' : relative)
+      if (!extname(file)) file += '.html'
+      if (!file.startsWith(root + '/') || !existsSync(file)) return request.respond({ status: 404, body: 'Not found' })
+      return request.respond({ status: 200, contentType: types[extname(file)] || 'application/octet-stream', body: readFileSync(file) })
+    })
+    for (const language of ['zh', 'en']) {
+      const home = 'https://fundlix.net/article/' + (language === 'en' ? 'en/' : '')
+      const product = 'https://fundlix.net/' + (language === 'en' ? '' : 'zh-CN/') + 'learn/'
+      for (const fragment of ['#finance','#wealth-life','#financial-records','']) {
+        await page.goto(home, { waitUntil: 'networkidle0' })
+        await page.waitForFunction(() => document.querySelector('#app')?.__vue_app__)
+        const selector = `.home-series .series-card a[href="${product}${fragment}"]`
+        await page.waitForSelector(selector)
+        const navigation = page.waitForNavigation({waitUntil:'domcontentloaded',timeout:15000})
+        await page.click(selector)
+        await navigation
+        await page.waitForSelector('#product-document')
+        assert.equal(page.url(), product + fragment, 'Product click preserves its own document and anchor')
+        if (fragment) assert.ok(await page.$(fragment))
+      }
+    }
+    await page.close()
+    console.log('Eight bilingual same-origin product links performed real document navigation')
+  }
   writeFileSync(output + '/results.json', JSON.stringify(results, null, 2))
   console.log(`Homepage illustrations: ${results.length} language/viewport/theme combinations passed`)
 } finally {

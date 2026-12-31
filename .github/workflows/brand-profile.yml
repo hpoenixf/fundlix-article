@@ -10,6 +10,8 @@ on:
       - static-mermaid.mjs
       - .vitepress/config.mts
       - .vitepress/theme/ArticleStar.vue
+      - .vitepress/theme/index.ts
+      - scripts/check-home-illustrations-output.mjs
       - scripts/publication-profile.test.mjs
       - scripts/publication-receipt.mjs
       - scripts/publication-receipt.test.mjs
