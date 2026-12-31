@@ -13,6 +13,10 @@ readingBrief:
     - "Estimating model or production success rates. The three offline experiments isolate search policy, detection errors and operation order."
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # Why Can Trying Harder Lead an Agent into a Dead End?
 
 **Control theory, part two** · [Part one asks which choices the model needs at the start](/en/articles/agent-tool-choice-and-control). What choices survive the first action?
@@ -219,7 +223,7 @@ The original trace began with a refresh. I’m more interested in the second bef
 
 ### Run it yourself
 
-Download the [standard-library script](/labs/control-memory/run.py) and [raw counts and traces](/labs/control-memory/results.json) into one directory. These commands use Python 3.12.16. No network or model is involved.
+Download the <a :href="withBase('/labs/control-memory/run.py')" download="run.py">standard-library script</a> and <a :href="withBase('/labs/control-memory/results.json')" download="results.json">raw counts and traces</a> into one directory. These commands use Python 3.12.16. No network or model is involved.
 
 ```bash
 python3 run.py > replay.json

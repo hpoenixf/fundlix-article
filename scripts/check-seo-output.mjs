@@ -349,6 +349,11 @@ for (const prefix of ['', 'en/']) {
   assert.ok(html.includes('hreflang="en"') && html.includes('hreflang="zh-CN"'),
     'Panorama localization alternates missing: ' + route)
   assert.ok(html.includes('CollectionPage'), 'Panorama page must declare collection semantics: ' + route)
+  const labPage = readFileSync(resolve(output, prefix + 'articles/agent-memory-and-control-order.html'), 'utf8')
+  for (const file of ['labs/control-memory/run.py', 'labs/control-memory/results.json']) {
+    assert.ok(labPage.includes('href="' + ARTICLE_BASE + file + '"'), 'Lab download missing: ' + prefix + file)
+    assert.deepEqual(readFileSync(resolve(output, file)), readFileSync(resolve('public', file)), file)
+  }
   for (const slug of panoramaIds) {
     assert.ok(html.includes('articles/' + slug), 'Panorama card missing canonical essay: ' + route + ':' + slug)
     const article = readFileSync(resolve(output, prefix + 'articles/' + slug + '.html'), 'utf8')

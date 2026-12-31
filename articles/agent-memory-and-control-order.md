@@ -13,6 +13,10 @@ readingBrief:
     - "三个离线实验分别检验搜索策略、漏看机制和行动顺序，不能用来估计真实模型或线上任务的成功率。"
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # 为什么 Agent 越努力，反而越可能走进死胡同？
 
 **控制论下篇** · [上篇讨论一开始要给模型哪些选择](/articles/agent-tool-choice-and-control)。这一次，我们看看做完第一步，还剩哪些选择。
@@ -219,7 +223,7 @@ readingBrief:
 
 ### 自己跑一遍
 
-下载[标准库脚本](/labs/control-memory/run.py)和[本次原始计数与逐步记录](/labs/control-memory/results.json)，放在同一目录。在 Python 3.12.16 下运行以下命令。脚本不联网，不调用模型。
+下载<a :href="withBase('/labs/control-memory/run.py')" download="run.py">标准库脚本</a>和<a :href="withBase('/labs/control-memory/results.json')" download="results.json">本次原始计数与逐步记录</a>，放在同一目录。在 Python 3.12.16 下运行以下命令。脚本不联网，不调用模型。
 
 ```bash
 python3 run.py > replay.json
