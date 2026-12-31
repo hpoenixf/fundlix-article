@@ -40,6 +40,7 @@ const expectations = [
     "slugs": [
       "017-prompt-to-answer-six-layer-panorama-v3",
       "025-agent-langfuse-from-trace-to-trustworthy-observability",
+      "agent-architecture-uncertainty-and-complexity",
       "agent-client-interaction-panorama",
       "agent-context-governance-actions",
       "agent-context-governance-principles",
@@ -53,8 +54,7 @@ const expectations = [
       "ai-citations-do-not-prove-reliability",
       "ai-coding-quality-panorama",
       "financial-agent-system-panorama",
-      "honest-agent-evaluation",
-      "one-report-nine-architecture-judgments"
+      "honest-agent-evaluation"
     ],
     "headings": [
       "# Panorama Series",
@@ -96,6 +96,7 @@ const expectations = [
     "slugs": [
       "017-prompt-to-answer-six-layer-panorama-v3",
       "025-agent-langfuse-from-trace-to-trustworthy-observability",
+      "agent-architecture-uncertainty-and-complexity",
       "agent-client-interaction-panorama",
       "agent-context-governance-actions",
       "agent-context-governance-principles",
@@ -109,8 +110,7 @@ const expectations = [
       "ai-citations-do-not-prove-reliability",
       "ai-coding-quality-panorama",
       "financial-agent-system-panorama",
-      "honest-agent-evaluation",
-      "one-report-nine-architecture-judgments"
+      "honest-agent-evaluation"
     ],
     "headings": [
       "# 全景系列",
