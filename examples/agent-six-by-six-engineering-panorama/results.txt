@@ -1,0 +1,9 @@
+Data [[null,"not-yet-disclosed","publication-after-cutoff","2028-03-01"],["1.2345","available",null,"2028-03-01"],["1.2345","available",null,"2028-03-01"],[null,"not-yet-disclosed","publication-unknown",null],["1.3200","available",null,null],["2.4488","available",null,"2028-03-01"],["0","available",null,"2028-03-01"]]
+Cache {"order":["2028-03-01","2028-02-29"],"broken":["1.2345","1.2345"],"fixed":["1.2345",null]}
+Cache {"order":["2028-02-29","2028-03-01"],"broken":[null,null],"fixed":[null,"1.2345"]}
+Eval 二月二十九日当天已经公布 Execution: **completed** · Verdict: **blocked** · Points: 1/1 · Threshold: 1
+Eval 那天大家就知道了 Execution: **completed** · Verdict: **pass** · Points: 1/1 · Threshold: 1
+Eval 没有证据表明当天已经公布 Execution: **completed** · Verdict: **blocked** · Points: 1/1 · Threshold: 1
+Eval 三月一日才披露 Execution: **completed** · Verdict: **pass** · Points: 1/1 · Threshold: 1
+Suite reconcile-delivery-before-any-resend accept [["web","match"],["worker","different-revision"],["scheduler","not-observed"]]
+All checks passed.
