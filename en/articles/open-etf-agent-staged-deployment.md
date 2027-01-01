@@ -15,9 +15,11 @@ readingBrief:
 
 # Deploy Fundlix from Scratch: Run the Research Workspace on Your Own Server
 
-<LearningPathNav />
+Set a small deployment goal. From a browser on your laptop, give a second machine a research task. Let it finish, restart the service and find the original report.
 
-For a first agent deployment, I would not start with a domain name, accounts, and a paid model all at once. First send a question from your browser to the server, get a report, and open that report from History after restarting the service. That checks the installation, access path, interface, execution, and storage together. Connecting a real model can then be a change to one part of that working path.
+That tests two things separately. Can the program run on the server? Can you come back to the work from your laptop? Start with synthetic data and a tunnel. A public domain, accounts and a live model can wait.
+
+<LearningPathNav />
 
 This guide pins [Fundlix v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0). The steps are based on the public source and its [release verification notes](https://github.com/hpoenixf/open-etf-agent/blob/v0.41.0/docs/verification/v041-release-candidate.md); they have not been run on your server. Here, deployment means keeping a workbench running on your own server and reaching it remotely, not opening it to visitors.
 

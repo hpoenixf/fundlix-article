@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2027-01-01 · 新增 · [两条 CI 都跑了同一批测试，删一边之前先让它失败一次](articles/ci-test-ownership.md)
-- 2027-01-01 · 新增 · [合上电脑以后，谁去找那条没送到的发布通知？](articles/release-without-waiting-runner.md)
-- 2027-01-01 · 新增 · [首页能打开，为什么我还要让浏览器做六道题？](articles/static-site-browser-verification.md)
+- 2027-01-01 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
+- 2027-01-01 · 更新 · [专家、Subagent、Review、Judge：都是另一个模型，为什么不是同一回事？](articles/agent-expert-subagent-review-judge.md)
+- 2027-01-01 · 更新 · [十五分钟入门 Agent](articles/agent-in-15-minutes.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

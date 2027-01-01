@@ -17,14 +17,15 @@ readingBrief:
 
 # After the report: source checks, specialist work, and independent review
 
+“The usable fraction was 75%, and the rest was lost in transit.” A calculator can check the first half. The second needs shipping records. The correct number makes the rest surprisingly easy to believe.
+
+Give the reviewer one job. Mark the unsupported words and return the passage it actually read. Keep the original draft so you can decide whether to investigate or remove the inference. We’ll save the review separately.
+
+Now switch from this warm-up to two fictional service descriptions. Look for the condition that changes a price.
+
 <LearningPathNav />
 
 > **Fundlix v2.2.2 public module · Report Review:** Review prepares a request against an exact report revision and saves independent advisory findings and references. Invalid output is not accepted as a finding; the saved original is not republished. The fixed workshop below retains its version limits. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/review.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-review.test.mjs). These are source and test references, not a new run or production acceptance claim.
-
-
-Your agent has written its first report, and you can reopen it after closing the program. The natural next question is: **which statements in this report deserve another look?**
-
-Typing “check it more carefully” can help. But as reports grow, sources change, or someone else takes over, we need more precise answers. Which draft was checked? Which original passages were available? After a problem was identified, was the original report silently changed?
 
 [The first workshop](https://hpoenixf.com/fundlix-article/en/articles/open-etf-agent-research-project-workshop) brought in your own sources and retained a research project and report. This installment takes the next step: supplement the material with selected Web pages, use a specialist method for a bounded check, and independently review the saved report.
 
@@ -284,7 +285,6 @@ This version's independent review has real-model execution records. The complete
 The endpoint is not “the report is certified.” It is a fixed source set, an original report you can revisit, and review advice about that specific report. You now have a clearer basis for deciding whether to revise it.
 
 To distinguish the roles further, read the [Expert, Subagent, Review, and Judge responsibility map](agent-expert-subagent-review-judge.md). To carry research from today into tomorrow, read the [relationship between Task, Session, Run, Worker, and Schedule](agent-task-session-run-worker-schedule.md).
-
 
 <!-- introductory-series-links:start -->
 

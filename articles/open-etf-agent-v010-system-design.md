@@ -14,14 +14,15 @@ readingBrief:
 
 # Agent 深入：从一份报告到持续执行与专家协作
 
+请一位同事接手你的报告。你留下一句“我算过了，比例是 75%”，他还得回来问分子、分母和原表在哪儿。
+
+如果你只多留一样东西，留一段更长的解释，还是留一条能打开原表、看见计算输入的记录？把接手的人换成另一个进程，再换成一个专门核对出处的 Agent，看看这条记录能替他们省下什么。
+
 <LearningPathNav />
 
-前两篇已经解释了 AI 怎样决定 Loop 的下一步，以及十个模块各自负责什么。这一篇往前走一步：**资料经过多个工具、任务交给另一个进程、部分工作交给另一个助手时，怎样继续完成同一件事？**
-
-这也是 Fundlix 从 v0.10 演进到 v0.15 的一条阅读主线。原来的系统设计文章与新增专家协作内容在这里合为一篇，保留原链接；[v0.10 原稿](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)仍可按固定版本阅读。
+在 Fundlix 里，先从报告里的数字找回参与计算的那几行，再看任务换人时还要带走什么。要对照早期的设计，[v0.10 原稿](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)里有完整的计算示例。
 
 我们看三个具体问题：资料怎样变成报告，任务怎样持续执行，专家怎样参与主任务。它们对应独立示例，共享同一套执行基础。默认公开命令使用合成资料和脚本模拟的模型动作，实际执行工具、存储与进程交接。
-
 
 ## 六层能力图：深入篇新增的是交接契约
 
@@ -146,7 +147,6 @@ sequenceDiagram
 [独立回读记录](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/docs/verification/result-consumption-independent.safe.json)检查原报告与 CSV；网关编码检查只说明相应材料进入了请求，不替代真实模型的理解评估。
 
 </details>
-
 
 ### 让一个数字能从报告逆向走回原表
 

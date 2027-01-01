@@ -14,29 +14,13 @@ readingBrief:
 
 # 十五分钟入门 Agent
 
+明天要出差，你准备在高铁上把旧笔记导成 Markdown。新版免费支持这个格式，升级就能放心出门吗？
+
+先别急着装环境。你手里有两页产品说明，试着替同事回一句话。等会儿我们让程序读同样的两页，看看它能不能把你最容易漏掉的条件也带回来。
+
 <LearningPathNav />
 
-如果你写过接口、调过 API，或者用 JavaScript 做过自动化脚本，就能很快理解 Agent。
-
-**你可以把 Agent 想成一个会推进任务的助手：它理解目标，选择下一步，使用工具，再根据得到的信息继续工作。**
-
-下面用一个例子、三张图，再走一遍 Agent 循环，把这件事讲清楚。
-
 ![一眼看懂 Agent：用户提问、选择下一步、使用工具、整理结果](../visuals/agent-in-15-minutes/01-agent-at-a-glance-zh.svg)
-
-## 六层能力图：先看最小可运行主链
-
-这张图沿用全景篇的六层横带和能力纵列，但**只放入入门案例实际涉及的模块**。彩色实线卡片可以点击查看固定 v0.15 源码。这里的 L5 是 `report.md` 保存，L6 是命令行查看；它们**不表示**教学示例已经具备完整线上 Publication、Web 界面或所有全景能力。
-
-<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intro-zh.svg" label="入门六层能力图：最小 Agent Loop、工具与 CLI 报告" :source-links="true" :canvas-width="1720" :canvas-height="1110">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intro-zh.svg" role="img" aria-label="入门六层能力图：最小 Agent Loop、工具与 CLI 报告">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intro-zh.svg">打开 SVG 六层能力图</a>
-  </object>
-</div>
-</PanoramaViewer>
-
-**读图重点：** 用户发起 T1 → Context 准备材料 → Gateway/Runtime 循环 → Tool Host 读取 A/B → 保存并回读报告。默认模型动作由脚本模拟。
 
 ## 一个熟悉的任务：比较两份文档
 
@@ -58,7 +42,7 @@ readingBrief:
 
 > B 版在 CSV 之外新增了 Markdown 导出。两版免费导出都需要联网。
 
-这个例子很小，却已经包含了 Agent 的基本动作：理解要求、读取资料、整理信息、生成结果。
+**所以，出发前先把笔记导出来。** 升级解决了格式问题，没解决车上断网的问题。把回答最后一句遮住再读一遍，想想你会不会等上了车才打开电脑。
 
 ## Agent 里面，谁在做这些事？
 
@@ -111,6 +95,20 @@ Agent 则把一部分任务推进的选择交给 AI：**读哪份资料、调用
 
 步骤清楚、规则稳定的任务，用普通代码很直接；需要边读资料、边决定下一步的任务，就更能体现 Agent 的灵活性。
 
+## 六层能力图：先看最小可运行主链
+
+这张图沿用全景篇的六层横带和能力纵列，但**只放入入门案例实际涉及的模块**。彩色实线卡片可以点击查看固定 v0.15 源码。这里的 L5 是 `report.md` 保存，L6 是命令行查看；它们**不表示**教学示例已经具备完整线上 Publication、Web 界面或所有全景能力。
+
+<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intro-zh.svg" label="入门六层能力图：最小 Agent Loop、工具与 CLI 报告" :source-links="true" :canvas-width="1720" :canvas-height="1110">
+<div class="v3-owner-map-scroll">
+  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intro-zh.svg" role="img" aria-label="入门六层能力图：最小 Agent Loop、工具与 CLI 报告">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intro-zh.svg">打开 SVG 六层能力图</a>
+  </object>
+</div>
+</PanoramaViewer>
+
+**读图重点：** 用户发起 T1 → Context 准备材料 → Gateway/Runtime 循环 → Tool Host 读取 A/B → 保存并回读报告。默认模型动作由脚本模拟。
+
 ## 自己跑一次：五分钟体验
 
 上面的文档比较有可运行的开源示例。使用 [Fundlix v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2)，准备好 Node.js 26.8.1–26.x，然后在终端执行：
@@ -128,6 +126,12 @@ npm run demo -- --case T1
 
 这个版本的默认示例用**脚本模拟模型选择动作**，让你不用配置模型密钥也能体验完整的工具执行过程。以后接入真实模型时，仍然围绕同一套“选择下一步、使用工具、利用结果”的思路开发。
 
+换一位同事。他要把笔记导成 PDF，升级到 B 版免费套餐行不行？回到刚生成的报告，找出能拿来回复他的那一句。
+
+::: details 看看你找到的是哪句话
+报告写着 “PDF remains enterprise-only in both versions.” 两版都要企业套餐。只读到“新版增加 Markdown”时，还得去查套餐说明。现在你知道要让助手再读什么了。
+:::
+
 ## 下一站，先分清模型的输入从哪里来
 
 到这里，你已经有了一张入门地图：**用户给目标，AI 根据每轮结果决定下一步，Runtime 运行循环，工具执行动作。**
@@ -139,7 +143,6 @@ npm run demo -- --case T1
 现在你已经碰到了[六层职责地图](./017-prompt-to-answer-six-layer-panorama-v3.md)中的三个动作：**L1 收到任务、L3 决定下一步、L4 使用工具**。L4 指“工具与领域能力”：模型提出动作后，由工具真正读取资料、计算或保存，而不是靠一句回答宣告完成。进阶篇会补上“任务属于谁、资料如何进入上下文（L2）”，深入篇再回答“答案怎样被保存和真正交给用户（L5/L6）”。此处不必背编号，先记住这条任务链即可。
 
 [Fundlix 源码与示例](https://github.com/hpoenixf/fundlix) · [English version](/en/articles/agent-in-15-minutes) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
-
 
 <!-- introductory-series-links:start -->
 

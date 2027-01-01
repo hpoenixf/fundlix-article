@@ -18,11 +18,15 @@ readingBrief:
 
 # From a Question to a Visible Answer: The Six-Layer Agent Request Lifecycle
 
-> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/fundlix#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/017-prompt-to-answer-six-layer-panorama-v3.md).
+Return to the travel question from the first lesson. You can compare two guides. A colleague asks, “When the guide changes, tell me only what affects my trips.”
+
+Sketch a design before opening the diagram. Which edition did you last review? How would you notice an update? What makes a change relevant to travel? Where would you look if yesterday’s alert never arrived?
+
+**For each step, name the work it saves the reader.** Compare your sketch with the six stages below. Yours may need fewer.
 
 <LearningPathNav />
 
-**The six stages are useful because they separate handoffs—not because they force the model through a fixed pipeline.** Who requested the work, who chooses the next step, who performs an effect, and which result can the user actually read? The mechanism discussion follows an earlier design; the current public implementation is separately pinned in the map below. The stages are a reading map, not six processes, and participation across stages does not transfer authority over permissions, facts or effects.
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/fundlix#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/017-prompt-to-answer-six-layer-panorama-v3.md).
 
 ## 1. One user question, six processing concerns
 
@@ -346,7 +350,6 @@ Engineering navigation E01–E03 is not counted among these 47 production capabi
 **Two judgments run across all six stages:** [Model judgment must not replace recorded execution authority](/en/principles#principle-1), and [the user's actually delivered result is the measure of completion](/en/principles#principle-8). Generated text, committed answer content and what the client can read require separate checks; a stage cannot certify the whole task by succeeding locally.
 
 [Owner gallery](/en/gallery) · [GitHub engineering library](https://github.com/hpoenixf/fundlix-article)
-
 
 <!-- introductory-series-links:start -->
 

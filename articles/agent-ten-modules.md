@@ -14,30 +14,15 @@ readingBrief:
 
 # Agent 进阶：读懂 Fundlix 的十个核心模块
 
+如果明天只需要再比较两页指南，你会给程序加记忆、任务队列，还是再找一位 AI 专家？
+
+我的选择是先都不加。拿到一页，决定还缺哪一页，读完作答。这件事用前三个模块就能讲清。现在把要求改成“每周五替全组比较新版，保留上周的原件”。第一次需要把哪样东西留下来？
+
+带着这个问题挑着读。每遇到一个模块，试着把它拿掉，看同事的哪句话会变得难办。
+
 <LearningPathNav />
 
-上一篇已经走过一个 Agent Loop：**AI 根据当前信息选择动作，工具返回结果，AI 再决定下一步。**
-
-现在打开 Fundlix 的源码，你会看到更多名字：Gateway、Skill、MCP、Memory、Session、Child。它们为什么出现？怎样接回刚刚看懂的循环？
-
 我们以 [v0.15 固定版本](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2)为底座，按学习顺序分成十组能力。继续用同一个任务理解它们：比较 Atlas Notes A、B 两版指南，整理免费版导出的变化与共同条件。这是仓库里的合成教学资料。
-
-**先看前三项怎样工作，再看后面的能力怎样逐步接进来。** 十组能力是阅读源码的分组，可以在同一个程序里协作。
-
-
-## 六层能力图：进阶新增了哪些模块？
-
-相较入门图，**彩色卡片突出本篇新增的领域**：Skill 方法、MCP 工具连接、Result 来源、Memory、Session/Worker、专家 Child 与 Artifact。浅灰卡片是已经解释过的模型、Runtime、Tool Host 和入口。每个实线卡片都链接固定 v0.15 源文件。
-
-<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg" label="进阶六层能力图：十组核心模块及新增领域" :source-links="true" :canvas-width="2240" :canvas-height="1110">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg" role="img" aria-label="进阶六层能力图：十组核心模块及新增领域">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg">打开 SVG 六层能力图</a>
-  </object>
-</div>
-</PanoramaViewer>
-
-**范围边界：** 这是一张十组模块的阅读地图，并非一条任务的实际 Trace。文中 T1、`skill-mcp`、检索与专家协作是分别运行的示例；没有实现证据的领域不画。
 
 ## 先想一个需求：为什么三行 Agent Loop 还不够？
 
@@ -146,7 +131,6 @@ v0.15 的重点是串行来源核对专家。Main 把核对问题交给 Child；
 
 源码入口：[specialist-child.mjs](https://github.com/hpoenixf/open-etf-agent/blob/74bd5aa455ccaeb2994eb22aa744affde660bfa2/src/specialist-child.mjs)。下一篇会沿这条真实代码路径展开。
 
-
 ## 四、沿一份任务，看十个模块怎样接力
 
 把刚才的例子画成一张执行图。**这是用于解释职责的示意图，不是某次运行的逐条 Trace**；其中“是否需要专家”是可选分支，入门 T1 不会自动跑出所有模块。
@@ -224,6 +208,20 @@ flowchart TD
 </details>
 
 比如 Skill 可以教模型“先比较相同维度”，**它不是授权书**；MCP 可以让工具被发现，**它不是执行通行证**；Memory 可以提醒“优先表格”，**它不是 B 版指南的权威来源**。把这三组区别想明白，很多看似是 Prompt 的问题就有了工程解法。
+
+## 六层能力图：进阶新增了哪些模块？
+
+相较入门图，**彩色卡片突出本篇新增的领域**：Skill 方法、MCP 工具连接、Result 来源、Memory、Session/Worker、专家 Child 与 Artifact。浅灰卡片是已经解释过的模型、Runtime、Tool Host 和入口。每个实线卡片都链接固定 v0.15 源文件。
+
+<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg" label="进阶六层能力图：十组核心模块及新增领域" :source-links="true" :canvas-width="2240" :canvas-height="1110">
+<div class="v3-owner-map-scroll">
+  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg" role="img" aria-label="进阶六层能力图：十组核心模块及新增领域">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intermediate-zh.svg">打开 SVG 六层能力图</a>
+  </object>
+</div>
+</PanoramaViewer>
+
+**范围边界：** 这是一张十组模块的阅读地图，并非一条任务的实际 Trace。文中 T1、`skill-mcp`、检索与专家协作是分别运行的示例；没有实现证据的领域不画。
 
 ## 五、三个失败场景，比十个名词更值得记住
 

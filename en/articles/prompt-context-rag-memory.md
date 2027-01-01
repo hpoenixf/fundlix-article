@@ -15,13 +15,13 @@ readingBrief:
 
 # Prompt, Context, RAG and Memory — Where Does the Model Input Come From?
 
+A colleague asks what changed. Searching for `Markdown` finds version B. It supports Markdown. Can you put “new” in the release notes?
+
+**The page you need to prove a feature is new may never mention its name.**
+
+Try searching for the action both editions describe, `export`. We’ll reproduce the difference at the end. First, use the synthetic Atlas Notes guides to trace which passages actually reach the model.
+
 <LearningPathNav />
-
-You ask an assistant to compare two product guides. It produces an orderly table, but assigns an old restriction to the new edition. Adding “check carefully” changes little. Should you rewrite the prompt, connect a knowledge base or add memory?
-
-Each option changes a different part of the system. Looking inside one model request helps locate the problem.
-
-We will use the introduction's **synthetic Atlas Notes guides**. Free export in version A supports CSV. Version B adds Markdown. Both require an online connection for export. The task is to compare formats and shared restrictions. These are facts established by the teaching fixture.
 
 ## What reaches the model before one answer
 
@@ -182,19 +182,25 @@ git checkout v0.26.0
 npm ci --ignore-scripts --no-audit --no-fund
 npm run build
 npm run demo -- --case retrieve-reread --query "Markdown"
+npm run demo -- --case retrieve-reread --query "export"
+npm run demo -- --case retrieve-reread --query "offline editing"
 ```
 
-The CLI prints the run directory, which contains `report.md` and `run.jsonl`. Inspect the content and sources in the report, then follow the process events in the journal. `Markdown` matches only B, and the report preserves that coverage limitation. Change the query to `offline editing` and observe which pages and report evidence change.
+Open the three `report.md` files in the directories printed by the CLI. Keep the question fixed: **Did the free edition gain Markdown export?** Guess which run supports an answer before opening the results.
 
-The example scripts model choices while actually performing retrieval, reads and file saving. It demonstrates how materials travel through the research path. A real model's source selection and understanding require separate assessment. [Context implementation](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/context.mjs)
+::: details Compare the three reports
+| Query | Guides found | What the pages say |
+| --- | --- | --- |
+| Markdown | B only | B exports Markdown. We still need A. |
+| export | A and B | A lists CSV only. B lists CSV and Markdown. Both require a connection. |
+| offline editing | A and B | Both discuss editing downloaded notes. Neither excerpt answers the export question. |
+:::
 
-After running both queries, compare the outputs against the same question. Find which document versions appear in the report's evidence, which conditions remain in its prose and which queries and reads appear in the journal. The difference between `Markdown` and `offline editing` makes the path tangible. Queries affect candidates, reads acquire passages, and generation uses the current input.
+The second search succeeds because the older guide describes the same action without naming the new feature. The third search finds just as many versions and still misses the point. **Count relevant passages, not just documents.**
 
-A small diagnostic record can contain three questions. Were all comparison objects covered? Did the model-visible text preserve the important conditions? Did the conclusion extend beyond those conditions? Acquire B when it was missing, return to the relevant clauses when editions were mixed, and adjust presentation requirements when the issue is output order.
+Try a new question: how many more rows fit in a single free export? Find the limits on the export pages. A allows 120 and B allows 300, so the increase is 180 rows per export. Keep the unit when you write the answer.
 
-The same inspection works for contracts, product manuals and internal policies. Relevant conditions vary by task, but the path from question through materials and actual input to conclusion remains inspectable. Once the affected position is known, changing that part makes the result easier to explain than simultaneously replacing instructions, retrieval and memory.
-
-When an answer fails, inspect four things in sequence. Are the requirements specific? Is the necessary original text in this request? Did retrieval acquire applicable sources? Is the recalled memory still suitable? Locating the change makes the next adjustment clearer.
+The pinned demo scripts model choices, runs retrieval and rereads the actual synthetic pages. It tests source coverage, not a live model’s reasoning. Inspect `run.jsonl` to trace the calls. [Context implementation](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/context.mjs)
 
 Continue to [Ten Core Modules in Fundlix](./agent-ten-modules.md) to connect these input relationships to actual code.
 

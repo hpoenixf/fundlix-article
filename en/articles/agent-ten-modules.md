@@ -14,30 +14,15 @@ readingBrief:
 
 # Agent Intermediate: Ten Core Modules in Fundlix
 
+Tomorrow you need to compare two more pages. Would you add memory, a job queue or a second agent?
+
+I’d start with none of them. Read one page, decide what’s missing, fetch it and answer. The first three components explain that much. Now a colleague asks for a comparison every Friday and wants last week’s original kept intact. What would you save first?
+
+Try removing one component at a time. Which part of your colleague’s request gets harder?
+
 <LearningPathNav />
 
-The introduction followed an Agent Loop: **AI chooses an action from the current information, a tool returns a result, and AI decides what comes next.**
-
-Open the project and more names appear: Gateway, Skill, MCP, Memory, Session, Child. Why are they there, and how do they connect to that loop?
-
 Use the [fixed v0.15 version](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2) as our code base, grouped into ten areas for learning. Keep the same task: compare the two Atlas Notes guides and explain changes and shared conditions in free-edition exports. These are the repository's synthetic teaching documents.
-
-**Start with the first three parts, then see how the others join them.** These ten groups are a reading map; they can cooperate inside one program.
-
-
-## Six-layer capability map: what gets added here?
-
-Compared with the beginner map, **colored chips emphasize new domains in this article**: Skill methods, MCP connectivity, Result provenance, Memory, Session/Worker, specialist Child, and Artifacts. Muted chips are the model, Runtime, Tool Host, and entry path already introduced. Every solid chip links to a pinned v0.15 source file.
-
-<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg" label="Intermediate six-layer map: ten core modules and newly introduced domains" :source-links="true" :canvas-width="2240" :canvas-height="1110">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg" role="img" aria-label="Intermediate six-layer map: ten core modules and newly introduced domains">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg">Open the six-layer SVG map</a>
-  </object>
-</div>
-</PanoramaViewer>
-
-**Scope:** this is a reading map of ten module groups, not a trace of one execution. T1, `skill-mcp`, retrieval, and specialist examples run separately; unsupported domains are not drawn.
 
 ## Start with the problem: why is a three-line Agent Loop not enough?
 
@@ -146,7 +131,6 @@ The useful idea is **how two loops hand work back and forth**. The parent addres
 
 Code entry: [specialist-child.mjs](https://github.com/hpoenixf/open-etf-agent/blob/74bd5aa455ccaeb2994eb22aa744affde660bfa2/src/specialist-child.mjs). The next article follows this actual code path.
 
-
 ## 4. Follow one task through the ten capabilities
 
 Here is the document comparison as a responsibility flow. **It is an explanatory diagram, not a literal trace from one execution.** The specialist branch is optional; the introductory T1 example does not activate every module.
@@ -224,6 +208,20 @@ The model may propose actions and interpret evidence; code must enforce scope, a
 </details>
 
 A Skill may teach “compare equivalent dimensions first”; **it is not an access grant**. MCP makes tools discoverable; **it is not a permission slip**. Memory may carry “use a table first”; **it is not evidence for guide B**. Separating these concerns solves many problems that otherwise look like prompt tuning.
+
+## Six-layer capability map: what gets added here?
+
+Compared with the beginner map, **colored chips emphasize new domains in this article**: Skill methods, MCP connectivity, Result provenance, Memory, Session/Worker, specialist Child, and Artifacts. Muted chips are the model, Runtime, Tool Host, and entry path already introduced. Every solid chip links to a pinned v0.15 source file.
+
+<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg" label="Intermediate six-layer map: ten core modules and newly introduced domains" :source-links="true" :canvas-width="2240" :canvas-height="1110">
+<div class="v3-owner-map-scroll">
+  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg" role="img" aria-label="Intermediate six-layer map: ten core modules and newly introduced domains">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intermediate-en.svg">Open the six-layer SVG map</a>
+  </object>
+</div>
+</PanoramaViewer>
+
+**Scope:** this is a reading map of ten module groups, not a trace of one execution. T1, `skill-mcp`, retrieval, and specialist examples run separately; unsupported domains are not drawn.
 
 ## 5. Three failures teach more than ten names
 

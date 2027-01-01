@@ -16,13 +16,13 @@ readingBrief:
 
 # History, Context, Memory and Checkpoints — How Does an Agent Continue?
 
+Yesterday the assistant stopped after reading guide A. Today you say “continue.” If it asks where A is, you’ll probably wish it had a better memory.
+
+Now suppose it saved the report last night. You just want to see it. It remembers the whole assignment and eagerly starts again from A. You’ve saved no work at all.
+
+Write down what you want to open in each case. In one, it’s the unread guide B. In the other, it’s last night’s original. We’ll build both paths around the synthetic Atlas Notes guides.
+
 <LearningPathNav />
-
-Yesterday you asked an assistant to compare two product guides. It had finished reading A. Today you open the program and say “continue.” Should it reread A, start reading B or simply open yesterday's report?
-
-Those two words leave several possibilities. First establish what the user wants to continue and what the system actually retained. History, context, memory and checkpoints all involve the past, while answering different questions.
-
-We will keep the synthetic Atlas Notes comparison. The user asks for a comparison of export capabilities and explicitly requests a saved report. For teaching, divide the work into reading A, reading B, comparing and saving. A real Agent may choose another path as observations arrive.
 
 ## Four reasons to retain information
 

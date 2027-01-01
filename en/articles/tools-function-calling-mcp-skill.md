@@ -15,11 +15,11 @@ readingBrief:
 
 # Tools, Function Calling, MCP and Skills — How Does an Action Happen?
 
+You have a function that takes a document name and a page number. Ask the assistant for page one of the synthetic Atlas Notes A guide. It prints the perfect function name and arguments. Where is the page?
+
+Before editing the prompt, check whether the function ran. Wiring that call into the conversation gives the model access to material it could not see before. When a second program needs the same reader, we can decide whether MCP helps.
+
 <LearningPathNav />
-
-You want an assistant to read product guides. Searching for an approach produces four recurring terms: Tool, Function Calling, MCP and Skill. Each description can use document reading as its example. Where should you begin?
-
-Follow one action. The user asks for an Atlas Notes comparison, and the assistant needs the first page of version A. This is synthetic material from our public example. Establish what that action needs before assigning names to the parts.
 
 ## Start with an executable capability
 

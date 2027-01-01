@@ -17,18 +17,20 @@ readingBrief:
 
 # Agent Execution Identity Panorama: From a Conversation to Model Turns—What Actually Continues?
 
+One question, one answer, four model requests. Were three wasted?
+
+Draw three boxes. Choose sources, decide what to check after reading them, then write the answer. Suppose the second request fails before a complete response arrives and succeeds on retry. You now have three decisions and four send attempts.
+
+The reader finishes comparing two funds and asks for another comparison tomorrow morning. What should carry over and what deserves a fresh start?
+
 <LearningPathNav />
-
-You ask an agent to compare two funds. It researches the material and delivers a report. You ask for a deeper explanation of the fees, then request a one-page table. The window never changes. Is this one task, three runs, or many model calls?
-
-Now suppose the agent asks how long you plan to hold the investment and you reply, “Three years or longer.” Or a model request fails and is retried. Or the executing process restarts. Or you say, “Do it again tomorrow morning.” These all look like ways to continue, but the system is continuing different things.
-
-You do not need to memorize a list of class names first. Follow one piece of work downward: **which goal the user is advancing, which decision the model is making, which requests the program actually sends, and which results it must preserve.**
 
 This article uses fund comparison as a teaching example, not as an investment conclusion about particular products. Identifiers such as C1, R1, and M1 are illustrative labels, not a standard framework schema. Public implementation examples are pinned to Fundlix v0.28.0; general design choices are distinguished from that version's supported behavior.
 
 <!-- legacy-section-anchors -->
+
 <span id="_1-one-research-task-can-involve-more-than-one-run"></span>
+
 <span id="following-up-after-a-completed-answer-one-conversation-several-runs"></span>
 
 ## 1. Start with the chat: why can one conversation contain several Runs?
