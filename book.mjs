@@ -235,6 +235,7 @@ export const collections = [
           ["agent-differentiated-evolution-contracts", "Agent 架构如何做到该稳定的稳定，该变化的变化？"],
           ["agent-independent-evolution-panorama", "当模型、Agent 框架和服务都在变化，业务如何持续演进？"],
           ["agent-from-four-to-six-layers", "一份日报背后的六层：Agent 产品怎样独立演进？"],
+          ["agent-six-by-six-engineering-panorama", "昨天的报告，今天怎么变了？从一行净值看懂 Agent 工程全景"],
           ["agent-role-transition-across-six-layers", "前端程序员与后端开发转型做agent的区别在哪里？"],
           ["private-to-open-agent-rebuild-retrospective","从私有投研到开源：当我们把 Agent 产品重做一遍"],
           ["agent-failure-is-a-boundary-problem", "别把每个失败都算给模型"],
@@ -416,6 +417,7 @@ export const panoramaSeriesSlugs = Object.freeze([
   'agent-knowledge-retrieval-end-to-end',
   'agent-client-interaction-panorama',
   'agent-from-four-to-six-layers',
+  'agent-six-by-six-engineering-panorama',
   'private-to-open-agent-rebuild-retrospective'
 ]);
 
