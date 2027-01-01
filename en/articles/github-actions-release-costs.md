@@ -1,27 +1,100 @@
 ---
 title: "I Ran Out of GitHub Actions Minutes and Rethought the Release Pipeline"
-description: "A staging job turned green 96 seconds before the server picked it up. A real Fundlix deployment shows how to distinguish runner time, delivery time and what GitHub charges."
+description: "Installation took 18 seconds. Its observer ran for 786. Align the jobs to find the dependency, the delay after installation and the time you might actually save."
 date: 2026-12-22
 readingBrief:
   takeaways:
-    - "Checking live state and handing off under one deployment lock saves a round trip and avoids relying on stale observations."
-    - "Rounding happens per job. A separate collection job can cost more when the wait is short."
-    - "Measure runner occupancy, host execution and time from submission to notification separately."
+    - "Find the last prerequisite to finish and the next one in line."
+    - "Compute runner time, elapsed time and rounded job minutes separately."
+    - "Before handing off a wait, identify who can continue if a notification goes missing."
   appliesTo:
-    - "Small teams maintaining an open-source project, a private release process and their own server."
+    - "Small teams with public builds, a private release process and one server."
   notFor:
-    - "Estimating a monthly invoice from a single run or setting up a general-purpose self-hosted runner."
+    - "Projecting a monthly invoice from a single release or adopting a blanket test waiver."
 ---
 
 # I Ran Out of GitHub Actions Minutes and Rethought the Release Pipeline
 
-At 15:52:22 Beijing time, the GitHub job responsible for staging turned green. The server on Tencent Cloud claimed the request at 15:53:58.
+How long does it take someone without private repository access to download a Fundlix release, verify it, install it and run an example?
 
-For those 96 seconds, if someone had asked me whether the new version was running, all I could have said was that we had the request and the server had yet to pick it up.
+A clean Linux machine took **18 seconds** in the [public 2.3.2 installation run](https://github.com/hpoenixf/fundlix/actions/runs/53056402344/job/164290632830). The job waiting for that result took **13 minutes and 6 seconds**.
 
-I used to keep a machine on GitHub waiting for the answer. Then the private repository behind Fundlix exhausted its included Actions minutes. One of our independent installation checks never even got to start. At the time I set a hard cap of $2 a month on additional Actions spending and went looking for what those machines were doing.
+The waiting job’s name might have sent me straight to downloads, decompression and dependencies. Doubling installation speed could save at most nine seconds. Where did the other twelve minutes go?
 
-The first useful clue came from a staging job that had succeeded.
+The first time I ran out of Actions minutes in a private repository, one installation check never even got to start. Back then I looked for machines that could clock out early. This time I wanted to know which task could finish sooner and actually bring the release forward.
+
+## Put both repositories on one clock
+
+All times here are UTC on December 31, 2026. The links lead to the public jobs. The two observer timestamps come from my timing notes. Replace them with your own when repeating the exercise.
+
+| Time | What happened |
+| --- | --- |
+| 23:23:33 | The [full PostgreSQL suite](https://github.com/hpoenixf/fundlix/actions/runs/53054840483/job/164285739665) started |
+| 23:24:10 | The parallel [Memory suite](https://github.com/hpoenixf/fundlix/actions/runs/53054840483/job/164285739642) finished |
+| 23:24:13 | The observer waiting for publication and installation started |
+| 23:35:54 | The PostgreSQL suite finished |
+| 23:35:56 to 23:36:20 | [Publication](https://github.com/hpoenixf/fundlix/actions/runs/53054840483/job/164290461178) took 24 seconds |
+| 23:36:24 to 23:36:42 | Anonymous installation took 18 seconds |
+| 23:37:19 | The observer finished |
+
+Subtracting the first timestamp from the last would include 40 seconds of database tests before the observer started. Restrict the calculation to the observer’s 786 seconds.
+
+| Interval inside the observation | Seconds | What the timestamps establish |
+| --- | ---: | --- |
+| Through the end of PostgreSQL tests | 701 | The package had yet to ship |
+| End of tests to start of installation | 30 | Publication took 24 seconds, with gaps on either side |
+| Installation | 18 | This is the anonymous user path |
+| Installation end to observer exit | 37 | A public result existed. What was the observer doing? |
+
+The four intervals add up to 786 seconds. **For nearly nine tenths of that time, the release was still waiting for database tests.**
+
+The final 37 seconds can include discovery, retrieval, verification and shutdown. You cannot count all of it as polling. I would add one timestamp, the first moment the observer saw the successful receipt. That separates a result nobody has noticed from one already under review.
+
+## Which number could we save, 741, 701 or 704?
+
+PostgreSQL took 741 seconds and overlapped observation by 701. Look at the [release workflow at that revision](https://github.com/hpoenixf/fundlix/blob/9cbf2137308c24e94372832ccf6863f05dc2e1f2/.github/workflows/release.yml). Several checks run in parallel. If this same candidate already had an eligible full-suite result and we could reuse it, what would publication still have to wait for?
+
+Memory was the last of the remaining prerequisites. It ended at 23:24:10, **704 seconds** before PostgreSQL finished. Under that assumption, this is how much earlier the prerequisites could have been satisfied.
+
+The three-second difference between 701 and 704 is in the table. The observer started three seconds after Memory finished. One interval starts when observation begins. The other starts when every other prerequisite has cleared.
+
+Hold the observer start fixed and move the rest of the schedule forward without changing queueing, publication, installation, discovery or verification costs. Subtract 704 from 786 and you get **82 seconds**, or 2 rounded minutes instead of 14. That is a counterfactual. A queue, another runner or an earlier authorization still waiting to expire could change it.
+
+One change could let the waiting machine exit early. Another could bring the upstream result forward. Both touch the same 701 seconds. Adding their savings can claim more time than we waited.
+
+Here is the calculation in Python 3.11. All events fall within one UTC day. Keep full dates across midnight rather than comparing clock strings.
+
+```python
+from datetime import datetime
+
+def t(hms):
+    return datetime.fromisoformat("2026-12-31T" + hms + "+00:00")
+
+def seconds(a, b):
+    return int((t(b) - t(a)).total_seconds())
+
+watch = ("23:24:13", "23:37:19")
+pg = ("23:23:33", "23:35:54")
+memory_end = "23:24:10"
+install = ("23:36:24", "23:36:42")
+common = max(0, seconds(max(pg[0], watch[0]), min(pg[1], watch[1])))
+tail = seconds(install[1], watch[1])
+lead = seconds(memory_end, pg[1])
+estimate = seconds(*watch) - lead
+print("overlap, publication gap, install, tail", common,
+      seconds(pg[1], install[0]), seconds(*install), tail)
+print("observed seconds, estimate with scheduling fixed", seconds(*watch), estimate)
+```
+
+### Can this run actually be omitted?
+
+My first choice is reuse. Find a qualifying run for the same candidate in the original workflow. Check revision, inputs, provenance, attempt and required steps. A green result for a different candidate does not transfer automatically.
+
+A second option is an explicit decision to accept less evidence for this release. Report a waiver separately from a pass. The default remains reuse or execution. Even where policy lets the requester waive the full suite, existing failures and work in progress still need attention. Keep same-package database, migration, runtime health and rollback checks.
+
+“No SQL files changed” is a useful prompt for review. Move connection release from query completion to the end of an asynchronous task and no SQL file needs to change. Users still lose access to their reports when the pool fills up.
+
+See the [package verification decision table](./test-the-artifact-you-ship). An earlier staging run offered another option. Keep every check and combine two handoffs.
 
 ## Which part of those 284 seconds needed GitHub?
 
@@ -46,7 +119,7 @@ The change saved a round trip and removed a tricky decision about how long to tr
 
 ## An 11-second job and a 191-second wait for news
 
-On December 22, I took a real Fundlix 2.1.0 candidate through staging. These timestamps all belong to the same request, in Beijing time.
+On December 22, 2026, I took a real Fundlix 2.1.0 candidate through staging. These timestamps all belong to the same request, in Beijing time.
 
 | Time | Event | What I could establish |
 | --- | --- | --- |
@@ -115,13 +188,15 @@ The third row makes a good drill. Disconnect the reader while the executor conti
 
 ### Could the server wake the next job?
 
+Try a missing-message exercise. Let the host finish, drop every notification and close the requester’s laptop. [Who will check that ticket again](./release-without-waiting-runner)? If nobody does, all we have shortened is the machine’s shift.
+
 There is a useful comparison in the [anonymous installation after publication](https://github.com/hpoenixf/fundlix/actions/runs/50986352166). GitHub emits a [workflow_run event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) for the upstream run. It knows which workflow ended and its conclusion. The downstream job still checks the repository, event and successful outcome, then resolves the exact version from the upstream commit.
 
 An external host writing a result file does not generate that GitHub event. A narrowly authorized notification channel can wake a reader. An authorized operator can also initiate a single read, which is what happened here. A future notification need only identify the request worth checking. The reader would still obtain the score from its trusted source.
 
 If a report has to arrive within a minute, those 61 seconds deserve attention. If releases happen once a day and someone already needs to inspect the result, a single read may be enough. Put all three clocks on the table before deciding.
 
-The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. Continue with [From 8/10 to 10/10: Why One Release Keeps Both Scores](/en/articles/fundlix-eval-release-evidence-panorama#from-8-10-to-10-10-why-one-release-keeps-both-scores).
+Continue with [From 8/10 to 10/10: Why One Release Keeps Both Scores](/en/articles/fundlix-eval-release-evidence-panorama#from-8-10-to-10-10-why-one-release-keeps-both-scores).
 
 ---
 
@@ -151,7 +226,7 @@ I also found a tempting 760 seconds in v2.0.7. The private publication job ran f
 
 When I open a slow job now, I look for the last moment it had a decision to make. If everything after that is waiting for another machine to say “done,” I check whether that machine can leave a result someone else can verify.
 
-The most reassuring part of this run was the 96 seconds between 15:52:22 and 15:53:58. GitHub had finished and the server hadn't started. I could shut my laptop, and the next person opening the original issue would know which result to wait for and why to leave the Deploy button alone.
+Back to those 786 seconds. I would look first for a qualifying result on that candidate. Then I’d find out how much of the last 37 seconds went into discovering the installation receipt. I’d leave the machine that installed the package in 18 seconds alone.
 
 The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. The times above come from individual runs.
 

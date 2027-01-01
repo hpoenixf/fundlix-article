@@ -24,6 +24,21 @@ Suppose a logical snapshot was taken at 08:00, a new brief was saved at 08:10, t
 
 If the window after the last snapshot is acceptable, an off-host logical backup is a straightforward starting point to rehearse. If you need to recover closer to failure, consider [PostgreSQL base backups and WAL archiving](https://www.postgresql.org/docs/17/continuous-archiving.html) or the provider's point-in-time restore, and validate the actual retention window and restore time. A logical dump is not the base backup for WAL replay. In either design, every required attachment needs a readable version. Backing up the database more often does not automatically fix a gap in separate file storage.
 
+### Both packages are back. Is yesterday’s report back?
+
+Take the old disk out of the exercise. You can locate yesterday’s package A and today’s package B. Both checksums match. Report R was written at 07:50 and references version 3 of attachment F. Give the next operator four cards from the timeline above and ask what they can promise a user.
+
+| Available material | What it establishes | What remains open |
+| --- | --- | --- |
+| Two release packages with verified provenance and digests | Two candidate programs can be located | Whether either supports the restored schema |
+| The isolated 08:00 database copy contains R | The record and attachment reference exist | Whether the user can download F version 3 |
+| The attachment store only has version 4 under the same name | A newer object exists | Whether version 3 is available or version 4 can replace it |
+| A provider receipt at 08:20 | The provider accepted that request | Whether resending is safe or anyone read it |
+
+Now add just one thing, a protected copy of F version 3. Download it as the original authorized user, compare version, length and digest, and verify denial for an unauthorized account. Only then can a row in a table become a complete report with its original access rules. The 08:10 report remains missing and the 08:20 delivery still needs reconciliation. Recovering one report cannot move the recovery point of the whole system forward.
+
+To choose A or B, compare the backup’s migration history with the schemas each package supports. [Release records](./test-the-artifact-you-ship) locate programs. Check independent data copies, decryption material and unfinished work separately. If the old machine is merely unreachable, establish that its worker stopped or lost its lease before resuming scheduling.
+
 ## Define scope and an isolated target
 
 Before backup, record database version, required extensions, roles, application artifact and migrations. Select three synthetic IDs: a committed report, an executed task and a delivered notification. Preserve their content digests and state rather than merely counting rows.

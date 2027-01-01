@@ -631,6 +631,36 @@ A cloud-console login failure with healthy external TLS and the same historical 
 
 Retain the exact timeout, refusal or key-authentication error and verify selected target, port and identity. On-host observations remain read-only: listener, container state, health/readiness, source/artifact identity. Git remote/branch authority differs from host access; normal host-key verification remains necessary. This is an isolated teaching case with no live host operations; the [fixed historical full text](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-app-connection-diagnostics.md) retains its complete diagnostic commands and error matrix. The point is what a two-point comparison excludes, not the name of the tool.
 
+### Why two 401s can require different fixes
+
+An application requires sign-in. A calculator under the same domain should be public, yet it also shows a login prompt. One colleague thinks the static route never loaded. Another thinks it loaded but the application got the request first.
+
+Here is a small routing model in Python. Assume the path already matches. The list gives the handler order and the second return value counts calls to the application. In this model a missing static file ends the request.
+
+```python
+def visit(order, files):
+    calls = 0
+    for handler in order:
+        if handler == "app":
+            calls += 1
+            return 401, calls
+        if handler == "static":
+            return (200 if "index.html" in files else 404), calls
+    raise ValueError("no handler")
+
+ready = {"index.html"}
+assert visit(["app"], ready) == (401, 1)
+assert visit(["app", "static"], ready) == (401, 1)
+assert visit(["static", "app"], set()) == (404, 0)
+assert visit(["static", "app"], ready) == (200, 0)
+```
+
+Put the files in the right place and the first two results still look identical. Even knowing that the application received the request leaves two questions. **Does the effective routing table include the static rule, and where does it appear?** A configuration file in Git cannot answer those questions on its own.
+
+First confirm the path should allow anonymous access. If so, use the existing authorized observations to compare the handling of that request with the loaded configuration. Check configuration loading for an absent rule and precedence for a rule that never wins. If the observations are missing, leave the cause unresolved. Keep admin sessions out of the test browser and leave site-wide authentication intact.
+
+The model omits rewrites and fallthrough. With fallthrough enabled, an empty directory might also send a request to the application. Even after a 200 you still need to [exercise what the browser received](./static-site-browser-verification).
+
 ### When is another attempt safe?
 
 | Known state | Next step |
