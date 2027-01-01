@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2027-01-01 · New · [I Built a Shared Memory Plugin for Codex, OpenCode, and DeepSeek](en/articles/pass-shared-memory-three-hosts.md)
 - 2027-01-01 · Updated · [The Two Challenges of Agent Architecture: Uncertainty and Complexity](en/articles/agent-architecture-uncertainty-and-complexity.md)
 - 2027-01-01 · Updated · [Why Give an Agent More Tools and Fewer Decisions?](en/articles/agent-tool-choice-and-control.md)
-- 2026-12-31 · Updated · [Long-Horizon Research Panorama: Continuing Across Context, Interruptions and Time](en/articles/agent-long-horizon-research-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
