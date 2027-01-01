@@ -226,6 +226,7 @@ export const collections = [
           ["agent-before-reasoning", "Agent 开始思考之前，我们应该先做什么？"],
           ["financial-agent-trustworthy-evidence-chain", "金融 Agent 的可信证据链"],
           ["pass-financial-import-record-identity", "同一份账单，两次导入，为什么不能直接按文件哈希去重？"],
+          ["pass-shared-memory-three-hosts", "我给 Codex、OpenCode 和 DeepSeek 做了一个共享记忆插件"],
           ["dsh-pass-getting-started", "给 DeepSeek Harness 一个由你管理的记忆库：认识 Fundlix DSH Pass"],
           ["dsh-pass-architecture", "DSH Pass 技术栈与架构：怎样让 Agent 只使用用户愿意分享的记忆？"],
           ["agent-thinking-fast-slow-research-needs", "为什么 AI Agent 也需要《思考，快与慢》？"],
