@@ -14,13 +14,17 @@ readingBrief:
 
 # Expert, Subagent, Review, Judge: If They All Use Another Model, Why Are They Different?
 
+One table says 64 units in and 48 usable. I’d start with division. Sending the table to three agents still won’t explain the missing 16 units.
+
+Now a maintenance log and a scrap list arrive. One is organized by machine, the other by batch. Someone needs to read each and check whether the entries describe the same goods. There’s a concrete reason to consider dividing the work.
+
+**Before adding an agent, name the new information you expect it to bring back.** Try that test on a report review.
+
+Try three designs on the same documents. Give a fixed workflow two known columns to join. Give a single agent a batch ID hidden in a note. Give two readers separate logs and ask each for the batch ID, original line and date. Have the coordinator reconcile conflicting IDs. If there is no common ID, leave the cause open.
+
+For a fair comparison, run **each design on all three cases**. Fix the model, permissions, source set and total budget. Record whether the answer identified the right batch, cited both lines and withheld the unsupported cause. Count elapsed time and total requests, including failed attempts. These are proposed tests. Which design wins is still open.
+
 <LearningPathNav />
-
-After writing a fund research report, we want “another model” to look it over. Should we call it an expert, a subagent, a reviewer, or a judge?
-
-All four names can sound like one more request. But designing around model count quickly leaves practical questions unanswered: What information should this call receive? May it edit the report? Is its opinion a score? If it fails, should the original report remain visible?
-
-**A model is an execution mechanism. A role is defined by its task, inputs, outputs, and decision-making authority.** One model can perform different roles, while different models can repeat the same work. Clarifying the role is how we decide whether another call is worthwhile.
 
 ## 1. Four Terms Answer Four Different Questions
 

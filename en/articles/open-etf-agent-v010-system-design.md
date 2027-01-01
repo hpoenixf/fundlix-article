@@ -14,14 +14,15 @@ readingBrief:
 
 # Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration
 
+Hand a colleague a half-written report with a note saying “I got 75%.” They still have to ask for the numerator, the denominator and the original table.
+
+You can leave one more thing. Would you choose a longer explanation or a record that opens the table and shows the inputs? Now hand the work to a different process, then a source-checking agent. See what each can reuse.
+
 <LearningPathNav />
 
-The first two articles explained how AI chooses the next step in a loop and what ten modules do. Now take another step: **How does the same work continue when information passes through several tools, another process takes over execution, or another assistant handles part of the task?**
-
-This is one reading path through Fundlix from v0.10 to v0.15. The original system-design article and the new specialist walkthrough are combined here at the original URL. The [original v0.10 edition](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/en/articles/open-etf-agent-v010-system-design.md) remains available as a fixed snapshot.
+Start with a number in a Fundlix report, trace it to the rows used in the calculation, then see what else has to travel with the task. The [original v0.10 edition](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/en/articles/open-etf-agent-v010-system-design.md) remains available as a fixed snapshot.
 
 We will examine three questions: how information becomes a report, how execution continues, and how a specialist contributes. These are independent examples sharing the same execution foundation. Default public commands use synthetic material and scripted model actions while executing actual tools, storage, and process handoffs.
-
 
 ## Six-layer capability map: deeper handoff contracts
 
@@ -146,7 +147,6 @@ The selection must cover both operands. Reading only the first two rows does not
 The [independent-readback record](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/docs/verification/result-consumption-independent.safe.json) checks original report and CSV output. Gateway-encoding checks establish that material entered a request, not that a live model understood it correctly.
 
 </details>
-
 
 ### Trace one reported number backward to the source
 

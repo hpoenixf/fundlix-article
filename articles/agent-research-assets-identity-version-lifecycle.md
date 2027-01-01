@@ -14,11 +14,15 @@ readingBrief:
 
 # 一份研究报告，为什么需要先变成「资产」？
 
+试着在两个窗口里各放一张合成费率表。上周那张写着 0.30%，今天收到的修订版写着 0.25%。现在要同时回答两个问题。
+
+“今天按哪张表研究？”“上周为什么写了 0.30%？”
+
+把同一个文件覆盖掉，第一问省事，第二问就难了。我们要让助手在新任务中读到新版，点开旧报告时仍能带你回到上周那一行。
+
+<LearningPathNav />
+
 > **Fundlix v2.2.2 公开模块 · Research Materials：** 资料登记按逻辑 ID、版本、内容及 manifest 约束；替换与停用不改写旧任务绑定，同一旧修订的竞争只能有一个胜者。[固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/materials.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials.test.mjs)。这里读的是已发布源码和原测试，不是新一轮模型实测或生产验收。
-
-上星期，研究助手读了一张合成基金费率表，记录管理费为 0.30%。今天表格换成 0.25%。新的问题应使用哪个版本？旧报告是否还能解释上星期的结论？
-
-需要先分清一件事：**更新资料是为下一次研究选择新依据，并不是回头改写昨天已经冻结的事实。** 下面用同一个合成例说明公开模块的边界。
 
 跟学习路线读到这里？可以先[动手换一次费率表](#try-source-versions)，再回来看这套设计为什么要区分文件、资料和版本。
 
@@ -159,7 +163,5 @@ printf 'last-week: v1\nthis-week: v2\n'
 一份资料要在不同研究任务中可靠地使用，先要有可核对的来源、版本、修订和冻结身份。**先定义哪份资料有效，再决定本次研究用什么；旧报告的身份不会因为今天更新而消失。**
 
 接下来可读[从第一次提问到重新打开：用 Fundlix 做一次可回看的研究](open-etf-agent-verify-and-reopen-research.md)，把来源选择与实际答案、历史回读及交付连起来。
-
-<LearningPathNav />
 
 延伸阅读：[PDF 从文本到证据](024-agent-pdf-from-text-to-evidence.md) · [把自己的资料交给 Agent](open-etf-agent-research-project-workshop.md) · [研究结果如何按需进入模型上下文](tool-results-outside-model-context.md)。

@@ -17,14 +17,15 @@ readingBrief:
 
 # 报告写完以后：让 Agent 查证、协作，再独立复核
 
+报告里有一句“可用率 75%，其余都损失在运输途中”。前半句能拿计算器核对，后半句得找运输记录。两句话挤在一起，很容易让人顺着那个正确的数字把后面也信了。
+
+请复核助手只做一件事。圈出缺材料的那半句，附上它实际读到的原文。作者保留原稿，你再决定要补查还是删去推断。下面把这份复核意见单独保存。
+
+热身题做完，换两份虚构的服务说明。看看哪一个条件会改变报价。
+
 <LearningPathNav />
 
 > **Fundlix v2.2.2 公开模块 · Report Review：** Review 用精确报告版本准备独立请求、保存一次建议和原出处，失败结果不升级为 findings，不改写已保存原稿。下文旧版练习保留固定版本及验证边界。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/review.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-review.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
-
-
-你已经让 Agent 写出第一份报告，关掉程序后还能重新打开。接下来最自然的问题是：**这份报告里，哪些话值得再检查一次？**
-
-继续在聊天框里说“再仔细检查一下”当然有用。但当报告变长，资料更新，或者另一个人来接手，我们需要知道：它检查的是哪一稿？看到的是哪些原文？指出一个问题以后，原报告有没有被悄悄改掉？
 
 [第一篇练手](https://hpoenixf.com/fundlix-article/articles/open-etf-agent-research-project-workshop)完成了“自己的资料进来，研究项目和报告留下”。这一篇再往前走：用选定的网页补充资料，用专家方法做局部核查，最后把已保存的报告交给独立复核。
 
@@ -284,7 +285,6 @@ node src/etf-compare-cli.mjs \
 这一篇的终点并不是“报告已经被认证”。而是你手里有了固定的资料、可回查的原稿，以及针对这份原稿的复核意见。下一步要不要修改，依据终于清楚了。
 
 想进一步分清这些名字，读[专家、Subagent、Review、Judge 的职责地图](agent-expert-subagent-review-judge.md)。想让这项研究跨过今天与明天，再读[任务、会话、Run、Worker、Schedule 的关系](agent-task-session-run-worker-schedule.md)。
-
 
 <!-- introductory-series-links:start -->
 

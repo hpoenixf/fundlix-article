@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import CatalogArticleCards from './CatalogArticleCards.vue'
 import { data } from './article-tags.data'
@@ -8,8 +8,22 @@ import { primaryCatalogEntries } from './catalog-view.mjs'
 import { learningPathSlugs, introWorkshopSlugs, collections } from '../../book.mjs'
 import { englishCollections, englishArticlePath } from '../../book.en.mjs'
 
+// A local replay of the three v0.26.0 retrieve-reread fixtures, not a live search.
+const queries = [
+  { query: 'Markdown', zh: ['只找到 B 版', 'B 能导出 Markdown。想说“新增”，还得知道 A 原来支持什么。'], en: ['Only B matched', 'B supports Markdown. To call it new, find what A supported.'] },
+  { query: 'export', zh: ['找齐了两版的导出说明', 'A 免费版只列 CSV，B 免费版列出 CSV 和 Markdown。现在能写“新增”了。两版导出都需要联网。'], en: ['Both export pages', 'Free A lists only CSV. Free B lists CSV and Markdown. Now you can call Markdown new. Both require a connection.'] },
+  { query: 'offline editing', zh: ['也找到了两版，答得了吗？', '这两页只解释断网能否编辑。你找齐了版本，却没找到导出说明。试试搜两版都有的动作。'], en: ['Two versions, wrong pages', 'Both passages cover editing offline. Try searching for the action both editions support.'] }
+]
+const picked = ref<number | null>(null)
+const routes = [
+  [0, '01–03', '做出第一份报告', 'Build a first report'],
+  [3, '04–06', '让助手能读、能接着做', 'Read and resume'],
+  [6, '07–10', '拿自己的材料试一次分工', 'Delegate and review'],
+  [10, '11–15', '交给别人用，再设计下一版', 'Deliver and redesign']
+] as const
 const { lang } = useData()
 const english = computed(() => lang.value.startsWith('en'))
+const result = computed(() => picked.value === null ? null : queries[picked.value][english.value ? 'en' : 'zh'])
 const bySlug = computed(() => {
   return new Map(primaryCatalogEntries(english.value ? englishCollections : collections, {
     chronology: chronologyData.articles,
@@ -33,8 +47,8 @@ const exerciseDetails = {
   'prompt-context-rag-memory': {
     version: 'v0.26.0',
     command: 'npm run demo -- --case retrieve-reread --query "Markdown"',
-    zh: ['看一份看似对、但证据不够的报告', '只命中 B 时，报告应说明覆盖范围。把查询改成 offline editing，再比较命中的原页，不要把“没搜到 A”当成“A 不支持”。'],
-    en: ['Spot a gap in the evidence', 'When only B matches, the report should say so. Change the query to offline editing and compare the cited pages. No match for A does not mean A lacks support.'],
+    zh: ['看一份看似对、但证据不够的报告', '只命中 B 时，报告应说明覆盖范围。再搜 export 和 offline editing，比较命中的原页，不要把“没搜到 A”当成“A 不支持”。'],
+    en: ['Spot a gap in the evidence', 'When only B matches, the report should say so. Try export and offline editing. Compare the cited pages. No match for A does not mean A lacks support.'],
   },
   'agent-ten-modules': {
     version: 'v0.15.0',
@@ -79,7 +93,23 @@ const exercises = computed(() => entries.value.flatMap(entry => {
 <template>
   <section class="getting-started-topic" aria-labelledby="getting-started-title">
     <h1 id="getting-started-title">{{ english ? 'Getting started' : '新人入门' }}</h1>
-    <div class="intro-summary"><slot />
+    <div class="intro-summary"><slot /></div>
+    <section class="query-lab" aria-labelledby="query-title">
+      <h2 id="query-title">{{ english ? 'Did the new free edition add Markdown export?' : '免费版新增了 Markdown 导出吗？' }}</h2>
+      <p>{{ english ? 'Two editions of a manual. Pick a search term to see which pages you get.' : '手里有新旧两版说明书。你会先搜哪个词？点一下，看看能拿到哪几页。' }}</p>
+      <div class="query-options">
+        <button v-for="(item, index) in queries" :key="item.query" type="button" :aria-pressed="picked === index" @click="picked = index">{{ item.query }}</button>
+      </div>
+      <div aria-live="polite" class="query-answer">
+        <template v-if="result"><strong>{{ result[0] }}</strong><p>{{ result[1] }}</p></template>
+        <span v-else>{{ english ? 'Try all three. The question stays the same.' : '三个词都能试。问题不变，只换搜索词。' }}</span>
+      </div>
+      <small>{{ english ? 'Local replay of synthetic guides · ' : '合成指南的离线结果回放 · ' }}<a :href="withBase((english ? '/en' : '') + '/articles/' + learningPathSlugs[1])">{{ english ? 'Reproduce it in lesson 2 →' : '去第 2 篇复现实验 →' }}</a></small>
+    </section>
+    <nav class="outcomes" :aria-label="english ? 'Choose a project stage' : '按目标开始'">
+      <a v-for="stage in routes" :key="stage[0]" :href="withBase((english ? '/en' : '') + '/articles/' + learningPathSlugs[stage[0]])"><small>{{ stage[1] }}</small>{{ english ? stage[3] : stage[2] }} →</a>
+    </nav>
+    <div class="intro-summary">
       <p><a :href="withBase(english ? '/en/glossary' : '/glossary')">{{ english ? 'Look up Agent engineering terms' : '查看 Agent 工程术语速查' }}</a>
         · <a :href="withBase('/public/downloads/agent-handbooks/README')">{{ english ? 'Engineering handbooks (Chinese PDFs)' : '下载 Agent 工程手册与辞典' }}</a></p>
     </div>
@@ -130,4 +160,17 @@ const exercises = computed(() => entries.value.flatMap(entry => {
 .intro-exercises li { margin: 10px 0; }
 .intro-exercises code { display: block; overflow-wrap: anywhere; margin: 4px 0; }
 .intro-exercises a { color: var(--vp-c-brand-1); }
+.query-lab { padding: clamp(16px, 3vw, 28px); margin: 20px 0; background: var(--vp-c-bg-soft); border-radius: 16px; line-height: 1.65; }
+.query-lab h2 { margin: 0; font-weight: 650; font-size: clamp(19px, 2.6vw, 24px); }
+.query-lab p { margin: 6px 0; }
+.query-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.query-options button { background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); padding: 8px 14px; border-radius: 8px; min-height: 44px; font: 14px var(--vp-font-family-mono); }
+.query-options button[aria-pressed="true"] { background: var(--vp-button-brand-bg); color: var(--vp-button-brand-text); }
+.query-options button:hover { border-color: var(--vp-c-brand-1); }
+.query-options button:focus-visible, .outcomes a:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+.query-answer { margin-bottom: 12px; padding-left: 14px; border-left: 3px solid var(--vp-c-brand-1); }
+.query-lab small, .outcomes small { font-size: 13px; color: var(--vp-c-text-2); }
+.query-lab a, .outcomes a { color: var(--vp-c-brand-1); }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.outcomes a { display: grid; align-content: start; gap: 4px; padding: 12px 0; border-top: 1px solid var(--vp-c-divider); }
 </style>

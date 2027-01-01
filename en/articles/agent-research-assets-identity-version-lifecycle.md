@@ -14,11 +14,15 @@ readingBrief:
 
 # Why a Research Report Must Become an Asset Before an Agent Can Reuse It
 
+Open two synthetic fee sheets side by side. Last week’s said 0.30%. Today’s revision says 0.25%. Now answer two questions.
+
+“Which sheet should we use today?” and “Why did last week’s report say 0.30%?”
+
+Overwriting a file makes the first question easy and the second hard. We’ll let new work use the revision while last week’s report still opens the exact line it cited.
+
+<LearningPathNav />
+
 > **Fundlix v2.2.2 public module · Research Materials:** logical IDs, versions, content and manifests constrain the registry. Replacement and removal do not rewrite original task bindings; concurrent changes based on one old revision admit a single winner. [Pinned code](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/materials.mts) · [Corresponding tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials.test.mjs). This is a reading of released code and existing tests, not a fresh live-model or production acceptance run.
-
-Last week, a research assistant read a synthetic fee sheet stating 0.30%. Today a replacement says 0.25%. Which version should a new question use, and can the earlier report still explain its original conclusion?
-
-Updating material selects a new basis for subsequent research; it does not rewrite yesterday's frozen facts. Follow that single synthetic example through the public module.
 
 Following the reading path? [Try changing a fee sheet first](#try-source-versions), then return to the distinction between a file, a material, and a version.
 
@@ -159,7 +163,5 @@ The [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/
 Reliable reuse across research tasks starts by identifying a source, its version, revision and frozen binding. Decide which material is valid before selecting it for a task; today's update does not erase the identity of yesterday's report.
 
 Continue with [From the First Question to Reopening: a Research Run with Fundlix](open-etf-agent-verify-and-reopen-research.md) to connect source selection to actual answers, historical readback and delivery.
-
-<LearningPathNav />
 
 Further reading: [PDF from text to evidence](024-agent-pdf-from-text-to-evidence.md) · [Bring your own documents to an Agent](open-etf-agent-research-project-workshop.md) · [Tool results outside the model context](tool-results-outside-model-context.md).

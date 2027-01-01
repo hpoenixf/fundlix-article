@@ -5,5 +5,5 @@ layout: page
 ---
 
 <GettingStartedTopic>
-  <p>Start with a runnable example, then explore tools, context, and research delivery. Read in order or jump to the question you are working on.</p>
+  <p>Keep the model. What can you teach your assistant to do? Start with a search you can try here, then build a report you can reopen and share.</p>
 </GettingStartedTopic>

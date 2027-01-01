@@ -4,120 +4,120 @@ import { learningPathSlugs } from '../../book.mjs'
 const presentation = {
   "agent-research-assets-identity-version-lifecycle": {
     "zh": {
-      "label": "资料换版实作",
+      "label": "换资料，留旧稿",
       "title": "更新资料，保留旧依据",
       "description": "理解资料身份与版本，登记两份合成费率表并核对原任务依据。"
     },
     "en": {
-      "label": "Source version workshop",
+      "label": "Keep both versions",
       "title": "Update Sources Without Rewriting History",
       "description": "Distinguish material identity and version using two synthetic fee sheets and frozen task sources."
     }
   },
   "agent-task-session-run-worker-schedule": {
     "zh": {
-      "label": "任务与执行",
+      "label": "数清一次重试",
       "title": "任务、会话、Run、Worker、Schedule",
       "description": "分清继续目标、恢复执行与安排下一次机会。"
     },
     "en": {
-      "label": "Tasks and execution",
+      "label": "Count a retry",
       "title": "Task, Session, Run, Worker and Schedule",
       "description": "Distinguish continuing a goal, resuming execution and scheduling the next opportunity."
     }
   },
   "agent-expert-subagent-review-judge": {
     "zh": {
-      "label": "分工与审阅",
+      "label": "决定要不要分工",
       "title": "专家、Subagent、Review、Judge",
       "description": "分清谁来研究、如何分工，以及谁来检查结果。"
     },
     "en": {
-      "label": "Delegation and review",
+      "label": "Decide when to delegate",
       "title": "Expert, Subagent, Review and Judge",
       "description": "Separate research roles, delegated execution and checks on the result."
     }
   },
   "open-etf-agent-report-review-workshop": {
     "zh": {
-      "label": "报告复核实作",
+      "label": "请人挑出错句",
       "title": "从保存报告到审阅与交付",
       "description": "沿练手项目检查报告、处理审阅结果并确认交付。"
     },
     "en": {
-      "label": "Report review workshop",
+      "label": "Find the weak claim",
       "title": "From a Saved Report to Review and Delivery",
       "description": "Inspect the workshop report, handle review outcomes and verify delivery."
     }
   },
   "agent-in-15-minutes": {
     "zh": {
-      "label": "入门",
+      "label": "做出第一份报告",
       "title": "十五分钟入门 Agent",
       "description": "先跑一个文档比较例子，理解最小 Agent 循环。"
     },
     "en": {
-      "label": "Introduction",
+      "label": "Make a report",
       "title": "Agents in 15 Minutes",
       "description": "Run a document comparison and understand the smallest Agent loop."
     }
   },
   "prompt-context-rag-memory": {
     "zh": {
-      "label": "输入与知识",
+      "label": "多找回一页",
       "title": "Prompt、Context、RAG、Memory",
       "description": "分清任务要求、当前材料、检索与长期积累。"
     },
     "en": {
-      "label": "Input and knowledge",
+      "label": "Find the missing page",
       "title": "Prompt, Context, RAG and Memory",
       "description": "Connect instructions, current inputs, retrieval and lasting preferences."
     }
   },
   "agent-ten-modules": {
     "zh": {
-      "label": "进阶",
+      "label": "挑出最小实现",
       "title": "读懂十个核心模块",
       "description": "沿实际代码认识工具、上下文、记忆和会话。"
     },
     "en": {
-      "label": "Intermediate",
+      "label": "Choose a minimal design",
       "title": "Ten Core Modules",
       "description": "Follow working code through tools, context, memory and sessions."
     }
   },
   "tools-function-calling-mcp-skill": {
     "zh": {
-      "label": "工具与方法",
+      "label": "教它读一页",
       "title": "Tool、Function Calling、MCP、Skill",
       "description": "沿一次文档读取，理解能力怎样被发现和调用。"
     },
     "en": {
-      "label": "Tools and methods",
+      "label": "Teach it to read",
       "title": "Tools, Function Calling, MCP and Skills",
       "description": "Follow one document read through discovery, calls and execution."
     }
   },
   "conversation-context-memory-checkpoints": {
     "zh": {
-      "label": "记忆与接续",
+      "label": "让明天接上今天",
       "title": "聊天记录、上下文、记忆、检查点",
       "description": "理解保存信息、记住偏好与继续执行的区别。"
     },
     "en": {
-      "label": "Memory and continuity",
+      "label": "Pick up tomorrow",
       "title": "History, Context, Memory and Checkpoints",
       "description": "Distinguish retained information, preferences and execution progress."
     }
   },
   "open-etf-agent-v010-system-design": {
     "zh": {
-      "label": "深入",
+      "label": "把半成品交出去",
       "title": "从一份报告到持续执行与专家协作",
       "description": "沿资料、执行与分工，深入系统设计和交接。"
     },
     "en": {
-      "label": "Deep dive",
+      "label": "Hand off the work",
       "title": "From One Report to Durable Execution and Specialists",
       "description": "Connect evidence, execution and specialist handoffs."
     }
@@ -135,16 +135,16 @@ const presentation = {
     }
   },
   "open-etf-agent-verify-and-reopen-research": {
-    "zh": { "label": "查证与回读", "title": "核对来源，再重开原回答", "description": "一轮研究从选择模式、辨认原文，到回读、追问、每日对照和账户隔离。" },
-    "en": { "label": "Evidence and readback", "title": "Check the Source, Then Reopen the Answer", "description": "Use one ETF question to choose a mode, check sources, recover an answer, compare days and keep accounts separate." }
+    "zh": { "label": "找回昨天的回答", "title": "核对来源，再重开原回答", "description": "一轮研究从选择模式、辨认原文，到回读、追问、每日对照和账户隔离。" },
+    "en": { "label": "Reopen the original", "title": "Check the Source, Then Reopen the Answer", "description": "Use one ETF question to choose a mode, check sources, recover an answer, compare days and keep accounts separate." }
   },
   "open-etf-agent-prove-delivery": {
-    "zh": { "label": "交付测评", "title": "证明报告真的交付了", "description": "离线重开同一份报告，再故意改坏一张回执，区分交付、观测和内容问题。" },
-    "en": { "label": "Delivery checks", "title": "Prove the Report Arrived", "description": "Reopen the same report offline, then invalidate a copied receipt to distinguish delivery, telemetry and content errors." }
+    "zh": { "label": "从收件人一端验收", "title": "证明报告真的交付了", "description": "离线重开同一份报告，再故意改坏一张回执，区分交付、观测和内容问题。" },
+    "en": { "label": "Check the reader’s side", "title": "Prove the Report Arrived", "description": "Reopen the same report offline, then invalidate a copied receipt to distinguish delivery, telemetry and content errors." }
   },
   "open-etf-agent-staged-deployment": {
-    "zh": { "label": "部署练习", "title": "把工作台部署到自己的服务器", "description": "固定版本，通过 SSH 访问，并在服务重启后读回报告。" },
-    "en": { "label": "Deployment workshop", "title": "Host the Workspace on Your Own Server", "description": "Run a pinned release behind SSH, then reopen the report after restarting the service." }
+    "zh": { "label": "把它带到服务器", "title": "把工作台部署到自己的服务器", "description": "固定版本，通过 SSH 访问，并在服务重启后读回报告。" },
+    "en": { "label": "Move to a server", "title": "Host the Workspace on Your Own Server", "description": "Run a pinned release behind SSH, then reopen the report after restarting the service." }
   },
   "017-prompt-to-answer-six-layer-panorama-v3": {
     "zh": {

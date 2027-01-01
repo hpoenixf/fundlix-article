@@ -12,11 +12,11 @@ readingBrief:
 ---
 # From First Question to Readback: Research You Can Reopen in Fundlix
 
+Ask why an ETF can trade at a premium or discount. Pick the one sentence you’d share with a friend, note its source and close the page.
+
+Can you get back to that sentence and its source without asking again? A fresh answer may sound better, but your friend wants to check the sentence you actually shared. Try the local route before moving to the online workspace.
+
 <LearningPathNav />
-
-You ask, “Why might an ETF trade at a premium or a discount?” After you get an answer, three questions matter. What passage did the agent actually read? Which parts are its own interpretation? If you refresh the page, will you see the same answer? Length tells you nothing about any of these, but they determine whether you can build on the work.
-
-This fixed-version walkthrough follows one path: ask, check the source, and recover the saved answer. Start another run only if the existing record cannot answer a new question. Then use the same distinction for daily comparisons and account isolation.
 
 ## Try it locally: refreshing does not rerun the research
 

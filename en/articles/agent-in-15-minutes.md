@@ -14,29 +14,13 @@ readingBrief:
 
 # Agents in 15 Minutes
 
+You plan to export your notes to Markdown on a train with no Wi-Fi. The new free edition supports Markdown. Is upgrading enough?
+
+Before installing anything, read two short pages and write a one-line reply to a colleague. Then run the same comparison locally. See whether the report catches the condition that could ruin the trip.
+
 <LearningPathNav />
 
-If you have built an API, called a backend service, or written a short JavaScript automation script, you already have a useful starting point for understanding agents.
-
-**Think of an agent as an assistant that keeps a task moving: it understands the goal, chooses a next step, uses tools, and continues with the information it receives.**
-
-Follow one example, three diagrams, and a walkthrough of the Agent Loop to see how that works.
-
 ![Agents at a glance: user request, next action, tools, useful result](../../visuals/en/agent-in-15-minutes/01-agent-at-a-glance-en.svg)
-
-## Six-layer capability map: the smallest runnable path
-
-This map uses the panorama's six horizontal stages and vertical capability groups, but **shows only modules used by the beginner example**. Select a colored solid chip to inspect the pinned v0.15 source. L5 means writing `report.md` and L6 means reopening it through the CLI; **neither implies** a complete online Publication system, a Web interface, or all panorama capabilities.
-
-<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intro-en.svg" label="Beginner six-layer map: minimal agent loop, tools, and CLI report" :source-links="true" :canvas-width="1720" :canvas-height="1110">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intro-en.svg" role="img" aria-label="Beginner six-layer map: minimal agent loop, tools, and CLI report">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intro-en.svg">Open the six-layer SVG map</a>
-  </object>
-</div>
-</PanoramaViewer>
-
-**Follow the path:** start T1 → project Context → Gateway/Runtime loop → Tool Host reads A/B → save and reopen the report. The default model actions are scripted.
 
 ## A familiar task: compare two documents
 
@@ -58,7 +42,7 @@ You would probably read guide A, then guide B, and summarize what changed and wh
 
 > Version B adds Markdown export alongside CSV. Both free editions require an internet connection to export.
 
-Even this small example includes the essential steps: understand the request, read information, organize it, and produce a result.
+**Export before boarding.** Upgrading changes the file format. It does nothing for the connection. Try deleting the last sentence of the answer and notice how it changes your travel plans.
 
 ## Who does what inside an agent?
 
@@ -111,6 +95,20 @@ Imagine a small change: guide B says, "See the appendix for export formats." The
 
 Ordinary code is straightforward when steps are clear and rules are stable. Agents are especially useful when reading new material helps determine what to do next.
 
+## Six-layer capability map: the smallest runnable path
+
+This map uses the panorama's six horizontal stages and vertical capability groups, but **shows only modules used by the beginner example**. Select a colored solid chip to inspect the pinned v0.15 source. L5 means writing `report.md` and L6 means reopening it through the CLI; **neither implies** a complete online Publication system, a Web interface, or all panorama capabilities.
+
+<PanoramaViewer src="/fundlix-article/visuals/learning-stage-maps/intro-en.svg" label="Beginner six-layer map: minimal agent loop, tools, and CLI report" :source-links="true" :canvas-width="1720" :canvas-height="1110">
+<div class="v3-owner-map-scroll">
+  <object class="v3-owner-map" type="image/svg+xml" data="/fundlix-article/visuals/learning-stage-maps/intro-en.svg" role="img" aria-label="Beginner six-layer map: minimal agent loop, tools, and CLI report">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/learning-stage-maps/intro-en.svg">Open the six-layer SVG map</a>
+  </object>
+</div>
+</PanoramaViewer>
+
+**Follow the path:** start T1 → project Context → Gateway/Runtime loop → Tool Host reads A/B → save and reopen the report. The default model actions are scripted.
+
 ## Try the example in five minutes
 
 The document comparison can be run locally using [Fundlix v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2). With Node.js 26.8.1–26.x installed, run:
@@ -128,6 +126,12 @@ The command reports the directory for the run. Open `report.md` inside that dire
 
 The default example uses a **scripted model-action sequence**, so no model API key is needed. You can explore the tool execution process locally. When you later connect a live model, the same idea of choosing steps, using tools, and consuming results remains central.
 
+Try a different request. A teammate needs a PDF. Can either free edition help? Find the sentence in the generated report before reading the answer.
+
+::: details Check your reply
+Both editions reserve PDF for enterprise users. An upgrade from free A to free B adds Markdown. It won’t deliver that PDF. If all you have is the line about Markdown, fetch the edition limits before answering.
+:::
+
 ## Next, trace where the model input comes from
 
 You now have a useful mental model: **the user sets a goal, AI chooses the next step from each result, the runtime drives the loop, and tools perform the actions.**
@@ -139,7 +143,6 @@ The later workshops put a saved report to work. When a source changes, can you s
 You have already met three movements of the [six-layer responsibility map](./017-prompt-to-answer-six-layer-panorama-v3.md): **L1 accepts the task, L3 decides the next action, and L4 uses tools**. L4 means “tools and domain capabilities”: tools actually read, calculate, or save after the model proposes an action; an answer alone cannot establish that it happened. Intermediate adds ownership and context (L2); Deep Dive follows how results are saved and actually delivered (L5/L6). You do not need to memorize the numbers yet—just keep following the task.
 
 [Fundlix source and examples](https://github.com/hpoenixf/fundlix) · [中文版](/articles/agent-in-15-minutes) · [Engineering notes on GitHub (stars welcome)](https://github.com/hpoenixf/fundlix-article)
-
 
 <!-- introductory-series-links:start -->
 
