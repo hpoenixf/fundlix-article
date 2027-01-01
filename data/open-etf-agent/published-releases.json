@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v2.3.2",
+    "commit": "9cbf2137308c24e94372832ccf6863f05dc2e1f2",
+    "publishedAt": "2026-12-31T23:36:18Z",
+    "title": "Household budget comparisons, research recovery and original-answer export checks",
+    "zh": "家庭预算比较、研究任务恢复与原答导出检查"
+  },
+  {
+    "tag": "v2.3.1",
+    "commit": "37792eaee2c703edcbebb2a32ea5e3652d8f2fcd",
+    "publishedAt": "2026-12-31T14:41:24Z",
+    "title": "Additional HTTPS sign-in domains per environment and host-only sessions",
+    "zh": "各环境独立添加 HTTPS 登录域名与主机独立会话"
+  },
+  {
     "tag": "v2.3.0",
     "commit": "e64886dffd607101b44da59d99fc56b2f84645ba",
     "publishedAt": "2026-12-28T13:39:35Z",
