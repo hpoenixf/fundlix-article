@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-01 · 新增 · [昨天的报告，今天怎么变了？从一行净值看懂 Agent 工程全景](articles/agent-six-by-six-engineering-panorama.md)
 - 2027-01-01 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
 - 2027-01-01 · 更新 · [专家、Subagent、Review、Judge：都是另一个模型，为什么不是同一回事？](articles/agent-expert-subagent-review-judge.md)
-- 2027-01-01 · 更新 · [十五分钟入门 Agent](articles/agent-in-15-minutes.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

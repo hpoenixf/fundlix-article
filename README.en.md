@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2027-01-01 · New · [Why Did Yesterday’s Report Change? Six Stages and Six Responsibilities in an Agent Product](en/articles/agent-six-by-six-engineering-panorama.md)
 - 2027-01-01 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
 - 2027-01-01 · Updated · [Expert, Subagent, Review, Judge: If They All Use Another Model, Why Are They Different?](en/articles/agent-expert-subagent-review-judge.md)
-- 2027-01-01 · Updated · [Agents in 15 Minutes](en/articles/agent-in-15-minutes.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
