@@ -1,12 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { validateOwnerLayout } from './check-panorama-owner-links.mjs'
 import { learningPathStages } from '../.vitepress/theme/learning-path-nav.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
+const lastWrite = path => statSync(new URL(path, root), { bigint: true }).mtimeNs
 const stages = {
   intro: { slug: 'agent-in-15-minutes', width: 1720, height: 1110, count: 10, source: ['src/gateway.mjs', 'src/runtime.mjs', 'src/tools.mjs'] },
   intermediate: { slug: 'agent-ten-modules', width: 2240, height: 1110, count: 16, source: ['src/skills.mjs', 'src/mcp.mjs', 'src/memory.mjs', 'src/child.mjs'] },
@@ -44,10 +45,12 @@ test('three six-layer maps have bilingual source parity and no unrelated Owner d
 test('the committed SVGs match their single deterministic generator', () => {
   const files = Object.keys(stages).flatMap(stage => ['zh', 'en'].map(lang => map(stage, lang)))
   const previous = files.map(read)
-  execFileSync(process.execPath, ['scripts/generate-learning-stage-maps.mjs'], {
+  const writes = files.map(lastWrite)
+  execFileSync(process.execPath, ['scripts/generate-learning-stage-maps.mjs', '--check'], {
     cwd: new URL('.', root), stdio: 'pipe'
   })
   assert.deepEqual(files.map(read), previous, 'regeneration must not modify committed diagrams')
+  assert.deepEqual(files.map(lastWrite), writes, 'qualification must never rewrite a published diagram')
 })
 
 test('compact viewer respects per-image dimensions without changing the full panorama defaults', () => {
@@ -125,6 +128,8 @@ test('workshop uses the same layer vocabulary and vertical order, with actions k
   }
   const files = ['zh', 'en'].flatMap(lang => ['', '-mobile'].map(suffix => `public/diagrams/open-workshop/six-layers-${lang}${suffix}.svg`))
   const before = files.map(read)
-  execFileSync(process.execPath, ['scripts/generate-workshop-layer-map.mjs'], { cwd: root, stdio: 'pipe' })
+  const writes = files.map(lastWrite)
+  execFileSync(process.execPath, ['scripts/generate-workshop-layer-map.mjs', '--check'], { cwd: root, stdio: 'pipe' })
   assert.deepEqual(files.map(read), before, 'workshop diagram edits must be made in the deterministic generator')
+  assert.deepEqual(files.map(lastWrite), writes, 'qualification must never rewrite a published diagram')
 })

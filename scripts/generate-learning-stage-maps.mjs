@@ -1,6 +1,6 @@
 // Deterministic six-layer learning maps for three bilingual article stages.
 // Source snapshot is fixed; each rendered chip links to an actual v0.15 source file.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { sixLayerNames } from './six-layer-names.mjs';
 const STAGES={
   "intro": {
@@ -993,8 +993,13 @@ function renderSvg(stage,lang){
  return out.join("");
 }
 const directory = new URL('../visuals/learning-stage-maps/',import.meta.url);
-mkdirSync(directory,{recursive:true});
+const check = process.argv.includes('--check');
+if (!check) mkdirSync(directory,{recursive:true});
 for (const stage of Object.keys(STAGES)) for (const lang of ['zh','en']) {
-  writeFileSync(new URL(stage+'-'+lang+'.svg',directory),renderSvg(stage,lang),'utf8');
+  const target = new URL(stage+'-'+lang+'.svg',directory);
+  const svg = renderSvg(stage,lang);
+  if (check) {
+    if (readFileSync(target,'utf8') !== svg) throw new Error('Stale generated diagram: '+target.pathname);
+  } else writeFileSync(target,svg,'utf8');
 }
-console.log('Generated six bilingual compact learning-stage SVGs');
+console.log((check ? 'Verified' : 'Generated') + ' six bilingual compact learning-stage SVGs');

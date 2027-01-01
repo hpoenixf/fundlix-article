@@ -1,6 +1,6 @@
 // The workshop uses the same architecture layer names and order as the other stages.
 // Exercises remain examples within a layer; they are not a second architecture.
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { sixLayerNames } from './six-layer-names.mjs'
 const examples = {
   zh: [
@@ -76,7 +76,12 @@ function render(language, mobile) {
   }
   return out.join('\n') + '\n</svg>\n'
 }
+const check = process.argv.includes('--check')
 for (const language of ['zh', 'en']) for (const mobile of [false, true]) {
-  writeFileSync(new URL(`../public/diagrams/open-workshop/six-layers-${language}${mobile ? '-mobile' : ''}.svg`, import.meta.url), render(language, mobile))
+  const target = new URL(`../public/diagrams/open-workshop/six-layers-${language}${mobile ? '-mobile' : ''}.svg`, import.meta.url)
+  const svg = render(language, mobile)
+  if (check) {
+    if (readFileSync(target, 'utf8') !== svg) throw new Error('Stale generated diagram: ' + target.pathname)
+  } else writeFileSync(target, svg)
 }
-console.log('Generated workshop maps with the canonical six-layer display vocabulary')
+console.log((check ? 'Verified' : 'Generated') + ' workshop maps with the canonical six-layer display vocabulary')
