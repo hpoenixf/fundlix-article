@@ -639,6 +639,36 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 
 常用先验检查是保留原超时/拒绝/公钥认证错误，仅核对最终目标、端口与身份；本机只读监听、容器状态、健康/就绪与源码制品身份。Git remote/分支授权不同于主机登录身份；SSH host key 必须正常核验。本例是隔离教学、没有操作真实主机，[固定旧全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-app-connection-diagnostics.md)保留完整命令与错误分流表。重点不在工具名，而在两点对照能排除什么原因。
 
+### 为什么两次 401 不能给出同一个修复方案
+
+假设应用要求登录，同一域名下另有一个允许匿名使用的静态计算器。上线后，访问计算器也提示登录。两位同事给出不同的判断。一个认为静态处理规则没有随配置一起加载，另一个认为规则已经在，只是应用先拿到了请求。
+
+先用 Python 做一个极小的路由模型。假设路径已经匹配，列表只表示处理顺序，第二个返回值统计应用收到了几次请求。这里静态处理器遇到缺件会直接结束请求。
+
+```python
+def visit(order, files):
+    calls = 0
+    for handler in order:
+        if handler == "app":
+            calls += 1
+            return 401, calls
+        if handler == "static":
+            return (200 if "index.html" in files else 404), calls
+    raise ValueError("no handler")
+
+ready = {"index.html"}
+assert visit(["app"], ready) == (401, 1)
+assert visit(["app", "static"], ready) == (401, 1)
+assert visit(["static", "app"], set()) == (404, 0)
+assert visit(["static", "app"], ready) == (200, 0)
+```
+
+把静态文件放到正确的位置，前两次仍会得到完全相同的结果。即使已经知道应用收到了请求，也需要再看**生效中的路由表里有没有这条规则，以及它排在哪里**。只看仓库中的配置文件无法回答这两个问题。
+
+在真实服务上，先确认这个路径本来就允许匿名访问。若是，在原有权限内比对同一次请求的处理记录和已加载配置。规则缺失时核对配置加载，顺序不对时核对匹配优先级。没有这份信息就把原因留作未确认，不给测试浏览器塞进管理员会话，也不放宽整站鉴权。
+
+这个模型有意省略了代理重写和静态文件缺失时的后续转发。若配置允许继续转发，空目录也可能落入应用。即使拿到 200，还得确认交付的文件能用，见[浏览器里的六题验收](./static-site-browser-verification)。
+
 ### 什么情况下可以再试一次
 
 | 已知事实 | 合理的下一步 |

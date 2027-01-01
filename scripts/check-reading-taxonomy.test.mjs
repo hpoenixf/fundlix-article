@@ -447,7 +447,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","release-without-waiting-runner","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))

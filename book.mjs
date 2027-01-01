@@ -258,6 +258,7 @@ export const collections = [
           ["ai-coding-quality-panorama", "AI Coding 质量全景：当代码大多由 AI 编写，怎样对整个项目负责？"],
           ["agent-engineering-suite", "验收记录全部通过，为什么交付的仍可能不是正确的软件？"],
           ["docs-code-tests-evolve-together", "测试比实现还多之后：怎样让文档、代码和测试一起向前"],
+          ["ci-test-ownership", "两条 CI 都跑了同一批测试，删一边之前先让它失败一次"],
           ["open-source-contribution-loop", "陌生人来提 PR 以后，开源项目才算真的开门了吗？"],
           ["agent-article-code-evidence-contract", "文章说能运行，代码真的支持吗？——技术文章与开源实现的证据契约"],
           ["agent-spec-driven-development-panorama", "Spec 驱动的 Agent 研发全景：从需求澄清到可信交付"],
@@ -274,6 +275,7 @@ export const collections = [
           ["honest-agent-evaluation", "Agent 测评全景：从测试绿灯到真实任务价值"],
           ["fundlix-eval-score-is-not-verdict", "这道题拿了满分，为什么还没通过？"],
           ["test-the-artifact-you-ship", "发版前测过的，是用户下载的那一份吗？"],
+          ["static-site-browser-verification", "首页能打开，为什么我还要让浏览器做六道题？"],
           ["cli-json-errors-beyond-stderr", "CLI 返回了 JSON，为什么自动化还是读不懂？"],
           ["fundlix-eval-release-evidence-panorama", "从十道真题到一次发版：Fundlix Eval 的证据链"],
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
@@ -324,6 +326,7 @@ export const collections = [
           ],
           ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
+          ["release-without-waiting-runner", "合上电脑以后，谁去找那条没送到的发布通知？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
           [
             "agent-app-postgres-cold-restore",

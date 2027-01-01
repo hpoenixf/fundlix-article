@@ -56,6 +56,23 @@ The [release record](https://github.com/hpoenixf/fundlix/releases/tag/v1.9.0) re
 
 The same release includes an [optional local rehearsal](https://github.com/hpoenixf/fundlix/pull/558) for exercising frozen cases with synthetic answers. It can reveal a mismatched case or rubric before anyone spends a model call. Running it twice does not produce two real answers. It is not an additional release gate. The companion [Eval discussion](https://hpoenixf.com/fundlix-article/en/articles/fundlix-eval-release-evidence-panorama) explains why a result must come back from its original run. The packaging question here is different: how do you keep that observation attached to the software on which it was made?
 
+## What should the report say when someone waives a test?
+
+Consider a separate example from the 1.9.0 case above. The team has checked the service archive digest. Should it run the full PostgreSQL runtime suite again? Four requests refer to the exact same package but have different evidence.
+
+| Record found | Report | Next action |
+| --- | --- | --- |
+| A qualifying result for the same candidate and inputs | Reused, with the original run | Verify required steps and scope |
+| No result, policy allows a waiver and the requester explicitly accepts it | Waived for this request, with scope and decision | Continue independent checks |
+| The original job is running | In progress | Wait for that job. An unfinished result is not absent |
+| The same candidate already failed | Failed | Investigate. A later waiver cannot erase the failure |
+
+Run the normal suite when neither reuse nor a waiver applies. Even an authorized waiver leaves same-package database checks, migrations, runtime health and rollback checks in place. If someone later asks whether the full suite ran on the second request, the answer is still no.
+
+Why not decide by filename? Move connection release from the end of a query to the end of an asynchronous task. Every SQL file can stay identical while connections sit occupied through minutes of external waits. An unchanged migration directory tells you only what that comparison covered. Review connection handling, transactions and concurrency too.
+
+Compare the [public workflow change](https://github.com/hpoenixf/fundlix/pull/1060). To see how much waiting the check accounts for, [line up timestamps from a single release](./github-actions-release-costs).
+
 ## Give the last check to someone without a checkout
 
 The offline demo already worked before the 1.9.0 help change. What a new user lacked was a route to find it. [The reproduction](https://github.com/hpoenixf/fundlix/pull/620) examined the help in an installed package. After the change, the check followed the route from top-level help to the available cases to the generated reports. A search for the right string in the source would only have proved that a maintainer could find it.
