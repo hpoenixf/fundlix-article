@@ -52,7 +52,7 @@ function explore(index: number) {
 </script>
 
 <template>
-  <nav class="engineering-atlas" :class="{ landing }" :aria-label="english ? 'Explore agent engineering' : '按问题阅读 Agent 工程'">
+  <nav class="engineering-atlas" :data-landing="landing || undefined" :aria-label="english ? 'Explore agent engineering' : '按问题阅读 Agent 工程'">
     <figure v-if="landing" class="atlas-figure">
       <div class="atlas-map">
         <img :src="map" width="1400" height="1800" :alt="english ? 'Agent engineering from delegation to evaluation' : 'Agent 工程全景图，从人的委托到检验与演进'" />
@@ -73,7 +73,7 @@ function explore(index: number) {
       </summary>
       <p class="atlas-note">{{ notes[i][english ? 1 : 0] }}</p>
       <ul>
-        <li class="atlas-practice">
+        <li class="atlas-overview">
           <a :href="route(slugs[0])"><strong>{{ english ? 'Overview' : '总论' }}</strong>{{ title(slugs[0]) }}</a>
         </li>
         <li class="atlas-practice">
@@ -90,17 +90,17 @@ function explore(index: number) {
 <style scoped>
 .engineering-atlas { margin: 24px 0 30px; border-block: 1px solid var(--vp-c-divider); }
 .engineering-atlas .atlas-entry { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-weight: 650; }
-.landing { display:grid; grid-template-columns: 44% 1fr; gap:20px; align-items:start; padding:16px 0; }
+[data-landing] { display:grid; grid-template-columns: 44% 1fr; gap:20px; align-items:start; padding:16px 0; }
 .atlas-figure { margin:0; text-align:center; font-size:14px; }
 .atlas-map { position:relative; margin-bottom:6px; }
 .atlas-map img { display:block; width:100%; height:auto; }
 .atlas-map button { position:absolute; left:5%; width:90%; border-radius:6px; cursor:pointer; }
 .atlas-map button:is(:hover,:focus-visible) { outline:2px solid var(--vp-c-brand-1); background:var(--vp-c-brand-soft); }
 .atlas-more { color:var(--vp-c-text-2); font-size:13px; padding-top:8px; }
-.engineering-atlas.landing summary strong { display:block; }
-.engineering-atlas.landing details { margin:0; padding:0; }
-.engineering-atlas.landing summary { font-size:14px; padding:12px 2px; }
-.landing .atlas-note, .landing ul { margin-left:0; padding-inline:12px; }
+.engineering-atlas[data-landing] summary strong { display:block; }
+.engineering-atlas[data-landing] details { margin:0; padding:0; }
+.engineering-atlas[data-landing] summary { font-size:14px; padding:12px 2px; }
+[data-landing] .atlas-note, [data-landing] ul { margin-left:0; padding-inline:12px; }
 .atlas-sections > * + details { border-top: 1px solid var(--vp-c-divider); }
 .engineering-atlas summary { display: grid; align-items: center; grid-template-columns: 2em 1fr 1em; gap: 9px; list-style: none; cursor: pointer; padding: 12px 5px; font-size: 15px; line-height: 1.55; }
 .engineering-atlas summary::-webkit-details-marker { display: none; }
@@ -111,12 +111,12 @@ function explore(index: number) {
 .engineering-atlas details[open] { background: var(--vp-c-bg-soft); }
 .engineering-atlas .atlas-note { margin: 0 20px 8px 44px; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.7; }
 .engineering-atlas ul { padding: 0 20px 14px 44px; margin: 0; list-style: none; }
-.atlas-practice strong { display: inline-block; margin-inline-end: .65em; font-size: .85em; color: var(--vp-c-text-2); }
+.atlas-overview strong, .atlas-practice strong { display: inline-block; margin-inline-end: .65em; font-size: .85em; color: var(--vp-c-text-2); }
 .engineering-atlas li { margin: 0; line-height: 1.55; }
 .engineering-atlas li a { display: block; padding: 8px 0; font-size: 15px; }
 .engineering-atlas :is(summary, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 @media(max-width: 680px) {
-  .landing { grid-template-columns:minmax(0,1fr); gap:0; }
+  [data-landing] { grid-template-columns:minmax(0,1fr); gap:0; }
   .atlas-figure { width:min(100%,320px); margin:auto; }
   .engineering-atlas .atlas-note { margin-left: 14px; }
   .engineering-atlas ul { padding-left: 14px; }
