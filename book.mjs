@@ -267,6 +267,7 @@ export const collections = [
         "desc": "从规范到真实执行证据，再到按需加载的长期工程历史。",
         "items": [
           ["ai-coding-quality-panorama", "AI Coding 质量全景：当代码大多由 AI 编写，怎样对整个项目负责？"],
+          ["vibe-coding-software-engineering", "Vibe Coding 时代，软件工程还有意义吗？"],
           ["agent-engineering-suite", "验收记录全部通过，为什么交付的仍可能不是正确的软件？"],
           ["docs-code-tests-evolve-together", "测试比实现还多之后：怎样让文档、代码和测试一起向前"],
           ["ci-test-ownership", "两条 CI 都跑了同一批测试，删一边之前先让它失败一次"],

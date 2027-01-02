@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-02 · 新增 · [Vibe Coding 时代，软件工程还有意义吗？](articles/vibe-coding-software-engineering.md)
 - 2027-01-02 · 新增 · [一次设计评审，怎样用上 Agent 架构的八条原则？](articles/agent-architecture-principles.md)
 - 2027-01-02 · 新增 · [一次改口，怎样传到 Agent 的每个环节？](articles/agent-capability-overview.md)
-- 2027-01-02 · 新增 · [Agent 控制论：看见偏差以后，还来得及改吗？](articles/agent-control-theory.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
