@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v2.4.0",
+    "commit": "6a835e947db57cf855c30d1558a39d297e27c0b9",
+    "publishedAt": "2027-01-02T08:09:25Z",
+    "title": "Statement due dates, purchasing power, drawdowns and historical record readback",
+    "zh": "账单到期日、购买力、回撤与历史记录回查"
+  },
+  {
     "tag": "v2.3.2",
     "commit": "9cbf2137308c24e94372832ccf6863f05dc2e1f2",
     "publishedAt": "2026-12-31T23:36:18Z",

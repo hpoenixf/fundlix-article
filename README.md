@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v2.4.0 · 账单到期日、购买力、回撤与历史记录回查](https://github.com/hpoenixf/fundlix/releases/tag/v2.4.0)
 - [v2.3.2 · 家庭预算比较、研究任务恢复与原答导出检查](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.2)
 - [v2.3.1 · 各环境独立添加 HTTPS 登录域名与主机独立会话](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.1)
-- [v2.3.0 · 家庭现金流与资金分配，定时研究支持编辑、归档和追溯历史版本](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.0)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/fundlix) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
