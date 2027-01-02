@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-02 · 更新 · [RAG 全链路：从文档入库到可引用回答](articles/agent-knowledge-retrieval-end-to-end.md)
+- 2027-01-02 · 更新 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
 - 2027-01-02 · 更新 · [Vibe Coding 时代，软件工程还有意义吗？](articles/vibe-coding-software-engineering.md)
-- 2027-01-02 · 更新 · [精确数字并不等于正确投资：数值核的单位、舍入与残差](articles/agent-numeric-kernel-exact-units-rounding.md)
-- 2027-01-02 · 新增 · [我勾了第一行，Agent 该建哪张卡？](articles/agent-meeting-approval.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
