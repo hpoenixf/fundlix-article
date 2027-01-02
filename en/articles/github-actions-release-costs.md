@@ -218,6 +218,30 @@ I now assign the work according to what each step needs.
 
 [GitHub's billing guide](https://docs.github.com/en/billing/concepts/product-billing/github-actions) distinguishes standard public runners, larger runners and private repository usage. Free execution still comes with [job duration and concurrency limits](https://docs.github.com/en/actions/reference/limits). Check which rules apply before moving the work.
 
+## How did an eleven-minute install watch turn into 25 billed minutes?
+
+In [v2.4.1](https://github.com/hpoenixf/fundlix/releases/tag/v2.4.1), I found another long job labeled “install.” This time I looked for the job waiting for it to finish. That runner had started 27 seconds earlier.
+
+| Same evening, UTC+8 | Start | End | Occupied | Rounded private minutes |
+| --- | --- | --- | ---: | ---: |
+| [Public PostgreSQL regression](https://github.com/hpoenixf/fundlix/actions/runs/53292796662) | 19:46:41 | 19:57:52 | 671 s | Excluded |
+| Watch for and verify the install receipt | 19:47:33 | 19:59:08 | 695 s | 12 |
+| Wait to take over the next step | 19:47:06 | 19:59:27 | 741 s | 13 |
+
+Draw the last two intervals. The shorter one fits entirely inside the longer one. From the first private runner starting to the last one exiting, 12 minutes and 21 seconds elapsed. Billing rounds each job up separately. At $0.006 per minute, those 12 + 13 minutes were worth about $0.15.
+
+The install watch overlapped the database regression for 619 seconds, or 89% of its duration. There was no published package to install yet. Once the release appeared at 19:58:24, the [anonymous install receipt](https://github.com/hpoenixf/fundlix/actions/runs/53294113329) took just 23 seconds to arrive. A faster installer would barely touch those first ten minutes.
+
+### A cost estimate we can test
+
+Including preparation, 124 private jobs added up to 207 rounded minutes. Applying the two runner rates in effect at the time gave an estimate of $0.982. The 67 handoff jobs accounted for $0.504. That figure includes $0.414 for 24 jobs that waited and reserved the next step.
+
+At per-second rates the same work would have cost about $0.686. The $0.296 rounding difference is already spread across the jobs. Adding it to the $0.504 would count some costs twice. These estimates exclude model calls and take no free minutes into account.
+
+Try changing the last row. Suppose the successor wakes only after its predecessor finishes and can verify the original receipt, recheck authorization and complete the handoff within one minute. That row drops from 13 minutes to one, saving $0.072. **The user might save zero seconds.** Queueing the new job could even make the wait longer.
+
+I would test two failures against retained records first. If the completion message disappears, can we recover the outcome from the original request? If it arrives twice, does the next step still run once? [Exercise notification failures offline](./release-without-waiting-runner), then measure both handoff delay and rounded minutes on the next ordinary release before claiming savings.
+
 ## How much of the two dollars did I save?
 
 Two dollars was the historical monthly ceiling for additional charges, not a claim about current pricing or account limits. Pricing the historical sample at the applicable overage rates gave roughly $2.93 before included minutes. Subtracting one number from the other tells me nothing about savings. In a month when I would have stayed within my allowance anyway, using four fewer minutes saves no cash at all.

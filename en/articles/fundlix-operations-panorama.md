@@ -69,6 +69,22 @@ In the earlier managed release path, **the host initiated the connection.** The 
 
 ![An operator sets the scope. Public CI builds and publishes, a managed entry verifies eligibility and the host decides whether it can act.](../../visuals/fundlix-operations-panorama/en-1.svg)
 
+### Which machine did I have to log in to?
+
+For [v2.4.1](https://github.com/hpoenixf/fundlix/releases/tag/v2.4.1), I asked for a release once. I never had to fill in a form on GitHub or open a shell on the server. The agent used existing GitHub access to prepare the candidate and change list, file the request and check its progress. A preinstalled executor on the staging host picked up the request, verified the package and checked the running services.
+
+When someone asked “Is it out yet?”, the answer changed three times that evening. All times are UTC+8.
+
+| Time | What we could confirm | What remained open |
+| --- | --- | --- |
+| 19:58:24 | [The release was public](https://github.com/hpoenixf/fundlix/actions/runs/53292796662) | Could a machine without repository access install it? |
+| 19:59:08 | We verified the original [anonymous install receipt](https://github.com/hpoenixf/fundlix/actions/runs/53294113329) | Was staging running that exact release? |
+| 20:12:20 | Staging accepted the package after 22 checks covering the web service and worker | Our authorization ended here. Production stayed untouched. |
+
+The last two rows were 13 minutes and 12 seconds apart. Imagine the chat still says “Installing.” Clicking Publish again would be risky. Check the public download, then follow the package digest to the install receipt and staging record. Read a verified result if one exists. Only perform a missing step if it never ran and authorization still holds. If work is in flight or the outcome is uncertain, keep tracking the original request.
+
+Even if every progress message goes missing, the next operator should be able to identify the last confirmed row. [The cost of keeping two runners online](./github-actions-release-costs) takes a different calculation.
+
 ## What should work on a single machine?
 
 For a personal morning report I start with one self-hosting test. **Generate a report, restart the service and open that report tomorrow with the original account.** It reveals where the data lives, who resumes work and whether the returning user still has the same identity.
@@ -358,6 +374,18 @@ Another batch has only 18 originals, all good. One request went out with an unkn
 ![Only one batch has every original answer and a healthy execution.](../../visuals/fundlix-operations-panorama/en-6.svg)
 
 Even a perfect score belongs to one package. The earlier 2.1.2 score remains a valid observation of the earlier build. The smaller candidate has its own build identity, plan and runs. Both may share a grading policy. Answers cannot move between them and a replacement does not reset the version’s call budget.
+
+### Two points short. Can we rerun just two questions?
+
+In an offline regression, candidate A was already active in staging. All 30 original answers arrived. Only 25 passed against a threshold of 27. The runtime was healthy, with no safety violations, unknown outcomes or pending requests. Reviewing the failures led us to a bug in the product’s answer logic.
+
+Suppose we give the fixed build B two failed questions and it passes both. Could B have broken one of the 25 answers A got right? Bumping the version before finding out would leave that question open too. The version was still unpublished.
+
+We kept A’s 25/30 and registered B’s commit and archive digest under the same version. The host verified and activated B. After an independent health check, a fresh authorization covered a complete batch of 30. B earned 27/30 and cleared the remaining checks. Only B’s package and answers qualified for release. A late receipt from A could never switch the target back.
+
+Lower the version budget from 60 to 59. A spent 30 calls, leaving 29. The system must stop before sending the first question for B. Once the version ships, this replacement path closes.
+
+The actual v2.4.1 release passed 20/20 on its first batch and exhausted its 20 authorized calls. The two batches above used offline fixtures and added no live calls.
 
 ### What makes a useful question?
 

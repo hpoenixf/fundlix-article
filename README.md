@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-02 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
+- 2027-01-02 · 更新 · [GitHub Actions 额度用完后，我重新设计了整条发布流水线](articles/github-actions-release-costs.md)
 - 2027-01-02 · 更新 · [RAG 全链路：从文档入库到可引用回答](articles/agent-knowledge-retrieval-end-to-end.md)
-- 2027-01-02 · 更新 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
-- 2027-01-02 · 更新 · [Vibe Coding 时代，软件工程还有意义吗？](articles/vibe-coding-software-engineering.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
