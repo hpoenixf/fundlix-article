@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2027-01-02 · Updated · [Exact Numbers Are Not Correct Investments: A Numeric Kernel for Units, Rounding, and Residuals](en/articles/agent-numeric-kernel-exact-units-rounding.md)
 - 2027-01-02 · New · [I Checked the First Row. Which Card Should the Agent Create?](en/articles/agent-meeting-approval.md)
 - 2027-01-02 · New · [What Should a Meeting Agent Deliver in Ten Minutes?](en/articles/agent-meeting-brief.md)
-- 2027-01-02 · New · [One Card on the Board, Two on the Phone](en/articles/agent-meeting-duplicate.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

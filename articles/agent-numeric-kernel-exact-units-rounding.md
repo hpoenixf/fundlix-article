@@ -3,7 +3,7 @@ title: "精确数字并不等于正确投资：单位、舍入与残差的数值
 description: "以精确数值运算（Numeric）为主线，从十进制字符串、显式单位和比例缩放讲到负数舍入、比较、残差和业务资格。"
 readingBrief:
   takeaways:
-    - "用十进制字符串保留精度，写明币种、份额对象和比例尺度，不靠数值大小猜单位。"
+    - "保存原始数字的精度和资格；JSON 解析可能把非整数变成合法整数，事后检查无法找回原值。"
     - "声明舍入规则并记录差额：2.055 到 2.06 相差 0.005；负数中点也要按规则处理。"
     - "三个严格等于 0.333 的权重加不成 1；应报告约束冲突，不能用显示格式掩盖。"
     - "数值核负责算术，业务模块选择公式、时点和适用条件；算对不等于投资判断正确。"
@@ -15,7 +15,7 @@ readingBrief:
 
 # 精确数字并不等于正确投资：单位、舍入与残差的数值核设计
 
-> **Fundlix v2.2.2 公开模块 · Calculation：** Calculation 的类型化合同保留原算法和输出字节，数值输入、单位、精度、比较 payload 的真实绑定可单独检查；孤立数字不能自动取得来源依据。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+> **公开实现与适用边界：** Fundlix v2.2.2 的 [Calculation 合同](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts)明确使用 IEEE-754 binary64，保持原计算方法与结果绑定。本文的精确十进制数值核是设计职责，不代表所有公开计算都已采用任意精度。[对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs)可核查旧合同。原始数字校验的公开实现另见 [PR #1044](https://github.com/hpoenixf/fundlix/pull/1044)。
 
 
 一个基金研究 Agent 算出 **2.06 元**，可能完全符合算术规则，却不适合当作投资建议：份额来自昨天，净值来自今天；不同币种被相加；费用已经体现在净值里，却又扣了一次。
@@ -38,9 +38,46 @@ flowchart TD
     G --> H[模型解释与原 Publication 交付]
 ~~~
 
-二进制浮点不能准确表达所有十进制小数，超过安全整数范围时甚至可能在解析阶段丢掉原始数字。把普通 number 最后格式化为两位小数，不能修复计算前已经发生的精度损失。
+### 还没开始计算，数字已经变了
 
-因此，输入采用十进制**字符串**，且把舍入政策显式传入：
+假设我们实现一个应急储备计算器，要求金额使用整数分。先解析 JSON，再用 `Number.isSafeInteger` 检查每个金额字段，看起来已经足够。运行一下：
+
+~~~js
+const raw = '{"amountCents":9007199254740990.1}';
+const { amountCents } = JSON.parse(raw);
+console.log(amountCents); // 9007199254740990
+console.log(Number.isSafeInteger(amountCents)); // true
+~~~
+
+原来的金额并不是整数分，但 JavaScript 得到的值已经失去小数部分。整数检查准确地回答了它所能回答的问题，却不能判断已经丢掉的原始精度。
+
+类似的问题甚至不需要特别大的金额：
+
+| JSON 原始数字 | JavaScript 解析结果 | 普通整数检查 | 严格整数金额合同 |
+| --- | ---: | --- | --- |
+| `9007199254740990.1` | 9007199254740990 | 通过 | 拒绝 |
+| `1e-400` | 0 | 通过 | 拒绝 |
+| `-1e-400` | -0 | 通过 | 拒绝 |
+| `12.00` | 12 | 通过 | 接受 |
+| `1.2e1` | 12 | 通过 | 接受 |
+| `0e-400` | 0 | 通过 | 接受 |
+| `9007199254740992` | 9007199254740992 | 拒绝 | 拒绝 |
+
+这里有三个问题：原始 JSON 文本是否合法？数字词元表达的数学值是否为整数？这个整数能否准确表示在当前运算类型及业务范围内？只检查第三项，会漏掉前两项带来的信息。这正是 [RFC 8259 第六节](https://www.rfc-editor.org/rfc/rfc8259#section-6)的数字互操作限制在业务中的体现。
+
+### 已有数字接口，怎样保留兼容性？
+
+新设计的接口可以让调用方发送十进制字符串，例如 `"amountCents":"1200"`，再进行显式解析。这能保留原值，但调用方、校验器与序列化规则都要遵守同一合同。
+
+如果已有接口接收 JSON number，改用字符串可能破坏兼容性。现代 ECMAScript 的 [JSON.parse reviver](https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse) 可通过相应原始值的 `context.source`，同时检查原始词元和转换结果。
+
+Fundlix 在[年度账单计算 PR #1030](https://github.com/hpoenixf/fundlix/pull/1030) 处理了这一问题；[PR #1044](https://github.com/hpoenixf/fundlix/pull/1044) 随后提取[共享原始整数校验](https://github.com/hpoenixf/fundlix/blob/c5a59097be895913835f7954e6eadb44c3814f23/src/core/json-integer.mts)，供应急储备、定存到期、通勤成本三个计算器复用。
+
+数学原理并不复杂：把数字的小数点去掉，将有效数字记为整数 d，把指数和小数位数合并为 s，原数就是 d × 10ˢ。如果 s 为负，d 必须具有足够多的末尾零，原值才是真正的整数。因此 `1.2e1` 可以通过，但 `1e-400` 不能因为转换成零就通过。字段是否允许负数、是否必填、单位是否适用，仍由相应业务计算器决定。
+
+风险统计、近似模型可以使用明确声明精度和误差的浮点计算；整数分的结算则可能要求更严格的输入合同。已经丢失的原值不能靠事后套用 BigInt 或精确算法恢复。
+
+以下是精确十进制合同的设计例：用十进制**字符串**保留输入，并显式传入舍入政策：
 
 ~~~json
 {
@@ -127,6 +164,20 @@ flowchart TD
 一个够深的 Numeric Module 用小 Interface 把重复精度规则封在内部，给调用方 Leverage；领域规则留在各自 Module，得到 Locality。没必要再添加只负责转发方法的包装层。
 
 ## 七、怎样验证，而不夸大结论
+
+可以在固定公开源码的独立 checkout 中，使用支持原始数字上下文的 Node.js（例如 Node 24）执行应急储备 CLI，不需要数据库、模型或市场数据：
+
+~~~sh
+git checkout c5a59097be895913835f7954e6eadb44c3814f23
+
+printf '%s' '{"liquidCash":1e2,"committedCash":10e-1,"monthlyEssentialSpending":12.00}' |
+  node src/finance/emergency-runway-cli.mts --input -
+
+printf '%s' '{"liquidCash":100,"committedCash":0,"monthlyEssentialSpending":1e-400}' |
+  node src/finance/emergency-runway-cli.mts --input -
+~~~
+
+第一条返回 `availableCash=99`、`wholeMonths=8`、`remainingCash=3`；第二条拒绝输入，退出码为 1。两种行为对应[公开回归测试](https://github.com/hpoenixf/fundlix/blob/c5a59097be895913835f7954e6eadb44c3814f23/test/emergency-runway.test.mjs)。
 
 最小回归集应该包括：137 × 0.015 的 exact/rounded/residual、负数 tie、CNY/USD 加法拒绝、同基金份额×净值的显式绑定、错基金绑定拒绝、1.00 与 0.999 的精确比较、极小非零值，以及目标权重不可行案例。
 

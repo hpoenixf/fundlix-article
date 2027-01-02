@@ -3,7 +3,7 @@ title: "Exact Numbers Are Not Correct Investments: A Numeric Kernel for Units, R
 description: "The Numeric kernel: exact decimal strings, explicit dimensions, signed rounding, comparisons, residuals, and separation from financial-method authority."
 readingBrief:
   takeaways:
-    - "Preserve precision with decimal strings. Specify currency, share identity, and ratio scale; do not guess units from magnitude."
+    - "Preserve original numeric precision and input eligibility. JSON parsing can turn a non-integer into an apparently valid integer; later checks cannot recover the source value."
     - "Declare rounding rules and record the difference: 2.055 to 2.06 leaves 0.005. Negative ties also follow the declared rule."
     - "Three weights of exactly 0.333 do not total 1. Report the conflict instead of hiding it through formatting."
     - "The kernel handles arithmetic; business modules choose formulas, dates, and conditions. Exact calculation does not validate an investment judgment."
@@ -15,7 +15,7 @@ readingBrief:
 
 # Exact Numbers Are Not Correct Investments: A Numeric Kernel for Units, Rounding, and Residuals
 
-> **Fundlix v2.2.2 public module · Calculation:** Typed Calculation keeps original algorithm and output bytes. Numeric inputs, units, precision and comparison binding can be checked separately; standalone numbers acquire no source provenance automatically. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs). These are source and test references, not a new run or production acceptance claim.
+> **Public implementation and scope:** Fundlix v2.2.2’s [Calculation contract](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts) explicitly uses IEEE-754 binary64 while preserving its calculation method and result binding. An exact-decimal Numeric kernel is a separate design responsibility, not a claim that every public calculation uses arbitrary precision. The [related tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs) verify the earlier contract. Original-number validation is implemented separately in public [PR #1044](https://github.com/hpoenixf/fundlix/pull/1044).
 
 
 A financial research agent returns **CNY 2.06**. Its arithmetic may be reproducible even when the investment meaning is wrong: shares and net asset value might refer to different dates, different currencies might have been combined, or a fee already reflected in NAV might be deducted again.
@@ -40,9 +40,46 @@ flowchart TD
     G --> H[Model interpretation and original Publication]
 ~~~
 
-Binary floating point cannot exactly represent every decimal fraction. Beyond the safe-integer range, source digits may be lost before formatting. Formatting an ordinary number to two decimal places cannot recover precision already discarded.
+### The number changed before arithmetic began
 
-The input therefore carries a **decimal string**, with an explicit rounding rule:
+An emergency-fund calculator might require every monetary amount to be expressed in whole cents. Parsing the JSON and applying `Number.isSafeInteger` to each amount sounds sufficient. Try this:
+
+~~~js
+const raw = '{"amountCents":9007199254740990.1}';
+const { amountCents } = JSON.parse(raw);
+console.log(amountCents); // 9007199254740990
+console.log(Number.isSafeInteger(amountCents)); // true
+~~~
+
+The original amount was not a whole number of cents. By the time JavaScript received the value, the fractional part was gone. The integer check answered its own question accurately, but could no longer inspect the original precision.
+
+This is not limited to very large amounts:
+
+| Original JSON number | Parsed JavaScript value | Ordinary integer check | Strict whole-cent contract |
+| --- | ---: | --- | --- |
+| `9007199254740990.1` | 9007199254740990 | Pass | Reject |
+| `1e-400` | 0 | Pass | Reject |
+| `-1e-400` | -0 | Pass | Reject |
+| `12.00` | 12 | Pass | Accept |
+| `1.2e1` | 12 | Pass | Accept |
+| `0e-400` | 0 | Pass | Accept |
+| `9007199254740992` | 9007199254740992 | Reject | Reject |
+
+Three questions matter: Is the original JSON text valid? Does the numeric token represent a mathematical integer? Can that integer be represented accurately within the chosen numeric type and business range? Checking only the third condition loses information needed for the first two. This is a practical implication of the numeric interoperability limits in [RFC 8259, Section 6](https://www.rfc-editor.org/rfc/rfc8259#section-6).
+
+### Preserve an existing numeric interface
+
+A new interface can require decimal strings such as `"amountCents":"1200"` and parse them explicitly. That preserves the original value, but producers, validators and serialization rules must agree on the contract.
+
+Changing an established JSON number field to a string can break existing consumers. Modern ECMAScript’s [JSON.parse reviver](https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse) provides `context.source` for relevant primitive values, allowing applications to inspect both the source token and its converted value.
+
+Fundlix addressed this in its [annual recurring bill calculation, PR #1030](https://github.com/hpoenixf/fundlix/pull/1030). [PR #1044](https://github.com/hpoenixf/fundlix/pull/1044) then extracted a [shared original-integer validator](https://github.com/hpoenixf/fundlix/blob/c5a59097be895913835f7954e6eadb44c3814f23/src/core/json-integer.mts) for emergency reserves, deposit maturities and commuting costs.
+
+The mathematical idea is straightforward: remove the decimal point to obtain an integer coefficient d, combine the exponent and decimal position into a scale s, and express the value as d × 10ˢ. For negative s, d must have enough trailing zeros for the original value to be an integer. That is why `1.2e1` can pass while `1e-400` must not pass merely because it converted to zero. Whether a field allows negative values, is required, or has an eligible unit remains a domain decision.
+
+Risk statistics and approximate models can use floating point with explicitly declared precision and tolerances; whole-cent settlement may require a stricter input contract. Switching to BigInt or an exact arithmetic library after the original digits have gone cannot recover them.
+
+An exact-decimal contract can instead carry a **decimal string**, with an explicit rounding rule:
 
 ~~~json
 {
@@ -131,6 +168,20 @@ Some financial operations require exact money amounts. Statistical methods such 
 A deep Numeric module hides reusable exactness behind a narrow interface, improving leverage for callers. Domain rules stay local. An extra wrapper that merely forwards these operations does not add comparable depth.
 
 ## 7. Verify the local promise without inflating it
+
+Run the emergency-fund CLI in an isolated checkout of the pinned public source, with a Node.js runtime supporting original numeric context (for example Node 24). No database, model or market data is required:
+
+~~~sh
+git checkout c5a59097be895913835f7954e6eadb44c3814f23
+
+printf '%s' '{"liquidCash":1e2,"committedCash":10e-1,"monthlyEssentialSpending":12.00}' |
+  node src/finance/emergency-runway-cli.mts --input -
+
+printf '%s' '{"liquidCash":100,"committedCash":0,"monthlyEssentialSpending":1e-400}' |
+  node src/finance/emergency-runway-cli.mts --input -
+~~~
+
+The first command returns `availableCash=99`, `wholeMonths=8` and `remainingCash=3`. The second rejects the input with exit status 1. Both behaviors are covered by the [public regression tests](https://github.com/hpoenixf/fundlix/blob/c5a59097be895913835f7954e6eadb44c3814f23/test/emergency-runway.test.mjs).
 
 A minimum set of tests covers: the exact/rounded/residual outcome for 137 × 0.015, a negative half-tie, CNY/USD addition rejection, explicit same-fund shares/NAV multiplication, mismatched fund binding rejection, exact comparison of 1.00 and 0.999, tiny nonzero values, and the infeasible strict-weight example.
 
