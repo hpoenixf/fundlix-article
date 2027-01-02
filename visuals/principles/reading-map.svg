@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 606" width="840" height="606" role="img" aria-labelledby="title desc">
-<title id="title">模型变强以后，工程师要重新问三件事</title><desc id="desc">控制论串起语义、选择、上下文和执行，信息隐藏串起责任、故障、演进和机制，两组判断都要检验用户任务与改动收益。</desc>
-<g font-family="Arial, Noto Sans CJK SC, sans-serif">
-<rect x="0" y="0" width="840" height="606" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
-<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
-<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">模型变强以后，工程师要重新问三件事</text>
-<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">先找到用户需要的结果，再决定要增加、守住和撤掉什么。</text>
-<rect x="31" y="136" width="378" height="70" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
-<text x="220.0" y="179.5" fill="#145995" font-size="25" font-weight="700" text-anchor="middle">不确定性  ·  控制论</text>
-<rect x="430" y="136" width="378" height="70" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
-<text x="619.0" y="179.5" fill="#006955" font-size="25" font-weight="700" text-anchor="middle">复杂性  ·  信息隐藏</text>
-<path d="M220 217L220 244" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M212 232L220 244L228 232" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="33" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
-<text x="220" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">语义、选择</text>
-<text x="220" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">上下文、执行</text>
-<path d="M220 374L220 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M220 400L420 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M619 217L619 244" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M611 232L619 244L627 232" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="432" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
-<text x="619" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">责任、故障</text>
-<text x="619" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">演进、机制</text>
-<path d="M619 374L619 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M619 400L420 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M420 400L420 431" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M412 419L420 431L428 419" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="31" y="442" width="777" height="132" rx="14" fill="#102d46" stroke="none" stroke-width="2"/>
-<text x="420" y="492" fill="#ffffff" font-size="24" font-weight="600" text-anchor="middle">验收  ·  用户想要的结果发生了吗？</text>
-<text x="420" y="536" fill="#9af0dc" font-size="24" font-weight="600" text-anchor="middle">对照  ·  哪项改动带来了差异？</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="640" viewBox="0 0 790 640" role="img" aria-labelledby="title"><title id="title">八条原则围绕同一份委托</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="790" height="640" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">八条原则围绕同一份委托</text>
+<rect x="28" y="74" width="734" height="74" rx="10" fill="#132f45" stroke="none"/>
+<text x="395" y="120" font-size="24" font-weight="700" fill="white" text-anchor="middle">今天只免推送，报告照做，明早照旧</text>
+<rect x="28" y="164" width="238" height="95" rx="10" fill="#e7f2ff" stroke="none"/>
+<text x="147" y="202" font-size="23" font-weight="720" fill="#155ba3" text-anchor="middle">不确定性</text>
+<text x="147" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">哪一期？</text>
+<rect x="276" y="164" width="238" height="95" rx="10" fill="#fff0df" stroke="none"/>
+<text x="395" y="202" font-size="23" font-weight="720" fill="#9a4616" text-anchor="middle">资源有限性</text>
+<text x="395" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">还来得及吗？</text>
+<rect x="524" y="164" width="238" height="95" rx="10" fill="#e0f4ef" stroke="none"/>
+<text x="643" y="202" font-size="23" font-weight="720" fill="#02685f" text-anchor="middle">复杂性</text>
+<text x="643" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">规则放在哪儿？</text>
+<rect x="28" y="281" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="312" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">01   解释原话，核实期次</text>
+<rect x="28" y="335" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="366" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">02   保留仅跳过一期的选择</text>
+<rect x="28" y="389" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="420" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">03   让“今天”能追溯到日期</text>
+<rect x="28" y="443" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="474" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">04   核对生效和用户目标</text>
+<rect x="402" y="281" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="312" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">05   由订阅服务确定期次</text>
+<rect x="402" y="335" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="366" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">06   推送暂停，报告继续</text>
+<rect x="402" y="389" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="420" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">07   换渠道也遵守旧约定</text>
+<rect x="402" y="443" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="474" font-size="22" font-weight="620" fill="#132f45" text-anchor="start">08   只记这一次例外</text>
+<rect x="28" y="516" width="360" height="98" rx="10" fill="#132f45" stroke="none"/>
+<text x="45" y="554" font-size="22" font-weight="700" fill="#a0e6d5" text-anchor="start">A   把明天也过一遍</text>
+<text x="45" y="590" font-size="21" font-weight="500" fill="white" text-anchor="start">报告能打开，下一期恢复</text>
+<rect x="402" y="516" width="360" height="98" rx="10" fill="#132f45" stroke="none"/>
+<text x="419" y="554" font-size="22" font-weight="700" fill="#a0e6d5" text-anchor="start">B   同批任务对照</text>
+<text x="419" y="590" font-size="21" font-weight="500" fill="white" text-anchor="start">误发少了，漏发多了吗？</text>
 </g></svg>

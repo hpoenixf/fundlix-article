@@ -214,7 +214,17 @@ export const collections = [
           ["etf-agent-vs-langgraph", "自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
           ["agent-vs-backend-development-panorama", "Agent 开发与后台开发有什么不同：从一次请求到长期个人助手"],
-          ["agent-architecture-uncertainty-and-complexity", "Agent 架构设计的两大难题：不确定性与复杂性"],
+          ["agent-engineering-overview", "Agent 工程总论：一份没发来的日报，怎么知道它做完了？"],
+          ["agent-uncertainty", "Agent 的不确定性从哪里来？"],
+          ["agent-theory-overview", "把周五的预约往前挪，Agent 要想清楚哪四件事？"],
+          ["agent-information-theory", "Agent 与信息论：再查一份资料，能多知道什么？"],
+          ["agent-decision-theory", "Agent 的决策理论：最后一次查询，值得用掉吗？"],
+          ["agent-control-theory", "Agent 控制论：看见偏差以后，还来得及改吗？"],
+          ["agent-software-design", "软件设计怎样降低 Agent 的复杂度？"],
+          ["agent-architecture-principles", "一次设计评审，怎样用上 Agent 架构的八条原则？"],
+          ["agent-capability-overview", "一次改口，怎样传到 Agent 的每个环节？"],
+          ["agent-evaluation-and-evolution", "我们怎么知道一个 Agent 真的变好了？"],
+          ["agent-architecture-uncertainty-and-complexity", "Agent 架构设计的三大难题：不确定性、资源有限性与复杂性"],
           ["what-engineers-add-to-capable-models", "既然大模型已经这么聪明了，我们还要做什么？"],
           ["agent-tool-choice-and-control", "为什么给 Agent 更多工具，却希望它做更少的决定？"],
           ["agent-memory-and-control-order", "为什么 Agent 越努力，反而越可能走进死胡同？"],
@@ -285,7 +295,6 @@ export const collections = [
           ["agent-comparison-eligible-pairs", "两个 Agent 都答对了，为什么还不能说谁更强？"],
           ["agent-counterfactual-replay", "Agent 答错了，怎样证明究竟是哪一个环节出了问题？"],
           ["agent-multi-agent-value-evaluation", "多 Agent 值不值得开？我们测了启动、送达和最终收益"],
-          ["agent-document-navigation-after-empty-search", "资料明明在，Agent 为什么读不到？"],
           ["agent-code-mode-read-only-tool-orchestration", "Code Mode 是什么：让 Agent 用代码串起工具调用"],
           ["agent-subagent-contribution-evidence", "多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？"],
           ["agent-stream-tool-call-null-continuation", "一个 null 如何让 Agent 工具调用失败：流式协议兼容性实战"],
@@ -382,9 +391,17 @@ export const chapters = collections.flatMap(collection => collection.chapters);
 export const articleCount = chapters.reduce((n, chapter) => n + chapter.items.length, 0);
 
 // #全景系列 is a cross-category tag: curated existing essays, never an additional canonical collection.
-export const panoramaSeriesSlugs = Object.freeze([
+export const architectureSeriesSlugs = Object.freeze([
+  'agent-engineering-overview',
   'agent-architecture-uncertainty-and-complexity',
+  'agent-uncertainty',
   'what-engineers-add-to-capable-models',
+  'agent-theory-overview',
+  'agent-information-theory',
+  'agent-decision-theory',
+  'agent-control-theory',
+  'agent-software-design',
+  'agent-architecture-principles',
   'runtime-model-protocol-boundary-agent-article-v2',
   'agent-tool-choice-and-control',
   'agent-memory-and-control-order',
@@ -394,8 +411,20 @@ export const panoramaSeriesSlugs = Object.freeze([
   'agent-veto-authority-and-run-termination',
   'agent-independent-evolution-panorama',
   'code-cheaper-systems-harder-to-evolve',
+  'agent-six-by-six-engineering-panorama',
+  'agent-capability-overview',
+  'agent-evaluation-and-evolution',
   '032-ai-development-from-bug-loop-to-task-convergence',
-  'local-improvement-is-not-system-progress',
+  'local-improvement-is-not-system-progress'
+])
+
+export const panoramaSeriesSlugs = Object.freeze([
+  ...architectureSeriesSlugs,
+  'agent-tool-lifecycle-and-model-input',
+  '011-model-understands-code-authorizes',
+  'agent-runtime-constraint-governance-v2',
+  'agent-checkpoint-ownership-and-recovery',
+  'agent-asynchronous-research-time-bound-delivery',
   'financial-agent-from-talk-to-research',
   'agent-spec-driven-development-panorama',
   'ai-coding-quality-panorama',
@@ -417,7 +446,6 @@ export const panoramaSeriesSlugs = Object.freeze([
   'agent-knowledge-retrieval-end-to-end',
   'agent-client-interaction-panorama',
   'agent-from-four-to-six-layers',
-  'agent-six-by-six-engineering-panorama',
   'private-to-open-agent-rebuild-retrospective'
 ]);
 
@@ -449,6 +477,7 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "agent-document-navigation-after-empty-search": "agent-multi-agent-value-evaluation",
   "github-issue-start-service-receipt": "fundlix-operations-panorama",
   "agent-app-connection-diagnostics": "fundlix-operations-panorama",
 

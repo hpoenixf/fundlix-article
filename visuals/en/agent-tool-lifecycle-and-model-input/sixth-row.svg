@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="692" viewBox="0 0 640 692" role="img" aria-labelledby="title desc">
+<title id="title">Where did row six go?</title>
+<desc id="desc">One read feeds two requests. Neither exposes row six, where the two tables differ.</desc>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="640" height="692" rx="22" fill="#edf3f6"/>
+<text x="28" y="51" font-size="33" fill="#16334a" font-weight="700" text-anchor="start">Where did row six go?</text>
+<text x="28" y="94" font-size="26" fill="#445f73" font-weight="500" text-anchor="start">Two sources differ only in the last row</text>
+<text x="32" y="150" font-size="25" fill="#16334a" font-weight="700" text-anchor="start">Table A</text>
+<rect x="156" y="115" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="189" y="150" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">K</text>
+<rect x="233" y="115" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="266" y="150" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">L</text>
+<rect x="310" y="115" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="343" y="150" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">M</text>
+<rect x="387" y="115" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="420" y="150" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">N</text>
+<rect x="464" y="115" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="497" y="150" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">P</text>
+<rect x="541" y="115" width="66" height="51" rx="7" fill="#006958"/>
+<text x="574" y="150" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">X</text>
+<text x="32" y="215" font-size="25" fill="#16334a" font-weight="700" text-anchor="start">Table B</text>
+<rect x="156" y="180" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="189" y="215" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">K</text>
+<rect x="233" y="180" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="266" y="215" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">L</text>
+<rect x="310" y="180" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="343" y="215" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">M</text>
+<rect x="387" y="180" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="420" y="215" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">N</text>
+<rect x="464" y="180" width="66" height="51" rx="7" fill="#ffffff"/>
+<text x="497" y="215" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">P</text>
+<rect x="541" y="180" width="66" height="51" rx="7" fill="#a64021"/>
+<text x="574" y="215" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">Q</text>
+<rect x="156" y="246" width="374" height="4" rx="0" fill="#16334a"/>
+<text x="344" y="285" font-size="26" fill="#16334a" font-weight="700" text-anchor="middle">read-7 selects rows 1–5</text>
+<rect x="20" y="312" width="600" height="78" rx="10" fill="#ffffff"/>
+<text x="40" y="360" font-size="26" fill="#16334a" font-weight="700" text-anchor="start">request-8</text>
+<text x="233" y="360" font-size="28" fill="#445f73" font-weight="600" text-anchor="start">Reference only</text>
+<rect x="20" y="401" width="600" height="78" rx="10" fill="#ffffff"/>
+<text x="40" y="449" font-size="26" fill="#16334a" font-weight="700" text-anchor="start">request-9</text>
+<text x="233" y="449" font-size="28" fill="#445f73" font-weight="600" text-anchor="start">K   L   M   N   P</text>
+<text x="30" y="534" font-size="28" fill="#16334a" font-weight="700" text-anchor="start">Neither rules out X. Fetch row 6.</text>
+<rect x="22" y="562" width="290" height="104" rx="12" fill="#ffffff"/>
+<text x="167" y="601" font-size="28" fill="#006958" font-weight="700" text-anchor="middle">A   →   X</text>
+<text x="167" y="642" font-size="26" fill="#16334a" font-weight="600" text-anchor="middle">X found</text>
+<rect x="328" y="562" width="290" height="104" rx="12" fill="#ffffff"/>
+<text x="473" y="601" font-size="28" fill="#a64021" font-weight="700" text-anchor="middle">B   →   Q</text>
+<text x="473" y="642" font-size="26" fill="#16334a" font-weight="600" text-anchor="middle">No X in all six</text>
+</g>
+</svg>

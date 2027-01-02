@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="468" viewBox="0 0 660 468" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">What happened to all eight?</title><desc id="desc">Each column follows one report.</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="660" height="468" rx="20" fill="#f6f8fa"/>
+<text x="25" y="47" fill="#122f45" font-size="30" font-weight="700" text-anchor="start">What happened to all eight?</text>
+<text x="195" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">A</text>
+<text x="253" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">B</text>
+<text x="311" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">C</text>
+<text x="369" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">D</text>
+<text x="427" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">E</text>
+<text x="485" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">F</text>
+<text x="543" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">G</text>
+<text x="601" y="105" fill="#122f45" font-size="25" font-weight="700" text-anchor="middle">H</text>
+<text x="87" y="155" fill="#122f45" font-size="22" font-weight="700" text-anchor="middle">Default</text>
+<text x="87" y="185" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">6 / 8</text>
+<rect x="169" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M181 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="227" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M239 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="285" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M297 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="343" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M355 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="401" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M413 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="459" y="127" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M471 162l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="517" y="127" width="52" height="68" rx="8" fill="#fee7d9"/>
+<path d="M531 149l24 24m0 -24l-24 24" fill="none" stroke="#a33e24" stroke-width="3" stroke-linejoin="round"/>
+<rect x="575" y="127" width="52" height="68" rx="8" fill="#fee7d9"/>
+<path d="M589 149l24 24m0 -24l-24 24" fill="none" stroke="#a33e24" stroke-width="3" stroke-linejoin="round"/>
+<text x="87" y="245" fill="#122f45" font-size="22" font-weight="700" text-anchor="middle">Check all</text>
+<text x="87" y="275" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">5 / 8</text>
+<rect x="169" y="217" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M181 252l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="227" y="217" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M239 252l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="285" y="217" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M297 252l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="343" y="217" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M355 252l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="401" y="217" width="52" height="68" rx="8" fill="#dfedfc"/>
+<circle cx="427" cy="251" r="15" stroke="#24588f" stroke-width="3" fill="none"/>
+<path d="M427 241v10l8 5" fill="none" stroke="#24588f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="459" y="217" width="52" height="68" rx="8" fill="#dfedfc"/>
+<circle cx="485" cy="251" r="15" stroke="#24588f" stroke-width="3" fill="none"/>
+<path d="M485 241v10l8 5" fill="none" stroke="#24588f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="517" y="217" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M529 252l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="575" y="217" width="52" height="68" rx="8" fill="#dfedfc"/>
+<circle cx="601" cy="251" r="15" stroke="#24588f" stroke-width="3" fill="none"/>
+<path d="M601 241v10l8 5" fill="none" stroke="#24588f" stroke-width="3" stroke-linejoin="round"/>
+<text x="87" y="335" fill="#122f45" font-size="22" font-weight="700" text-anchor="middle">Missing only</text>
+<text x="87" y="365" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">7 / 8</text>
+<rect x="169" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M181 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="227" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M239 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="285" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M297 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="343" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M355 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="401" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M413 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="459" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M471 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="517" y="307" width="52" height="68" rx="8" fill="#d8f1e8"/>
+<path d="M529 342l10 10 18 -23" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<rect x="575" y="307" width="52" height="68" rx="8" fill="#dfedfc"/>
+<circle cx="601" cy="341" r="15" stroke="#24588f" stroke-width="3" fill="none"/>
+<path d="M601 331v10l8 5" fill="none" stroke="#24588f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="26" y="404" width="184" height="46" rx="12" fill="#d8f1e8"/>
+<text x="118" y="435" fill="#096b60" font-size="23" font-weight="700" text-anchor="middle">Correct</text>
+<rect x="232" y="404" width="184" height="46" rx="12" fill="#fee7d9"/>
+<text x="324" y="435" fill="#a33e24" font-size="23" font-weight="700" text-anchor="middle">Wrong</text>
+<rect x="438" y="404" width="184" height="46" rx="12" fill="#dfedfc"/>
+<text x="530" y="435" fill="#24588f" font-size="23" font-weight="700" text-anchor="middle">Timeout</text>
+</svg>

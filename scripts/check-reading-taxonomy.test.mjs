@@ -57,8 +57,16 @@ test('finance curation and topic headings stay bilingual without a second articl
 
 test('panorama tag curates full-scope essays without a fourth primary class', () => {
   const selected = [
+    'agent-engineering-overview',
     'agent-architecture-uncertainty-and-complexity',
+    'agent-uncertainty',
     'what-engineers-add-to-capable-models',
+    'agent-theory-overview',
+    'agent-information-theory',
+    'agent-decision-theory',
+    'agent-control-theory',
+    'agent-software-design',
+    'agent-architecture-principles',
     'runtime-model-protocol-boundary-agent-article-v2',
     'agent-tool-choice-and-control',
     'agent-memory-and-control-order',
@@ -68,8 +76,16 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'agent-veto-authority-and-run-termination',
     'agent-independent-evolution-panorama',
     'code-cheaper-systems-harder-to-evolve',
+    'agent-six-by-six-engineering-panorama',
+    'agent-capability-overview',
+    'agent-evaluation-and-evolution',
     '032-ai-development-from-bug-loop-to-task-convergence',
     'local-improvement-is-not-system-progress',
+    'agent-tool-lifecycle-and-model-input',
+    '011-model-understands-code-authorizes',
+    'agent-runtime-constraint-governance-v2',
+    'agent-checkpoint-ownership-and-recovery',
+    'agent-asynchronous-research-time-bound-delivery',
     'financial-agent-from-talk-to-research',
     'agent-spec-driven-development-panorama',
     'ai-coding-quality-panorama',
@@ -91,7 +107,6 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'agent-knowledge-retrieval-end-to-end',
     'agent-client-interaction-panorama',
     'agent-from-four-to-six-layers',
-    'agent-six-by-six-engineering-panorama',
     'private-to-open-agent-rebuild-retrospective'
   ]
   assert.deepEqual([...panoramaSeriesSlugs], selected)
@@ -1031,3 +1046,22 @@ test('consolidated historical operation entry and diagnostic readings retain leg
   }
  }
 });
+
+test('engineering map opens six question groups with current bilingual destinations', () => {
+  const atlas = text('.vitepress/theme/EngineeringAtlas.vue')
+  const sources = [...atlas.matchAll(/^    \[('[a-z0-9-]+'(?:, '[a-z0-9-]+')*)\]\]/gm)]
+  assert.equal(sources.length, 6)
+  const ids = sources.flatMap(match => [...match[1].matchAll(/'([a-z0-9-]+)'/g)].map(item => item[1]))
+  for (const slug of ids) {
+    if (slug === 'principles') continue
+    assert.ok(englishArticleSlugs.includes(slug), slug)
+    assert.ok(panoramaSeriesSlugs.includes(slug), slug)
+  }
+  for (const lang of ['', 'en/']) {
+    assert.ok(text(lang + 'panorama.md').includes('<EngineeringAtlas />'))
+    const overview = text(lang + 'articles/agent-engineering-overview.md')
+    assert.ok(overview.includes('<EngineeringAtlas />'))
+    assert.ok(overview.includes('agent-engineering-overview/atlas.svg'))
+    assert.match(text(lang + 'principles.md'), lang ? /Goal Attainment/ : /生效与目标达成/)
+  }
+})

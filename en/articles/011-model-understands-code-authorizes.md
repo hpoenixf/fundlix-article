@@ -105,6 +105,22 @@ A tool may be registered, visible to a model, admitted for this Run, dispatched,
 
 There is a deliberate trade-off: this contract does not support immediate dynamic revocation within a Run. It suits research work that needs repeatable recovery and auditable continuation. A product requiring administrator revocation to stop all in-flight effects would need an explicit termination and access policy; that behavior is not supplied by this contract.
 
+### The report is saved. Whose account is on the phone?
+
+Consider a design exercise. “Read statement A and save a comparison to my private workspace.” The user switches the phone from a personal account to a team account just as the save acknowledgment gets lost. The team workspace has a folder with the same name. A resume handler that takes its destination from the current screen could put a private statement in front of a whole group.
+
+The [cross-cutting concern](/en/articles/agent-capability-overview) here is the relationship between two identities. The original task tells us whose authority covered the work. The current session tells us who is asking to see the result. Restoring the first tells us nothing conclusive about the second.
+
+![Recover the original operation and verify the private save. The original grant provides no authority to send to a group.](../../visuals/en/011-model-understands-code-authorizes/delivery-scope.svg)
+
+*Keep the report and folder name fixed. Change only the signed-in account. Neither the destination nor the audience should follow the screen.* [Enlarge](../../visuals/en/011-model-understands-code-authorizes/delivery-scope.svg)
+
+At admission, bind the task to the personal account, statement A and the private destination. A child comparing figures can receive read access to A without the right to save. The storage handler checks the target against the original scope and records the saved version. On reconnection, recover the operation under its original identity. A confirmed save needs no second write. If its outcome is unknown, check the original record before deciding whether a retry is safe.
+
+Before displaying even a preview, establish whether the current viewer may read that result. If the team account cannot, offer a way back to the personal account without exposing a filename or excerpt. Once there, open the saved version. Sending it to the group would require separate authority covering that audience and content. Switching accounts supplies neither.
+
+The extra read check can delay a legitimate user who changes devices. It protects the audience boundary without reopening the original research grant on every turn. If the product also requires immediate revocation of ongoing work, the stable grant in this essay needs a different lifecycle. A check on display alone cannot stop a tool already running.
+
 ## 3. Missing Information Restricts the Actions That Depend on It
 
 If the user says “look at this” and the available context does not identify an object, the model should explain what is missing and ask. It must not guess a fund and then use real query results to substantiate the guess.

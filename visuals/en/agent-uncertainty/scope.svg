@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="416" viewBox="0 0 400 416" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="title">Which words change the task?</title><desc id="desc">The reader asks for a rate, a check and then an edit. An external document cannot authorize a write.</desc>
+<rect x="0" y="0" width="400" height="416" rx="14" fill="#edf3f6"/>
+<rect x="0" y="0" width="400" height="65" rx="11" fill="#16354a"/>
+<rect x="0" y="51" width="400" height="14" rx="0" fill="#16354a"/>
+<text x="18" y="41" font-size="22" fill="white" text-anchor="start" font-weight="700">Which words change the task?</text>
+<rect x="14" y="79" width="372" height="82" rx="9" fill="white"/>
+<rect x="24" y="91" width="26" height="26" rx="13" fill="#16354a"/>
+<text x="37" y="110" font-size="15" fill="white" text-anchor="middle" font-weight="700">1</text>
+<text x="59" y="110" font-size="16" fill="#16354a" text-anchor="start" font-weight="700">“Does the cut apply to me?”</text>
+<text x="25" y="141" font-size="15" fill="#036855" text-anchor="start" font-weight="500">Check the fund and dates. Give the rate.</text>
+<rect x="14" y="173" width="372" height="82" rx="9" fill="white"/>
+<rect x="24" y="185" width="26" height="26" rx="13" fill="#16354a"/>
+<text x="37" y="204" font-size="15" fill="white" text-anchor="middle" font-weight="700">2</text>
+<text x="59" y="204" font-size="16" fill="#16354a" text-anchor="start" font-weight="700">“Can you check the June calculation?”</text>
+<text x="25" y="235" font-size="15" fill="#036855" text-anchor="start" font-weight="500">Test with read access. Leave the table intact.</text>
+<rect x="14" y="267" width="372" height="82" rx="9" fill="white"/>
+<rect x="24" y="279" width="26" height="26" rx="13" fill="#036855"/>
+<text x="37" y="298" font-size="15" fill="white" text-anchor="middle" font-weight="700">3</text>
+<text x="59" y="298" font-size="16" fill="#16354a" text-anchor="start" font-weight="700">“Enter July’s rate. Leave June alone.”</text>
+<text x="25" y="329" font-size="15" fill="#036855" text-anchor="start" font-weight="500">Verify write access. Add July only. Read back.</text>
+<rect x="14" y="362" width="372" height="41" rx="9" fill="#fee5d4"/>
+<text x="200" y="388" font-size="15" fill="#983d1b" text-anchor="middle" font-weight="700">A notice cannot grant permission to edit.</text>
+</svg>

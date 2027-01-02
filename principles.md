@@ -7,39 +7,46 @@ description: 跟着一条排队中的日报推送，从模型选择、事实依�
 
 07:49，八点的日报推送已经排队。07:50，用户说：“今天别给我推送日报了，报告照常做。明早照旧。” **你在什么时候，才敢回一句“办好了”？**
 
-可以直接从这条推送出发，带着三个问题往下走：模型越来越聪明，我们应该给它什么？模型的行为无法完全预测，我们必须守住什么？模型不断进步，哪些旧办法可以放弃？想看背后的理论推导，可随时阅读[架构总论《Agent 架构设计的两大难题：不确定性与复杂性》](/articles/agent-architecture-uncertainty-and-complexity)和[《既然大模型已经这么聪明了，我们还要做什么？》](/articles/what-engineers-add-to-capable-models)，不必先读完它们。
+先确认谁能改动哪一期，再看拦不拦得住。时间、Token、调用次数和费用都有限。要是只够再查一次，该查哪条记录？[工程总论与全景图](/articles/agent-engineering-overview)从一次委托讲起。
 
-八条原则和两项检验方法各有专题。第二条分上下篇，先看有哪些选择，再看行动之后还剩哪些。想跟一次请求走完整个系统，可以看[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)。
+<details>
+<summary>展开阅读路线，按难题、理论与工程实践选读</summary>
 
-![控制论串起语义、选择、上下文和执行，信息隐藏串起责任、故障、演进和机制，两组判断都要检验用户任务与改动收益。](./visuals/principles/reading-map.svg)
+- [三大难题](/articles/agent-architecture-uncertainty-and-complexity) · [不确定性](/articles/agent-uncertainty) · [资源有限性](/articles/agent-runtime-constraint-governance-v2) · [复杂性](/articles/agent-software-design) · [工程价值](/articles/what-engineers-add-to-capable-models)
+- [四种视角](/articles/agent-theory-overview) · [信息论](/articles/agent-information-theory) · [决策理论](/articles/agent-decision-theory) · [控制论](/articles/agent-control-theory) · [软件设计](/articles/agent-software-design)
+- [设计评审](/articles/agent-architecture-principles) · [双六层全景](/articles/agent-six-by-six-engineering-panorama) · [跨环节能力](/articles/agent-capability-overview) · [检验与演进](/articles/agent-evaluation-and-evolution)
 
-*两条主线帮助定位问题。两种检验方法可以用在任意一条原则上。* [放大查看](./visuals/principles/reading-map.svg)
+</details>
+
+![从用户的目标出发，分清事实、保留行动机会、划清模块职责，再检查结果和改动收益。](./visuals/principles/reading-map.svg)
+
+*想看一次设计取舍怎样展开？读[八条原则的设计评审示例](/articles/agent-architecture-principles)。* [放大查看](./visuals/principles/reading-map.svg)
 
 ## 管理不确定性
 
-控制论提醒我们，先说清要守住什么，再看系统能观察什么、能采取哪些行动。模型可以换一种说法，用户约定的期次不能跟着变。
+手机没响，怎样分清静音成功、任务停了和手机离线？[信息论](/articles/agent-information-theory)帮我们挑出有用的证据。[控制论](/articles/agent-control-theory)还要追问，等证据到手时，有没有办法改变结果？
 
 | 专题 | 回到这条推送 |
 | --- | --- |
 | <span id="judgment"></span><span id="principle-1"></span> **[01 · 语义交给模型，事实和规则交给系统](/articles/runtime-model-protocol-boundary-agent-article-v2)** | “明早照旧”指什么？模型可以解释，账户、时区和有效订阅由系统核实。 |
 | <span id="choice"></span> **[02 · 给模型必要的选择，消除不必要的选择](/articles/agent-tool-choice-and-control)** · [下篇：记忆与顺序](/articles/agent-memory-and-control-order) | 只想安静一天，为什么要让模型先退订、再重建？提供“跳过本期推送”，另保留澄清范围的机会。 |
 | <span id="context"></span><span id="principle-5"></span> **[03 · 上下文是工作台，事实要有自己的出处](/articles/agent-context-governance-principles)** | 对话摘要只剩“别发了”。换一个进程，能查到原话和已生效的期次吗？ |
-| <span id="effects"></span><span id="principle-3"></span> **[04 · 提议、批准、执行、生效是不同的事实](/articles/019-agent-answer-publication)** | 页面说“已静音”时，投递方还可能照旧发出吗？找到可以作出承诺的那次写入。 |
+| <span id="effects"></span><span id="principle-3"></span> **[04 · 提议、批准、执行、生效与目标达成是不同的事实](/articles/019-agent-answer-publication)** | 永久关闭推送也能让今天安静。操作生效了，明早还能照旧吗？ |
 
 ## 管理复杂性
 
-再用信息隐藏的思路追问，谁非得知道这条规则？即使今天能准确拦截，若五个地方各算一次“今天”，换个时区就可能出现五种答案。
+再用[信息隐藏](/articles/agent-software-design)的思路追问，谁非得知道这条规则？即使今天能准确拦截，若五个地方各算一次“今天”，换个时区就可能出现五种答案。
 
 | 专题 | 回到这条推送 |
 | --- | --- |
 | <span id="ownership"></span><span id="principle-2"></span> **[05 · 复杂度归属真正掌握它的模块](/articles/agent-model-runtime-mcp-skill-boundaries)** | 用户跨了时区，谁说了算？让订阅服务确定期次，其他地方引用同一个结果。 |
 | <span id="failure"></span><span id="principle-4"></span> **[06 · 局部失败，只影响依赖它的部分](/articles/agent-veto-authority-and-run-termination)** | 查不到静音状态，推送要先停。生成报告的授权仍然有效，正文就可以继续做。 |
 | <span id="evolution"></span><span id="principle-7"></span> **[07 · 按变化原因划分边界，让能力独立演进](/articles/agent-independent-evolution-panorama)** | 换推送渠道，旧任务还认得原来的静音约定吗？换模型，又有谁需要跟着改？ |
-| <span id="sufficiency"></span><span id="principle-6"></span> **[08 · 坚持最小充分机制](/articles/code-cheaper-systems-harder-to-evolve)** | 已有逐期投递记录，能否直接表达这次例外？先找一个它处理不了的场景，再决定要不要加表。 |
+| <span id="sufficiency"></span><span id="principle-6"></span> **[08 · 坚持最小充分机制](/articles/code-cheaper-systems-harder-to-evolve)** | 逐期记录能表达这次例外吗？换模型后，撤掉旧提示、Skill 或固定步骤再试。谁有权改、改动是否生效，仍得查证。 |
 
 ## 两种检验方法
 
-先把成功写成能观察的结果，再判断哪项改动带来了差异。用户拿到了想要的结果，仍有可能只是旧版本来就做得到。
+这一次，先验目标、授权和副作用，再核对约好的时限和预算。硬条件要同时满足。都办妥了，才比较哪种方案更快、更省。要判断新版本好在哪里，再拿同一批任务做[对照](/articles/agent-evaluation-and-evolution)。
 
 | 专题 | 回到这条推送 |
 | --- | --- |

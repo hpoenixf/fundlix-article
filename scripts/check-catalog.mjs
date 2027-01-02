@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { collections, chapters, articleCount, panoramaSeriesSlugs, mergedArticles, historicalEditions } from '../book.mjs'
+import { collections, chapters, articleCount, architectureSeriesSlugs, panoramaSeriesSlugs, mergedArticles, historicalEditions } from '../book.mjs'
 
 if (collections.length !== 4 || collections.map(entry => entry.id).join(',') !== 'modules,thinking,engineering,application') {
   console.error('The site must expose four canonical reading perspectives.')
@@ -175,9 +175,7 @@ const destinations = [
 for (const prefix of ['', 'en/']) {
   const map = readFileSync(prefix + 'principles.md', 'utf8')
   const overview = readFileSync(prefix + 'articles/agent-architecture-uncertainty-and-complexity.md', 'utf8')
-  const sequence = ['agent-architecture-uncertainty-and-complexity',
-    'what-engineers-add-to-capable-models', ...destinations.flatMap(([key, , slug]) =>
-      key === 'choice' ? [slug, 'agent-memory-and-control-order'] : [slug])]
+  const sequence = architectureSeriesSlugs
   for (const [index, slug] of sequence.entries()) {
     const source = readFileSync(prefix + 'articles/' + slug + '.md', 'utf8')
     const route = id => '](/' + prefix + 'articles/' + id + ')'

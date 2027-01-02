@@ -22,7 +22,7 @@ This license does not cover third-party media or quotations, code copied from ot
 | Build an initial mental model | [Agent in fifteen minutes](en/articles/agent-in-15-minutes.md) → [Where model input comes from](en/articles/prompt-context-rag-memory.md) → [How actions happen](en/articles/tools-function-calling-mcp-skill.md) |
 | Distinguish follow-up chat, task continuation, and recovery | [History, memory, and checkpoints](en/articles/conversation-context-memory-checkpoints.md) → [Execution identity panorama](en/articles/agent-task-session-run-worker-schedule.md) |
 | Build a report you can read back and inspect | [Research project workshop](en/articles/open-etf-agent-research-project-workshop.md) → [Report review workshop](en/articles/open-etf-agent-report-review-workshop.md) → [Runnable teaching project](https://github.com/hpoenixf/fundlix#quickstart) |
-| Understand a system and its long-term evolution | [Six-layer panorama V3](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [Uncertainty and complexity](en/articles/agent-architecture-uncertainty-and-complexity.md) → [What engineers add](en/articles/what-engineers-add-to-capable-models.md) → [Architecture principles](en/principles.md) → [Spec-driven development panorama](en/articles/agent-spec-driven-development-panorama.md) |
+| Understand a system and its long-term evolution | [Engineering overview and map](en/articles/agent-engineering-overview.md) → [Six-layer panorama V3](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [Uncertainty, finite resources and complexity](en/articles/agent-architecture-uncertainty-and-complexity.md) → [What engineers add](en/articles/what-engineers-add-to-capable-models.md) → [Architecture principles](en/principles.md) → [Spec-driven development panorama](en/articles/agent-spec-driven-development-panorama.md) |
 
 The introductory series is a connected path, not a glossary: follow each article’s series navigation through concepts, deeper explanations, workshops, and panoramas. Use the categories below when you need a specific mechanism.
 
@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2027-01-01 · New · [Why Did Yesterday’s Report Change? Six Stages and Six Responsibilities in an Agent Product](en/articles/agent-six-by-six-engineering-panorama.md)
-- 2027-01-01 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2027-01-01 · Updated · [Expert, Subagent, Review, Judge: If They All Use Another Model, Why Are They Different?](en/articles/agent-expert-subagent-review-judge.md)
+- 2027-01-02 · New · [How Do Eight Agent Architecture Principles Shape a Design Review?](en/articles/agent-architecture-principles.md)
+- 2027-01-02 · New · [How Does a Change of Plan Reach the Whole Agent?](en/articles/agent-capability-overview.md)
+- 2027-01-02 · New · [Control Theory for Agents: Is There Still Time to Act?](en/articles/agent-control-theory.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

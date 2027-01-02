@@ -253,7 +253,7 @@ The case explains **why even one remaining tool definition can live with the wro
 
 Keep that `complete` flag. Have the portfolio provider define exactly which collection it covers. Carry that meaning through the call path. The model can then use the research method to decide which of the user’s questions the evidence supports.
 
-The [architecture overview](/en/articles/agent-architecture-uncertainty-and-complexity) considers uncertainty and complexity together. Here we can see how they differ. A model missing the overlap ratio needs more evidence. A team that can’t locate the definition of “complete” needs to settle [who owns it](/en/principles#ownership). One more query might solve the first problem. No number of queries will solve the second.
+Try the [three challenges](/en/articles/agent-architecture-uncertainty-and-complexity) on that table. If the model lacks the overlap ratio, look for evidence. Suppose the definition is clear and access is approved, yet two pages of holdings require two separate calls and only one remains. That calls for a different allocation of resources. If the team cannot locate the definition of “complete,” settle [who owns it](/en/principles#ownership). What would ten extra calls do for that last problem?
 
 Before adding or removing a layer, [review its responsibilities and what it can reject](/en/principles#method-2). When the next rule changes, who can detect it, who can correct it, and who only needs to read the corrected result?
 
@@ -268,4 +268,4 @@ This essay draws lessons from ETF Agent's design history; it does not claim that
 
 ---
 
-[Agent architecture](/en/panorama) 08/13 · [← Effects](/en/articles/019-agent-answer-publication) · [Failures →](/en/articles/agent-veto-authority-and-run-termination)
+[Agent architecture](/en/panorama) 16/24 · [← Effects and goals](/en/articles/019-agent-answer-publication) · [Failure scope →](/en/articles/agent-veto-authority-and-run-termination)

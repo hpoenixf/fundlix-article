@@ -216,4 +216,4 @@ Share counterexamples in the [public GitHub collection](https://github.com/hpoen
 
 ---
 
-[Agent architecture](/en/panorama) 13/13 · [← Task acceptance](/en/articles/032-ai-development-from-bug-loop-to-task-convergence) · [Quick reference →](/en/principles)
+[Agent architecture](/en/panorama) 24/24 · [← Task acceptance](/en/articles/032-ai-development-from-bug-loop-to-task-convergence) · [Quick reference →](/en/principles)

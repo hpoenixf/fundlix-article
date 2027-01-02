@@ -199,6 +199,8 @@ Sometimes the last discretionary call belongs elsewhere. Suppose sending the rep
 
 Give the harness that controls tool calls a small calculation. Subtract the time required to verify, compose and deliver from the remaining time. Can we afford another attempt? Repeat for cost and rounds. Time is an estimate, so replay slow requests. If the last round also times out, can the user still get the verified material and an account of what remains unfinished?
 
+Try crossing one sentence out of the handoff. Remove “refresh overwrites the old copy” and the next person might destroy the only evidence. Remove “the second line fell by 120,000” after recording both pairs of figures and the next person can still subtract. What makes a detail worth keeping is partly [what someone can still do with it](/en/articles/agent-control-theory).
+
 ## 6. Hand it to a colleague
 
 Cut a real trace in half. Hide the conversation and give a colleague only the summary intended for the next turn.
@@ -238,4 +240,4 @@ python3 -c "import run; print(run.compare(('refresh','read'), True, True, budget
 
 ---
 
-[Agent architecture](/en/panorama) 05/13 · [← Control theory I](/en/articles/agent-tool-choice-and-control) · [Context →](/en/articles/agent-context-governance-principles)
+[Agent architecture](/en/panorama) 13/24 · [← Tools and choices](/en/articles/agent-tool-choice-and-control) · [Context →](/en/articles/agent-context-governance-principles)

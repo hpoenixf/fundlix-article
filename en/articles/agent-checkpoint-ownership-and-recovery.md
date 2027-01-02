@@ -142,6 +142,18 @@ Think of an execution checkpoint as a work handover. It can point to a completed
 
 ## 3. Which path follows an interruption?
 
+Imagine a checkpoint that says “Section two saved. Notify the reader next.” After a restart you find the original section and its commit receipt. You also find a notification request with no outcome recorded. Which instruction can you safely follow?
+
+Start by restoring the view. Check current access, fetch the saved revision and rebuild the page from the original events. Replaying the same event twice should still show one section. A replay that sends a notification each time would turn two page refreshes into two real messages.
+
+The missing outcome needs a different lookup. The sender might have accepted the request moments before the process died. Check the original request ID with the service that handled it. If it confirms delivery, preserve that result. If it can’t tell, retain the uncertainty. Even a confirmed rejection only settles what happened to the old request. A new attempt still depends on current permission and who may act for this job.
+
+![A reconnect restores the view. A matching authorized wake can resume work. When the process dies without a valid executor, this historical design reconciles effects and settles the original run.](../../visuals/en/agent-checkpoint-ownership-and-recovery/recovery-paths.svg)
+
+*Three uses of the same snapshot in the historical design described here.* [Enlarge](../../visuals/en/agent-checkpoint-ownership-and-recovery/recovery-paths.svg)
+
+Now check who can continue. A service restart makes code available again. Resuming the original job also requires a supported handoff and an executor entitled to act, with the old one fenced out. Otherwise two workers can both read “notify next.” The [cross-layer overview](/en/articles/agent-capability-overview) connects these responsibilities. Follow the same request through the saved content, the external effect and the authority to execute.
+
 **The page disconnects.** If the server process and original run remain valid, research may continue. Reopening the page reads existing content and progress; restoring the display needs no new model call.
 
 **The server process stops.** Recovery first checks for a valid executor, then reconciles fencing, committed work and unresolved requests. The historical private research system permitted limited loss of uncommitted progress after an ordinary interruption. It does not automatically reconstruct the original root task, child tasks and wait relationships in a new process. The original run is settled according to actual deliverables; an explicit continuation proceeds as a new Run with its own admission.

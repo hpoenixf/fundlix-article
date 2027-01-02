@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="640" viewBox="0 0 650 640" role="img" aria-labelledby="title"><title id="title">三问看这次改期，一问看以后怎样升级</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="650" height="640" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">这次改期，先看三个问题</text>
+<rect x="24" y="70" width="602" height="108" rx="12" fill="#e7f2ff" stroke="none"/>
+<text x="47" y="109" font-size="25" font-weight="750" fill="#155ba3" text-anchor="start">信息论</text>
+<text x="47" y="151" font-size="27" font-weight="500" fill="#132f45" text-anchor="start">余号数量能说明我可同时保留几个号吗？</text>
+<rect x="24" y="194" width="602" height="108" rx="12" fill="#fff0df" stroke="none"/>
+<text x="47" y="233" font-size="25" font-weight="750" fill="#9a4616" text-anchor="start">决策理论</text>
+<text x="47" y="275" font-size="27" font-weight="500" fill="#132f45" text-anchor="start">查排队人数，还是查候补是否转正？</text>
+<rect x="24" y="318" width="602" height="108" rx="12" fill="#e0f4ef" stroke="none"/>
+<text x="47" y="357" font-size="25" font-weight="750" fill="#02685f" text-anchor="start">控制论</text>
+<text x="47" y="399" font-size="27" font-weight="500" fill="#132f45" text-anchor="start">回执明天才到，今天还能赶到现场吗？</text>
+<text x="32" y="483" font-size="26" font-weight="740" fill="#132f45">每次升级，还有一问</text>
+<rect x="24" y="506" width="602" height="108" rx="12" fill="#f0ebfc" stroke="none"/>
+<text x="47" y="545" font-size="25" font-weight="750" fill="#66459a" text-anchor="start">软件设计</text>
+<text x="47" y="587" font-size="27" font-weight="500" fill="#132f45" text-anchor="start">换个平台，谁能保证原预约不丢？</text>
+</g></svg>

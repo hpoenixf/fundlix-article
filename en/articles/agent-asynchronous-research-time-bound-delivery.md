@@ -47,6 +47,20 @@ We chose not to infer these states from the model's prose. The original Conversa
 
 The clock is anchored to the originally accepted user message. Reloading the browser, retrying transport, or receiving later model text cannot reset that commitment. The model can decide how to conduct research; it cannot rewrite the Host clock or committed state.
 
+### What should open when the reader taps the notice?
+
+Consider a separate example. “At ten, before the meeting, I need to be able to open the corrected risk table from the notification.” At 9:58 the assistant saves revision 2. At ten the phone displays a notice. The reader taps it and sees revision 1, with the old number in the very cell they wanted to discuss.
+
+The scheduling test might pass. So might the database test. To find the fault, follow the same notice and revision from the saved table to the screen. Which revision did the notice reference? Which did the history lookup return? Did the client reuse a cached table? Asking the model to calculate the risk again tells us little about any of these questions.
+
+![Sending, receiving, seeing the link and opening the requested revision each have different evidence. A visible link can still lead to an old table.](../../visuals/en/agent-asynchronous-research-time-bound-delivery/delivery-evidence.svg)
+
+*This example tests access to the correction by ten. It makes no claim about what the reader understood.* [Enlarge](../../visuals/en/agent-asynchronous-research-time-bound-delivery/delivery-evidence.svg)
+
+A provider’s acceptance receipt only gets us as far as that provider. A device acknowledgment places the notice on a device that may have the app in the background. A visible link tells us what the page showed. For this request, open the link with the intended account at the agreed time and check the corrected cell against revision 2. If all we have is a send record, report the send time and leave receipt open.
+
+Change the request to “just let me know whether the work is done” and a timely, accurate status can suffice. The [cross-layer overview](/en/articles/agent-capability-overview) explains how to trace a promise across components. The phone example illustrates how to design that check. The browser exercise below has its own narrower scope.
+
 ## 2. An early answer does not imply an early notification
 
 The first subtle distinction is that **a saved answer can already be readable while its scheduled notification is not yet due.**

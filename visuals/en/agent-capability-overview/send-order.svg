@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 301" width="360" height="301" role="img" aria-labelledby="title desc"><title id="title">What came first at 4:52?</title><desc id="desc">Block a pending post after an amendment. Check the receipt if it already went out.</desc><rect width="360" height="301" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">What came first at 4:52?</text>
+<rect x="10" y="65" width="144" height="37" rx="8" fill="#dfeafb"/>
+<text x="82.0" y="89" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">Change accepted</text>
+<rect x="206" y="65" width="144" height="37" rx="8" fill="#dfeafb"/>
+<text x="278.0" y="89" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">Job asks to post</text>
+<path d="M158 83 L201 83" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M195 77 L201 83" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M195 89 L201 83" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="18" y="113" width="324" height="37" rx="8" fill="#d4f2e7"/>
+<text x="180.0" y="137" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">Block the post. Check the roster.</text>
+<rect x="10" y="194" width="144" height="37" rx="8" fill="#dfeafb"/>
+<text x="82.0" y="218" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">Channel accepts</text>
+<rect x="206" y="194" width="144" height="37" rx="8" fill="#dfeafb"/>
+<text x="278.0" y="218" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">Change accepted</text>
+<path d="M158 212 L201 212" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M195 206 L201 212" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M195 218 L201 212" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="18" y="242" width="324" height="37" rx="8" fill="#ffe5d3"/>
+<text x="180.0" y="266" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">Check receipt. Report prior handoff.</text>
+</g></svg>

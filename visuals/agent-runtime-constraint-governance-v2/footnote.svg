@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 307" width="360" height="307" role="img" aria-labelledby="title desc"><title id="title">同样的输入上限，脚注在哪里？</title><desc id="desc">给资料留八百个 Token，整段截取遗漏脚注，定向读取保留费率和条件。</desc><rect width="360" height="307" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">同样的输入上限，脚注在哪里？</text>
+<text x="180" y="69" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">按顺序截取前 800 个 Token</text>
+<rect x="16" y="82" width="243.99999999999997" height="41" rx="4" fill="#dfeafb"/>
+<text x="138.0" y="108" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">背景 600</text>
+<rect x="262.0" y="82" width="80.0" height="41" rx="4" fill="#d4f2e7"/>
+<text x="302.0" y="108" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">费率 200</text>
+<text x="180" y="150" font-size="15" font-weight="600" text-anchor="middle" fill="#883f19">脚注没进来，适用份额不明</text>
+<text x="180" y="192" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">先定位费率，再取对应脚注</text>
+<rect x="16" y="205" width="80.0" height="41" rx="4" fill="#d4f2e7"/>
+<text x="56.0" y="231" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">费率 200</text>
+<rect x="98.0" y="205" width="80.0" height="41" rx="4" fill="#d4f2e7"/>
+<text x="138.0" y="231" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">脚注 200</text>
+<rect x="180.0" y="205" width="162.0" height="41" rx="4" fill="#dfeafb"/>
+<text x="261.0" y="231" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">余量 400</text>
+<text x="180" y="273" font-size="15" font-weight="600" text-anchor="middle" fill="#075c53">已知费率和适用份额</text>
+</g></svg>

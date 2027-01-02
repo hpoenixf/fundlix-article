@@ -69,7 +69,7 @@ readingBrief:
 
 **任务输入与触发**留下用户究竟点了什么。**身份、会话与上下文**决定这次以谁的身份、接着哪段对话、用哪些材料工作。**Agent 决策与运行**把未完成的问题变成下一步动作。**工具与领域能力**执行查询或计算。**结果发布与交付**决定什么可以交出去，交到哪一步了。**用户界面**把这些区别变成读者看得见的东西。
 
-界面也在最开头。模型可能往返工具好多次。查看原报可以从验权直接走到读回。把这六行读成固定的调用顺序，就很容易给本来只需读取一个文件的操作安排一轮推理。
+界面从一开始就参与。用户在这里输入要求、看流式进度、批准下一步，也能中断任务、接手处理和打开交付的文件。模型可能往返工具好多次。查看原报可以从验权直接走到读回。把这六行读成固定的调用顺序，就很容易给本来只需读取一个文件的操作安排一轮推理。
 
 后来我们又写了[产品如何从四层演进到六层](/articles/agent-from-four-to-six-layers)。这次的麻烦是，想改早报时间，会碰到模型重试。想换数据供应商，页面上到处要跟着改字段。要弄清哪些东西本来可以分开换，得把同一套代码换个方向看。
 
@@ -82,6 +82,8 @@ readingBrief:
 [打开交互矩阵，切换六个排查场景](https://fundlix.net/article/visuals/agent-six-by-six-engineering-panorama/index.html)
 
 如果你习惯从大模型、记忆与检索、工具、多智能体与工作流、界面、治理、评测这些主题学习 Agent，可以拿“记忆”试一次。写入用户偏好、把上轮研究压成摘要、保留原始公告，三个动作都叫记住。到了这张图上，它们有不同的写入者、有效期和使用条件。后面排查时，我能单独撤掉一条偏好，检查它有没有影响事实判断。
+
+有个判断可以从图外带进来。[四种理论视角](/articles/agent-theory-overview)让我们先问，哪两种情形在这里必须分得开？昨天的原件和今天的补充要是共用一个“当前值”，再往右找十个模块，也没人能从这个值推回原件。沿着这条线往前追，第一处抹掉版本的交接，就是值得停下来的地方。
 
 矩阵留白也有用。比如产品经理说“我们换个模型，旧报告就会读得更快”。你沿着重开原报的路径走一遍，看不到模型参与的那一格。这时应当先量读文件、验权、排版和网络各花了多久。真量到模型耗时，倒是有了一个值得查的新发现。
 
@@ -385,3 +387,7 @@ Fundlix DevOps 的公开协议进一步区分了准入、安装的制品和实�
 [Suite · 工程样例](https://github.com/hpoenixf/fundlix-suite/blob/d47223cfdf0493be6b1b48a4c065bedb8a4015a1/packaging/npm/README.md)　[DevOps · 离线发布协议](https://github.com/hpoenixf/fundlix-devops/blob/b3f1664cb555f8b1919644b6cabd010b75d74f61/protocol/PROTOCOL.md)
 
 [Pass · 修订与同步](https://github.com/hpoenixf/fundlix-pass/blob/b16a3d6525518576024c9469ed80ffb46e23237d/docs/records-and-sync.md)　[实验接口适用范围](https://github.com/hpoenixf/fundlix-pass/blob/b16a3d6525518576024c9469ed80ffb46e23237d/docs/mcp-stdio.md)
+
+---
+
+[Agent 架构全景](/panorama) 20/24 · [← 最小充分机制](/articles/code-cheaper-systems-harder-to-evolve) · [跨环节能力 →](/articles/agent-capability-overview)

@@ -176,4 +176,4 @@ The [architecture overview](/en/articles/agent-architecture-uncertainty-and-comp
 
 ---
 
-[Agent architecture](/en/panorama) 03/13 · [← Engineering value](/en/articles/what-engineers-add-to-capable-models) · [Choice →](/en/articles/agent-tool-choice-and-control)
+[Agent architecture](/en/panorama) 11/24 · [← Design review](/en/articles/agent-architecture-principles) · [Tools and choices →](/en/articles/agent-tool-choice-and-control)

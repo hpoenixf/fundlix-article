@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">签到台还缺谁的名牌？</title><desc id="desc">用报名编号逐一核对。在途名单能防止重印，但不能算作实收。</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="450" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">签到台还缺谁的名牌？</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">用报名编号逐一核对。在途名单能防止重印，但不能算作实收。</text>
+<rect x="36" y="134" width="248" height="96" rx="12" fill="#dfedfc"/>
+<text x="160.0" y="173" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">最终名单</text>
+<text x="160.0" y="206" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">100 人</text>
+<rect x="374" y="134" width="252" height="96" rx="12" fill="#d8f1e8"/>
+<text x="500.0" y="173" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">核对报名编号</text>
+<text x="500.0" y="206" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">88 张实收，缺 12 张</text>
+<rect x="716" y="134" width="248" height="96" rx="12" fill="#dfedfc"/>
+<text x="840.0" y="173" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">核对在途任务</text>
+<text x="840.0" y="206" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">只补未覆盖的人</text>
+<rect x="716" y="314" width="248" height="96" rx="12" fill="#fee7d9"/>
+<text x="840.0" y="353" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">打印和送件</text>
+<text x="840.0" y="386" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">卡纸会改变进度</text>
+<rect x="374" y="314" width="252" height="96" rx="12" fill="#d8f1e8"/>
+<text x="500.0" y="353" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">签到台扫码</text>
+<text x="500.0" y="386" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">只收合格名牌</text>
+<path d="M284 182H368" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M626 182H710" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M840 230V308" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M716 362H632" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M500 314V236" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="482" y="280" fill="#096b60" font-size="20" font-weight="700" text-anchor="end">实收反馈</text>
+<rect x="36" y="314" width="248" height="96" rx="12" fill="#fee7d9"/>
+<text x="160" y="353" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">姓名有出入</text>
+<text x="160" y="386" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">暂停该项，请负责人核对</text>
+<path d="M410 230V257H160V308" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

@@ -40,6 +40,8 @@ For similar work, we now start with a **minimal acceptance card**. The following
 | Did calculation and file handoff work? | Code executed, the artifact was saved, and its download and reopening matched | The model said, “I generated the report” |
 | Did the user task finish? | The original task's required content, delivery, and independent quality conditions were satisfied | A local interface passed or the Run ended normally |
 
+Add the request “Before nine, for me alone, with at most two paid lookups.” A perfect report at 9:01, a copy posted to the team at 8:50 and a key figure obtained on the third paid lookup each fail a different condition. **Check the goal, authority, side effects and agreed resource limits together.** If the request was simply “Keep costs down if you can,” use cost to compare plans that meet the hard requirements.
+
 Pick one row. Which handoff should the change restore, or what should the user gain? Before closing the task, read the original request again. If it asked why a drawdown occurred, a table with the correct drawdown figures still leaves part of the question unanswered.
 
 ### Break the outcome on purpose
@@ -193,4 +195,4 @@ Next time a coding agent works on weekly reports, try a more specific request th
 
 ---
 
-[Agent architecture](/en/panorama) 12/13 · [← Sufficiency](/en/articles/code-cheaper-systems-harder-to-evolve) · [Controlled comparisons →](/en/articles/local-improvement-is-not-system-progress)
+[Agent architecture](/en/panorama) 23/24 · [← Testing and evolution](/en/articles/agent-evaluation-and-evolution) · [Controlled comparison →](/en/articles/local-improvement-is-not-system-progress)

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1800" viewBox="0 0 1400 1800" role="img" aria-labelledby="title desc"><title id="title">Agent 工程全景</title><desc id="desc">从人的委托出发，同时面对不确定性、资源有限性、复杂性。用信息论、决策理论与控制论指导当下行动，用软件设计组织长期演进。八条原则、两套六层与跨环节能力由任务验收和版本对照来检验。</desc><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="1400" height="1800" rx="0" fill="#f4f7f6" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1400" height="208" rx="0" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="76" y="41" fill="#8ad8c4" font-weight="750" font-size="18" text-anchor="start" letter-spacing="2">FUNDLIX    /    AGENT ENGINEERING</text>
+<text x="74" y="106" fill="#fff" font-weight="750" font-size="52" text-anchor="start" letter-spacing="0">Agent 工程全景</text>
+<text x="1100" y="77" fill="#9cd6ff" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">3</text>
+<text x="1100" y="107" fill="#9cd6ff" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">难题</text>
+<text x="1190" y="77" fill="#f1bf82" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1190" y="107" fill="#f1bf82" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">视角</text>
+<text x="1280" y="77" fill="#8ad8c4" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">8</text>
+<text x="1280" y="107" fill="#8ad8c4" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">原则</text>
+<path d="M76 130H1324" stroke="#396076" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="76" y="177" fill="#9ce4d1" font-weight="740" font-size="25" text-anchor="start" letter-spacing="0">从人的委托出发</text>
+<text x="1324" y="177" fill="#f1f8fb" font-weight="500" font-size="23" text-anchor="end" letter-spacing="0">澄清目标　　核对授权与信任边界　　评估风险　　约定何时由人接手</text>
+<text x="76" y="264" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">01</text>
+<text x="120" y="264" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">三大根本难题</text>
+<text x="1324" y="264" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">一次委托，三件难事</text>
+<rect x="76" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="91" y="305" width="6" height="76" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<text x="113" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">不确定性</text>
+<text x="113" y="372" fill="#435d70" font-weight="500" font-size="20" text-anchor="start" letter-spacing="0">目标、事实、模型行为和后果可知吗？</text>
+<rect x="497" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="512" y="305" width="6" height="76" rx="3" fill="#9f4b12" stroke="none" stroke-width="1"/>
+<text x="534" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">资源有限性</text>
+<text x="534" y="372" fill="#435d70" font-weight="500" font-size="20" text-anchor="start" letter-spacing="0">时间、Token、调用和费用都有上限</text>
+<rect x="918" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="933" y="305" width="6" height="76" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<text x="955" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">复杂性</text>
+<text x="955" y="372" fill="#435d70" font-weight="500" font-size="20" text-anchor="start" letter-spacing="0">改动一处，会牵动多少地方？</text>
+<text x="76" y="456" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">02</text>
+<text x="120" y="456" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">四种理论视角</text>
+<text x="1324" y="456" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">前三种看一次任务，第四种看系统怎样演进</text>
+<rect x="76" y="478" width="904" height="42" rx="8" fill="#d9ede9" stroke="none" stroke-width="1"/>
+<text x="528" y="506" fill="#046d64" font-weight="750" font-size="21" text-anchor="middle" letter-spacing="0">任务内环　·　观察、判断与行动</text>
+<rect x="76" y="530" width="290" height="106" rx="13" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="94" y="573" fill="#1557a0" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">信息论</text>
+<text x="94" y="611" fill="#122d43" font-weight="500" font-size="22" text-anchor="start" letter-spacing="0">能分清哪几种情形？</text>
+<rect x="315" y="566" width="6" height="9" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="324" y="556" width="6" height="19" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="333" y="547" width="6" height="28" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="342" y="562" width="6" height="13" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="383" y="530" width="290" height="106" rx="13" fill="#fff0df" stroke="none" stroke-width="1"/>
+<text x="401" y="573" fill="#9f4b12" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">决策理论</text>
+<text x="401" y="611" fill="#122d43" font-weight="500" font-size="22" text-anchor="start" letter-spacing="0">下一步值得做什么？</text>
+<path d="M607 563h20l15 -11m-15 11 15 11" stroke="#9f4b12" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="643" cy="552" r="5" fill="#9f4b12"/>
+<circle cx="643" cy="574" r="4" fill="#d7a07b"/>
+<rect x="690" y="530" width="290" height="106" rx="13" fill="#dff5ef" stroke="none" stroke-width="1"/>
+<text x="708" y="573" fill="#046d64" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">控制论</text>
+<text x="708" y="611" fill="#122d43" font-weight="500" font-size="22" text-anchor="start" letter-spacing="0">发现偏差，还能纠正吗？</text>
+<path d="M953 564a15 15 0 1 1 -6 -12m-1 -8 3 10 -11 0" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1031" y="478" width="293" height="42" rx="8" fill="#e9e2f6" stroke="none" stroke-width="1"/>
+<text x="1177.5" y="506" fill="#6a489f" font-weight="750" font-size="21" text-anchor="middle" letter-spacing="0">跨版本外环　·　改进设计</text>
+<rect x="1031" y="530" width="293" height="106" rx="13" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1049" y="573" fill="#6a489f" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">软件设计</text>
+<text x="1049" y="611" fill="#122d43" font-weight="500" font-size="22" text-anchor="start" letter-spacing="0">哪些部分可以独立改？</text>
+<rect x="1262" y="549" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1278" y="549" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1262" y="565" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1278" y="565" width="12" height="12" rx="3" fill="#b69bdc" stroke="none" stroke-width="1"/>
+<text x="76" y="692" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">03</text>
+<text x="120" y="692" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">八条架构原则</text>
+<text x="1324" y="692" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">哪些选择交给模型？哪些承诺由系统保证？</text>
+<rect x="76" y="717" width="1248" height="224" rx="15" fill="#fff" stroke="#d7e1e5" stroke-width="1"/>
+<path d="M700 737v184" stroke="#d7e1e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="100" y="762" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">01</text>
+<text x="146" y="762" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">语义交给模型，事实和规则交给系统</text>
+<text x="100" y="812" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">02</text>
+<text x="146" y="812" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">给模型必要的行动选择</text>
+<text x="100" y="862" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">03</text>
+<text x="146" y="862" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">上下文是工作台，事实有出处</text>
+<text x="100" y="912" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">04</text>
+<text x="146" y="912" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">分清提议、批准、执行、生效与目标达成</text>
+<text x="724" y="762" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">05</text>
+<text x="770" y="762" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">复杂度归属真正掌握它的模块</text>
+<text x="724" y="812" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">06</text>
+<text x="770" y="812" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">局部失败只影响依赖它的部分</text>
+<text x="724" y="862" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">07</text>
+<text x="770" y="862" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">按变化原因划分边界，让能力独立演进</text>
+<text x="724" y="912" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">08</text>
+<text x="770" y="912" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">坚持最小充分机制，升级后重新检验</text>
+<text x="76" y="998" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">04</text>
+<text x="120" y="998" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">两套六层，看同一个系统</text>
+<text x="1324" y="998" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">沿任务找断点，沿职责看哪些部分可以独立改</text>
+<rect x="76" y="1020" width="1248" height="226" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="98" y="1064" fill="#1557a0" font-weight="750" font-size="22" text-anchor="start" letter-spacing="0">任务走到哪儿</text>
+<rect x="290" y="1037" width="1014" height="43" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="797" y="1066" fill="#1557a0" font-weight="680" font-size="21" text-anchor="middle" letter-spacing="0">用户界面贯穿全程　·　输入　/　流式反馈　/　审批　/　中断　/　交付</text>
+<rect x="290.0" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="387.4" y="1123" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">输入与触发</text>
+<rect x="494.8" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="592.2" y="1123" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">身份与上下文</text>
+<rect x="699.6" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="797.0" y="1123" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">决策与运行</text>
+<rect x="904.4" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="1001.8" y="1123" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">工具与领域</text>
+<rect x="1109.2" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="1206.6" y="1123" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">发布与交付</text>
+<path d="M98 1159H1304" stroke="#d7e1e5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="98" y="1210" fill="#6a489f" font-weight="750" font-size="22" text-anchor="start" letter-spacing="0">哪些职责能分开</text>
+<rect x="290.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="370.33" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">用户交互</text>
+<rect x="460.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="541.0" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">业务</text>
+<rect x="631.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="711.67" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">服务编排</text>
+<rect x="802.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="882.33" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">执行引擎</text>
+<rect x="972.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">模型</text>
+<rect x="1143.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1223.67" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">数据与证据</text>
+<text x="76" y="1302" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">05</text>
+<text x="120" y="1302" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">跨环节能力</text>
+<text x="1324" y="1302" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">每次交接，都要守住同一份委托</text>
+<rect x="76" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="226" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">人机协同</text>
+<text x="226" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">追问、审批、人工接管</text>
+<rect x="392" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">证据追溯</text>
+<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">原文与版本可核对</text>
+<rect x="708" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="858" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">授权与预算</text>
+<text x="858" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">核对动作范围与预算</text>
+<rect x="1024" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">恢复与交付</text>
+<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">中断后仍能核对结果</text>
+<text x="76" y="1490" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">06</text>
+<text x="120" y="1490" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">两种检验方法</text>
+<text x="1324" y="1490" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">硬性条件必须同时满足，偏好可以权衡</text>
+<rect x="76" y="1514" width="612" height="135" rx="14" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="99" y="1569" fill="#99e4d1" font-weight="750" font-size="27" text-anchor="start" letter-spacing="0">A　这次任务办妥了吗？</text>
+<text x="99" y="1615" fill="#fff" font-weight="500" font-size="24" text-anchor="start" letter-spacing="0">核对目标、授权、副作用、预算和时限</text>
+<rect x="76" y="1660" width="612" height="66" rx="12" fill="#d9ede9" stroke="none" stroke-width="1"/>
+<text x="382" y="1702" fill="#046d64" font-weight="700" font-size="21" text-anchor="middle" letter-spacing="0">观察结果　→　纠正偏差　→　再行动</text>
+<rect x="712" y="1514" width="612" height="135" rx="14" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="735" y="1569" fill="#d9c9ff" font-weight="750" font-size="27" text-anchor="start" letter-spacing="0">B　改过后真的更好了吗？</text>
+<text x="735" y="1615" fill="#fff" font-weight="500" font-size="24" text-anchor="start" letter-spacing="0">让两个版本做同一批任务，比较实际增益</text>
+<rect x="712" y="1660" width="612" height="66" rx="12" fill="#e9e2f6" stroke="none" stroke-width="1"/>
+<text x="1018" y="1702" fill="#6a489f" font-weight="700" font-size="21" text-anchor="middle" letter-spacing="0">多次任务　→　评测归因　→　改设计　→　复验</text>
+<path d="M76 1693H49Q30 1693 30 1674V518Q30 499 49 499H64" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M53 489l12 10 -12 10" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1324 1693H1351Q1370 1693 1370 1674V518Q1370 499 1351 499H1336" stroke="#6a489f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1347 489l-12 10 12 10" stroke="#6a489f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="700" y="1771" fill="#122d43" font-weight="640" font-size="22" text-anchor="middle" letter-spacing="0">一次任务里修正行动。多次任务后，改进系统。</text></g></svg>

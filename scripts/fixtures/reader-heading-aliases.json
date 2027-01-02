@@ -149,5 +149,42 @@
       "_7-why-an-e04-evidence-copy-still-cannot-establish-a-report-s-total-cost",
       "7-why-an-e04-evidence-copy-still-cannot-establish-a-reports-total-cost"
     ]
+  },
+  {
+    "path": "articles/agent-architecture-uncertainty-and-complexity.md",
+    "ids": [
+      "agent-架构设计的两大难题-不确定性与复杂性",
+      "agent-架构设计的两大难题不确定性与复杂性",
+      "三、为了控制模型-我们制造了多少复杂性",
+      "三为了控制模型我们制造了多少复杂性",
+      "四、管理不确定性-先弄清模型手里有什么",
+      "四管理不确定性先弄清模型手里有什么",
+      "_04-提议、批准、执行、生效是不同的事实",
+      "04-提议批准执行生效是不同的事实",
+      "五、管理复杂性-别让一条新规则传遍整个系统",
+      "五管理复杂性别让一条新规则传遍整个系统",
+      "六、把时间拨回七点四十九分",
+      "六把时间拨回七点四十九分",
+      "七、我们怎么知道自己做对了",
+      "七我们怎么知道自己做对了"
+    ]
+  },
+  {
+    "path": "en/articles/agent-architecture-uncertainty-and-complexity.md",
+    "ids": [
+      "the-two-challenges-of-agent-architecture-uncertainty-and-complexity",
+      "_3-how-much-complexity-have-we-created-trying-to-control-the-model",
+      "3-how-much-complexity-have-we-created-trying-to-control-the-model",
+      "_4-managing-uncertainty-starts-with-what-the-model-has-to-work-with",
+      "4-managing-uncertainty-starts-with-what-the-model-has-to-work-with",
+      "_04-distinguish-a-proposal-approval-execution-and-actual-effect",
+      "04-distinguish-a-proposal-approval-execution-and-actual-effect",
+      "_5-managing-complexity-means-keeping-one-new-rule-from-spreading-everywhere",
+      "5-managing-complexity-means-keeping-one-new-rule-from-spreading-everywhere",
+      "_6-turn-the-clock-back-to-7-49",
+      "6-turn-the-clock-back-to-749",
+      "_7-how-do-we-know-we-got-it-right",
+      "7-how-do-we-know-we-got-it-right"
+    ]
   }
 ]

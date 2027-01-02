@@ -22,6 +22,7 @@ import HomeCuratedReading from './HomeCuratedReading.vue'
 import HomeSeriesEntries from './HomeSeriesEntries.vue'
 import HomeOverview from './HomeOverview.vue'
 import PanoramaSeries from './PanoramaSeries.vue'
+import EngineeringAtlas from './EngineeringAtlas.vue'
 import FinanceTopic from './FinanceTopic.vue'
 import ArticleContext from './ArticleContext.vue'
 import ArticleProvenance from './ArticleProvenance.vue'
@@ -83,6 +84,7 @@ export default {
     app.component('HomeSeriesEntries', HomeSeriesEntries)
     app.component('RecommendedReading', RecommendedReading)
     app.component('PanoramaSeries', PanoramaSeries)
+    app.component('EngineeringAtlas', EngineeringAtlas)
     app.component('FinanceTopic', FinanceTopic)
     app.component('OpenSourceBridge', OpenSourceBridge)
     app.component('PanoramaViewer', PanoramaViewer)

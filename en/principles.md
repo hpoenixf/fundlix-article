@@ -7,39 +7,46 @@ description: Follow a queued morning report through eight design decisions, then
 
 At 07:49 a push notification is queued. At 07:50 the user says, “Skip today’s push. Keep the report. Back to normal tomorrow.” **When can you safely tell them it is done?**
 
-Start with the notification example below. What should we give a capable model? What must the system guarantee when behaviour varies? What can we remove as the model improves? For the theoretical background, see [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity) and [What Do Engineers Add When Models Are Already So Capable?](/en/articles/what-engineers-add-to-capable-models); neither is required before reading this reference.
+First check who may change which edition. Can we still stop the push? Time, tokens, calls and money are limited. With one lookup left, which record matters most? See the [engineering overview and map](/en/articles/agent-engineering-overview).
 
-Eight principles and two tests guide the series. Principle 02 takes two essays to explore the choices available at the start and the ones that survive an action. To trace a request, see the [six-layer walkthrough](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
+<details>
+<summary>Browse the challenges, theory and engineering guides</summary>
 
-![Control theory and information hiding organize four principles each. Both groups face the same outcome and comparison tests.](../visuals/en/principles/reading-map.svg)
+- [Three challenges](/en/articles/agent-architecture-uncertainty-and-complexity) · [Uncertainty](/en/articles/agent-uncertainty) · [Finite resources](/en/articles/agent-runtime-constraint-governance-v2) · [Complexity](/en/articles/agent-software-design) · [Engineering value](/en/articles/what-engineers-add-to-capable-models)
+- [Four perspectives](/en/articles/agent-theory-overview) · [Information theory](/en/articles/agent-information-theory) · [Decision theory](/en/articles/agent-decision-theory) · [Control theory](/en/articles/agent-control-theory) · [Software design](/en/articles/agent-software-design)
+- [Design review](/en/articles/agent-architecture-principles) · [Two views of six](/en/articles/agent-six-by-six-engineering-panorama) · [Cross-cutting capabilities](/en/articles/agent-capability-overview) · [Testing and evolution](/en/articles/agent-evaluation-and-evolution)
 
-*Use either lens to locate a problem. Apply both tests to any principle.* [Enlarge](../visuals/en/principles/reading-map.svg)
+</details>
+
+![Start from the goal, distinguish the facts, keep time to act, define responsibilities and check the outcome and the change.](../visuals/en/principles/reading-map.svg)
+
+*See [a design review using all eight principles](/en/articles/agent-architecture-principles) for a worked example.* [Enlarge](../visuals/en/principles/reading-map.svg)
 
 ## Managing uncertainty
 
-Start with a question from control theory. What must hold, what can we observe, and what can we change? A model may rephrase the request. The affected edition must stay the same.
+A mute, a disabled job and an offline phone can all look the same. [Information theory](/en/articles/agent-information-theory) helps us pick evidence that distinguishes them. [Control theory](/en/articles/agent-control-theory) asks what we can still change once we know.
 
 | Essay | Design question |
 | --- | --- |
 | <span id="judgment"></span><span id="principle-1"></span> **[01 · Let the model interpret intent and the system establish facts and enforce rules](/en/articles/runtime-model-protocol-boundary-agent-article-v2)** | What does “as usual tomorrow” mean? The model interprets it. Verify the account, time zone and active subscription against the records. |
 | <span id="choice"></span> **[02 · Keep meaningful choices and eliminate unnecessary ones](/en/articles/agent-tool-choice-and-control)** · [Part II on memory and order](/en/articles/agent-memory-and-control-order) | Why unsubscribe and resubscribe for one quiet morning? Offer a way to skip one push while leaving room for clarification. |
 | <span id="context"></span><span id="principle-5"></span> **[03 · Keep a source for every fact outside the working context](/en/articles/agent-context-governance-principles)** | The summary says “stop sending.” Can another worker recover the request and the exact edition covered by the exception? |
-| <span id="effects"></span><span id="principle-3"></span> **[04 · Distinguish proposal, approval, execution and effect](/en/articles/019-agent-answer-publication)** | Could a worker still send after the screen says “muted”? Find the write that makes the promise safe. |
+| <span id="effects"></span><span id="principle-3"></span> **[04 · Proposal, Approval, Execution, Effect and Goal Attainment Are Distinct Facts](/en/articles/019-agent-answer-publication)** | Turning off pushes forever also keeps the phone quiet today. The change took effect. What happens tomorrow? |
 
 ## Managing complexity
 
-Information hiding asks who needs to know the rule. Five independent interpretations of “today” can agree in one time zone and drift apart as soon as the user travels.
+[Information hiding](/en/articles/agent-software-design) asks who needs to know the rule. Five independent interpretations of “today” can agree in one time zone and drift apart as soon as the user travels.
 
 | Essay | Design question |
 | --- | --- |
 | <span id="ownership"></span><span id="principle-2"></span> **[05 · Put complexity with the module that owns the decision](/en/articles/agent-model-runtime-mcp-skill-boundaries)** | When a user travels, which clock applies? Have the subscription service resolve the edition once and let consumers refer to it. |
 | <span id="failure"></span><span id="principle-4"></span> **[06 · Limit a failure to the work that depends on it](/en/articles/agent-veto-authority-and-run-termination)** | If mute status is unavailable, hold the push. The report can still run under its own valid authorization. |
 | <span id="evolution"></span><span id="principle-7"></span> **[07 · Separate components that change for different reasons](/en/articles/agent-independent-evolution-panorama)** | Will old jobs honor a mute after a provider switch? Which components have to change if you replace the model instead? |
-| <span id="sufficiency"></span><span id="principle-6"></span> **[08 · Use the smallest sufficient mechanism](/en/articles/code-cheaper-systems-harder-to-evolve)** | Can the existing delivery record carry this exception? Find a case it cannot handle before introducing a new table. |
+| <span id="sufficiency"></span><span id="principle-6"></span> **[08 · Use the smallest sufficient mechanism](/en/articles/code-cheaper-systems-harder-to-evolve)** | Can the delivery record carry this exception? After an upgrade, retest without the old prompt, skill or fixed sequence. Still verify authority and effect. |
 
 ## Two ways to test the design
 
-Specify observable outcomes first. Then ask what the change contributed. The previous version might already have delivered exactly what the user wanted.
+For each task, verify the goal, permissions, side effects and agreed time and cost limits. All hard requirements must hold. Compare speed and savings among valid solutions. To assess a new version, [repeat the same tasks on both versions](/en/articles/agent-evaluation-and-evolution).
 
 | Essay | Design question |
 | --- | --- |

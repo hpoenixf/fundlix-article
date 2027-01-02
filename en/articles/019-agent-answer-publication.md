@@ -1,5 +1,5 @@
 ---
-description: "Two answers look identical on screen. Only one comes back after a disconnect. A preview conflict and a PostgreSQL restart show how to distinguish a proposal, permission, execution and effect before retrying."
+description: "Two answers look identical on screen. Only one comes back after a disconnect. A preview conflict and a PostgreSQL restart show what was proposed, approved, attempted and saved, and how to check whether the reader’s goal was met before retrying."
 evidence:
   implementation: "Publication mechanism implemented (as documented here)"
   scoped: "Controlled call paths and PostgreSQL recovery cases"
@@ -49,11 +49,15 @@ Research agents, however, often need to deliver a supported partial answer, cont
 | A versioned publication is committed | A durable Publication receipt | That the browser rendered it, or that the article is correct |
 | The client receives and displays it | Delivery and DOM observations for that version | That the user read or accepted it |
 
-Turn the user’s request into something you can test. “After refreshing the page, I can still read the version I just saw.” Four questions often hidden behind a single `success` flag emerge.
+### Proposal, Approval, Execution, Effect and Goal Attainment Are Distinct Facts
 
-[What can the model decide](/en/articles/runtime-model-protocol-boundary-agent-article-v2)? It can **propose** text. Given the account, sources and intended use, what did the system **authorize**? Did the publication component actually **execute** the write attempt? Did the save **take effect**, with a recoverable receipt for that revision?
+Take a concrete request. “When I refresh the page, I want to read this very version again.”
 
-An effect is measured against a promise. If the promise is “show it to me now,” a preview rendered on the client has already had an effect, even if saving fails later. If the promise is “save it for me,” a hundred previews cannot establish a commit. To deliver on “read it after a refresh,” we must also retrieve the committed text under current permissions and get it back to the client. **The same operation can fulfill one promise and leave another open.**
+[The model proposes text](/en/articles/runtime-model-protocol-boundary-agent-article-v2). The system approves a particular use under the account’s current permissions. A write attempt tells us the component acted. A durable receipt tied to this revision tells us the save took effect. To test the user’s goal, refresh the page under the same account with access still in force. Which revision appears?
+
+Suppose the database holds revision 2 but the refreshed page shows revision 1. The save worked. The reader still has the wrong answer. Check which version the recovery path fetched and which version the client rendered before writing anything else. Conversely, a temporary preview might fully satisfy someone who only asked to see a draft once.
+
+These distinctions guide [what to observe](/en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability). A preview and a commit can take different paths. The question determines which evidence to collect.
 
 Without a separate Publication component, if model turns or streaming transport each handled publication themselves, structural contracts, citation binding, revision identity, save ordering, and recovery decisions would become scattered across callers. Publication centralizes those shared responsibilities; it does not decide which argument is more persuasive on the model's behalf.
 
@@ -333,7 +337,9 @@ The first exceptions in some earlier runs still cannot be fully reconstructed fr
 
 The transferable criterion is simpler: **if content may appear early, be revised later, recover across processes, and depend on revocable material, then “writing an answer” and “publication facts” deserve separation. The implementation may be a deep module or a separate service.**
 
-To review [proposal, authorization, execution and effect](/en/principles#effects), give the client identical timeouts in two tests. Explicitly roll back the first transaction. Commit the second and drop its response. Restart and look up each original request. The first preview must never become a fictitious commit. The second lookup should recover the original revision without creating another one. Now take the lookup service offline. The system must preserve a third answer, “We can’t confirm yet.”
+To review [proposal, approval, execution, effect and goal attainment](/en/principles#effects), give the client identical timeouts in two tests. Roll back the first transaction and retain a definitive failure record outside it. A missing record alone cannot establish rollback. Commit the second and drop its response. Restart and look up each original request. The first preview must never become a fictitious commit. The second lookup should recover the original revision without creating another one. Now take the lookup service offline. The system must preserve a third answer, “We can’t confirm yet.”
+
+Finally, return to the second test. Refresh the page under the original account and open that exact revision. A write receipt can establish persistence. “Let me pick up where I left off” also calls for checking the revision and text the user can reopen.
 
 ## Conclusion: The Model Writes the Answer; the System Must Own the Publication Facts
 
@@ -343,4 +349,4 @@ The model might write a better explanation on a second attempt. But the user ask
 
 ---
 
-[Agent architecture](/en/panorama) 07/13 · [← Context](/en/articles/agent-context-governance-principles) · [Ownership →](/en/articles/agent-model-runtime-mcp-skill-boundaries)
+[Agent architecture](/en/panorama) 15/24 · [← Context](/en/articles/agent-context-governance-principles) · [Ownership →](/en/articles/agent-model-runtime-mcp-skill-boundaries)

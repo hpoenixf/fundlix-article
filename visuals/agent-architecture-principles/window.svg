@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 319" width="360" height="319" role="img" aria-labelledby="title desc"><title id="title">撤销后，再用一次旧地址</title><desc id="desc">旧地址若能绕开授权，还能使用九分钟。</desc><rect width="360" height="319" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">撤销后，再用一次旧地址</text>
+<text x="30" y="72" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">0</text>
+<text x="58.5" y="72" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">1</text>
+<text x="315" y="72" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">10</text>
+<text x="204" y="72" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">分钟</text>
+<path d="M30 87 L315 87" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M30 81 L30 93" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M58.5 81 L58.5 93" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M315 81 L315 93" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M58.5 93 L58.5 278" stroke="#a04e2e" stroke-width="2" fill="none"/>
+<text x="205" y="121" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">文件服务只认临时地址</text>
+<rect x="30" y="133" width="28.5" height="39" rx="2" fill="#dfeafb"/>
+<rect x="58.5" y="133" width="256.5" height="39" rx="2" fill="#ffe5d3"/>
+<text x="187" y="158" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">仍可下载 9 分钟</text>
+<text x="205" y="211" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">每次放行前核对授权</text>
+<rect x="30" y="223" width="28.5" height="39" rx="2" fill="#dfeafb"/>
+<rect x="58.5" y="223" width="256.5" height="39" rx="2" fill="#d4f2e7"/>
+<text x="187" y="248" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">拒绝新下载</text>
+<text x="180" y="301" font-size="15" font-weight="500" text-anchor="middle" fill="#153650">第 1 分钟撤销，第 10 分钟地址过期</text>
+</g></svg>

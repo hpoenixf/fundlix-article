@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">一份公告，两个报道日期</title><desc id="desc">两篇报道引用同一条款。判断适用费率时，另找生效日。</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="455" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">一份公告，两个报道日期</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">两篇报道引用同一条款。判断适用费率时，另找生效日。</text>
+<rect x="36" y="129" width="254" height="96" rx="12" fill="#dfedfc"/>
+<text x="163.0" y="168" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">6 月 25 日公告</text>
+<text x="163.0" y="201" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">管理费调整</text>
+<rect x="403" y="115" width="255" height="54" rx="12" fill="#e7edf0"/>
+<text x="530" y="150" fill="#122f45" font-size="22" font-weight="500" text-anchor="middle">6 月 26 日报道</text>
+<path d="M290 178H348V142H397" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="403" y="185" width="255" height="54" rx="12" fill="#e7edf0"/>
+<text x="530" y="220" fill="#122f45" font-size="22" font-weight="500" text-anchor="middle">6 月 27 日报道</text>
+<path d="M290 178H348V212H397" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="818" y="170" fill="#24588f" font-size="23" font-weight="700" text-anchor="middle">同一出处</text>
+<text x="818" y="204" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">并非两次调整</text>
+<rect x="36" y="315" width="627" height="65" rx="12" fill="#dfedfc"/>
+<rect x="663" y="315" width="301" height="65" rx="12" fill="#d8f1e8"/>
+<text x="349" y="357" fill="#24588f" font-size="29" font-weight="700" text-anchor="middle">0.50%</text>
+<text x="813" y="357" fill="#096b60" font-size="29" font-weight="700" text-anchor="middle">0.30%</text>
+<text x="387" y="287" fill="#122f45" font-size="21" font-weight="700" text-anchor="middle">6 月 28 日查询</text>
+<path d="M387 293V311" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M663 299V393" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round"/>
+<text x="663" y="426" fill="#096b60" font-size="23" font-weight="700" text-anchor="middle">7 月 1 日生效</text>
+</svg>

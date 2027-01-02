@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 315" width="360" height="315" role="img" aria-labelledby="title desc"><title id="title">同一个月末，两份公告</title><desc id="desc">八点的报告保留原值，十点才有更正。</desc><rect width="360" height="315" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">同一个月末，两份公告</text>
+<path d="M43 100 L320 100" stroke="#657e96" stroke-width="2" fill="none"/>
+<text x="58" y="72" font-size="16" font-weight="700" text-anchor="middle" fill="#153650">08:00</text>
+<rect x="52" y="94" width="12" height="12" rx="6" fill="#116e76"/>
+<path d="M58 106 L58 121" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="6" y="121" width="104" height="37" rx="8" fill="#dfeafb"/>
+<text x="58.0" y="145" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">原值 8%</text>
+<text x="299" y="72" font-size="16" font-weight="700" text-anchor="middle" fill="#153650">10:00</text>
+<rect x="293" y="94" width="12" height="12" rx="6" fill="#116e76"/>
+<path d="M299 106 L299 121" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="247" y="121" width="104" height="37" rx="8" fill="#d4f2e7"/>
+<text x="299.0" y="145" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">更正 6%</text>
+<text x="181" y="89" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">两小时后</text>
+<path d="M58 158 L58 185" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M299 158 L299 185" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="11" y="183" width="164" height="110" rx="8" fill="#dfeafb"/>
+<rect x="185" y="183" width="164" height="110" rx="8" fill="#d4f2e7"/>
+<text x="93" y="211" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">原件 8%</text>
+<text x="93" y="236" font-size="15" font-weight="500" text-anchor="middle" fill="#153650">按原公告复算</text>
+<text x="93" y="274" font-size="26" font-weight="700" text-anchor="middle" fill="#075c53">8%</text>
+<text x="267" y="211" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">更新后的答案</text>
+<text x="267" y="236" font-size="15" font-weight="500" text-anchor="middle" fill="#153650">纳入更正</text>
+<text x="267" y="274" font-size="26" font-weight="700" text-anchor="middle" fill="#075c53">6%</text>
+</g></svg>
