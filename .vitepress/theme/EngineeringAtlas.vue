@@ -5,6 +5,7 @@ import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { chapters, meetingPractice } from '../../book.mjs'
 import { englishTitles } from '../../book.en.mjs'
+import PanoramaViewer from './PanoramaViewer.vue'
 
 const { lang, page } = useData()
 const english = computed(() => lang.value.startsWith('en'))
@@ -39,34 +40,39 @@ const notes = [
 ]
 const landing = computed(() => page.value.relativePath.endsWith('panorama.md'))
 const map = computed(() => english.value ? enMap : zhMap)
+const mapLabel = computed(() => english.value ? 'Agent engineering from delegation to evaluation' : 'Agent 工程全景图，从人的委托到检验与演进')
 // Section boundaries in the shared 1400 × 1800 viewBox.
-const rows = [212, 405, 640, 947, 1250, 1440, 1700]
+// The final feedback rectangles end at y=1726 in both authored SVGs.
+const rows = [212, 405, 640, 947, 1250, 1440, 1732]
 const atlas = ref<HTMLElement>()
 function explore(index: number) {
   const panel = atlas.value?.querySelectorAll('details')[index]
   if (!panel) return
   panel.open = true
   panel.querySelector('summary')?.focus({ preventScroll: true })
-  panel.querySelector('summary')?.scrollIntoView({ block: 'center' })
+  panel.querySelector('summary')?.scrollIntoView({
+    block: 'center',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  })
 }
 </script>
 
 <template>
   <nav class="engineering-atlas" :data-landing="landing || undefined" :aria-label="english ? 'Explore agent engineering' : '按问题阅读 Agent 工程'">
-    <figure v-if="landing" class="atlas-figure">
+    <PanoramaViewer v-if="landing" class="atlas-figure" :src="map" :label="mapLabel" :canvas-width="1400" :canvas-height="1800" atlas>
       <div class="atlas-map">
-        <img :src="map" width="1400" height="1800" :alt="english ? 'Agent engineering from delegation to evaluation' : 'Agent 工程全景图，从人的委托到检验与演进'" />
+        <img :src="map" width="1400" height="1800" :alt="mapLabel" />
         <button v-for="([zh, en], i) in groups" :key="en" type="button"
           :style="{ top: rows[i] / 18 + '%', height: (rows[i + 1] - rows[i]) / 18 + '%' }"
           :aria-label="english ? 'Explore ' + en : '展开' + zh" @click="explore(i)" />
       </div>
-      <a class="diagram-original" :href="map" target="_blank" rel="noopener">{{ english ? 'Enlarge diagram' : '放大查看全景图' }} ↗</a>
-    </figure>
+      <a class="diagram-original" :href="map" target="_blank" rel="noopener">{{ english ? 'Open original SVG' : '打开原始 SVG' }} ↗</a>
+    </PanoramaViewer>
     <div ref="atlas" class="atlas-sections">
     <a v-if="landing" class="atlas-entry" :href="route('agent-engineering-overview')">
       {{ english ? 'Start with the engineering overview' : '先读工程总论 · 约 13 分钟' }} <span aria-hidden="true">↗</span>
     </a>
-    <details v-for="([zh, en, question, prompt, slugs], i) in groups" :key="en" :name="landing ? 'panorama-section' : undefined">
+    <details v-for="([zh, en, question, prompt, slugs], i) in groups" :key="en" :name="landing ? 'panorama-section' : undefined" :open="landing && i === 0 ? true : undefined">
       <summary>
         <span class="index" aria-hidden="true">0{{ i + 1 }}</span>
         <span><strong>{{ english ? en : zh }}</strong>{{ english ? prompt : question }}</span>
@@ -90,8 +96,8 @@ function explore(index: number) {
 <style scoped>
 .engineering-atlas { margin: 24px 0 30px; border-block: 1px solid var(--vp-c-divider); }
 .engineering-atlas .atlas-entry { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-weight: 650; }
-[data-landing] { display:grid; grid-template-columns: 44% 1fr; gap:20px; align-items:start; padding:16px 0; }
-.atlas-figure { margin:0; text-align:center; font-size:14px; }
+[data-landing] { display:block; padding:16px 0; }
+.atlas-figure { width:100%; max-width:100%; margin:0 0 16px; text-align:center; font-size:14px; }
 .atlas-map { position:relative; margin-bottom:6px; }
 .atlas-map img { display:block; width:100%; height:auto; }
 .atlas-map button { position:absolute; left:5%; width:90%; border-radius:6px; cursor:pointer; }
@@ -116,8 +122,6 @@ function explore(index: number) {
 .engineering-atlas li a { display: block; padding: 8px 0; font-size: 15px; }
 .engineering-atlas :is(summary, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 @media(max-width: 680px) {
-  [data-landing] { grid-template-columns:minmax(0,1fr); gap:0; }
-  .atlas-figure { width:min(100%,320px); margin:auto; }
   .engineering-atlas .atlas-note { margin-left: 14px; }
   .engineering-atlas ul { padding-left: 14px; }
   .engineering-atlas summary strong { display: block; }

@@ -304,7 +304,12 @@ test('every panorama card server-renders with authored bilingual copy and canoni
   const { mkdirSync, writeFileSync } = await import('node:fs')
   const { resolve } = await import('node:path')
   const { pathToFileURL } = await import('node:url')
-  const { englishArticlePath } = await import('../book.en.mjs')
+  const { englishArticlePath, englishTitles } = await import('../book.en.mjs')
+  const { fromHtmlIsomorphic } = await import('hast-util-from-html-isomorphic')
+  const elements = node => [node, ...(node.children ?? []).flatMap(elements)]
+  const words = node => node.type === 'text' ? node.value : (node.children ?? []).map(words).join('')
+  const chineseTitles = new Map(collections.flatMap(c => c.chapters.flatMap(ch => ch.items)))
+  const themed = ['runtime-model-protocol-boundary-agent-article-v2', '019-agent-answer-publication', 'agent-model-runtime-mcp-skill-boundaries', 'agent-veto-authority-and-run-termination', 'code-cheaper-systems-harder-to-evolve', '032-ai-development-from-bug-loop-to-task-convergence', 'local-improvement-is-not-system-progress', 'agent-context-governance-principles', 'agent-independent-evolution-panorama']
   const { descriptor } = parse(text('.vitepress/theme/PanoramaSeries.vue'))
   const compiled = compileScript(descriptor, { id: 'panorama-render-test', inlineTemplate: true }).content
   const bundle = await build({
@@ -328,9 +333,20 @@ test('every panorama card server-renders with authored bilingual copy and canoni
       assert.equal((html.match(/class="panorama-series-card"/g) || []).length, panoramaSeriesSlugs.length)
       assert.equal((html.match(/<details\b/g) || []).length, 4)
       assert.equal((html.split('<details')[0].match(/class="panorama-series-card"/g) || []).length, 7)
+      const cards = elements(fromHtmlIsomorphic(html)).filter(node => node.tagName === 'article' && node.properties?.className?.includes('panorama-series-card'))
+      assert.equal(cards.length, panoramaSeriesSlugs.length)
       for (const slug of panoramaSeriesSlugs) {
-        const href = english ? englishArticlePath(slug) : '/articles/' + slug
-        assert.ok(html.includes('href="/fundlix-article' + href + '"'), slug)
+        const href = '/fundlix-article' + (english ? englishArticlePath(slug) : '/articles/' + slug)
+        const card = cards.find(card => elements(card).some(node => node.tagName === 'a' && node.properties?.href === href))
+        assert.ok(card, slug)
+        const heading = elements(card).find(node => node.tagName === 'h3')
+        assert.equal(words(heading), english ? englishTitles[slug] : chineseTitles.get(slug), slug + ' must use the single canonical title')
+        if (themed.includes(slug)) {
+          const eyebrow = elements(card).find(node => node.properties?.className?.includes('panorama-series-card__category'))
+          assert.match(words(eyebrow), / · /, slug + ' retains its theme and principle in the eyebrow')
+          if (slug === '032-ai-development-from-bug-loop-to-task-convergence') assert.match(words(eyebrow), english ? /Define Success by the User’s Task/ : /用用户任务定义成功/)
+          if (slug === 'local-improvement-is-not-system-progress') assert.match(words(eyebrow), english ? /Test Improvements with Controlled Comparisons/ : /用对照测评证明改动有效/)
+        }
       }
       assert.doesNotMatch(html, /undefined|null|<p><\/p>|<h2><a[^>]*><\/a><\/h2>/)
       assert.match(html, english ? /SYSTEM RUNTIME/ : /系统运行全景/)
@@ -1080,6 +1096,121 @@ test('engineering map opens six question groups with current bilingual destinati
     assert.ok(overview.includes('<EngineeringAtlas />'))
     assert.ok(overview.includes('agent-engineering-overview/atlas.svg'))
     assert.match(text(lang + 'principles.md'), lang ? /Goal Attainment/ : /生效与目标达成/)
+  }
+})
+
+
+test('panorama landing uses the full-width bilingual viewer and keeps every authored hotspot and meeting route', async () => {
+  const { compileScript } = await import('vue/compiler-sfc')
+  const { build } = await import('esbuild')
+  const { createSSRApp } = await import('vue')
+  const { renderToString } = await import('@vue/server-renderer')
+  const { fromHtmlIsomorphic } = await import('hast-util-from-html-isomorphic')
+  const { mkdirSync, writeFileSync } = await import('node:fs')
+  const { resolve } = await import('node:path')
+  const { pathToFileURL } = await import('node:url')
+  const atlas = parse(text('.vitepress/theme/EngineeringAtlas.vue')).descriptor
+  const viewer = parse(text('.vitepress/theme/PanoramaViewer.vue')).descriptor
+  const compiled = compileScript(atlas, { id: 'engineering-atlas-test', inlineTemplate: true }).content
+  const viewerScript = compileScript(viewer, { id: 'atlas-viewer-test', inlineTemplate: true }).content
+  const bundle = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: resolve('.vitepress/theme') }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'atlas-fixture', setup(builder) {
+    builder.onResolve({ filter: /^(vitepress|\.\/PanoramaViewer\.vue)$|atlas\.svg\?url$/ }, args => ({ path: args.path, namespace: 'atlas-fixture' }))
+    builder.onLoad({ filter: /.*/, namespace: 'atlas-fixture' }, args => args.path === 'vitepress'
+      ? { contents: 'export const useData = () => ({ lang: { value: globalThis.__atlasLanguage }, page: { value: { relativePath: globalThis.__atlasPage } } }); export const withBase = p => "/fundlix-article" + p;' }
+      : args.path.endsWith('.vue') ? { contents: viewerScript, loader:'ts', resolveDir:resolve('.vitepress/theme') }
+      : { contents: 'export default ' + JSON.stringify('/fundlix-article/' + args.path.replace('../../','').replace('?url','')) })
+  } }] })
+  mkdirSync(resolve('.vitepress/cache'), { recursive: true })
+  const modulePath = resolve('.vitepress/cache/engineering-atlas-fixture.mjs')
+  writeFileSync(modulePath, bundle.outputFiles[0].text)
+  const Component = (await import(pathToFileURL(modulePath))).default
+  const all = node => [node, ...(node.children ?? []).flatMap(all)]
+  const css = atlas.styles[0].content
+  assert.deepEqual(compileStyle({ source:css,id:'atlas-geometry-test',scoped:true }).errors,[])
+  assert.match(css, /\[data-landing\]\s*\{[^}]*display:block/)
+  assert.match(css, /\.atlas-figure\s*\{[^}]*width:100%/)
+  assert.doesNotMatch(css, /grid-template-columns:\s*44%|width:min\(100%,320px\)/)
+  const edges = JSON.parse(/const rows = (\[[^\]]+\])/.exec(atlas.scriptSetup.content)[1])
+  assert.equal(edges[0],212)
+  assert.equal(edges.at(-1),1732)
+  assert.match(atlas.scriptSetup.content, /prefers-reduced-motion: reduce/)
+  try {
+    for (const prefix of ['', 'en/']) {
+      const english=!!prefix
+      globalThis.__atlasLanguage = english ? 'en-US' : 'zh-CN'
+      globalThis.__atlasPage = prefix + 'panorama.md'
+      const svg=text('visuals/' + prefix + 'agent-engineering-overview/atlas.svg')
+      assert.match(svg,/viewBox="0 0 1400 1800"/)
+      const ends=[...svg.matchAll(/<rect x="(?:76|712)" y="(1660)" width="612" height="(66)"/g)].map(m=>Number(m[1])+Number(m[2]))
+      assert.deepEqual(ends,[1726,1726])
+      assert.ok(ends.every(end=>end<=edges.at(-1)))
+      const page=text(prefix+'panorama.md')
+      assert.match(page,/^aside: false$/m)
+      assert.ok(page.includes('/'+prefix+'articles/'+meetingPractice[0][0]))
+      assert.ok(text(prefix+'articles/'+meetingPractice[0][0]+'.md').includes('<MeetingPracticeNav />'))
+      const nodes=all(fromHtmlIsomorphic(await renderToString(createSSRApp(Component))))
+      const details=nodes.filter(n=>n.tagName==='details')
+      assert.equal(details.length,6)
+      assert.deepEqual(details.map(n=>Boolean(n.properties?.open)),[true,false,false,false,false,false])
+      const buttons=nodes.filter(n=>n.tagName==='button' && n.properties?.ariaLabel?.match(english ? /^Explore / : /^展开/))
+      assert.equal(buttons.length,6)
+      assert.ok(nodes.some(n=>n.tagName==='figure' && n.properties?.className?.includes('panorama-viewer')))
+      assert.ok(nodes.some(n=>n.tagName==='button' && n.properties?.ariaHasPopup==='dialog'))
+      for(const [slug] of meetingPractice) assert.ok(nodes.some(n=>n.tagName==='a' && n.properties?.href==='/fundlix-article/'+prefix+'articles/'+slug))
+      const endStyle=buttons.at(-1).properties.style
+      const top=Number(/top:([\d.]+)%/.exec(endStyle)[1]), height=Number(/height:([\d.]+)%/.exec(endStyle)[1])
+      assert.ok((top+height)*18>=1726)
+      globalThis.__atlasPage=prefix+'articles/agent-engineering-overview.md'
+      const embedded=all(fromHtmlIsomorphic(await renderToString(createSSRApp(Component))))
+      assert.equal(embedded.filter(n=>n.tagName==='details' && n.properties?.open).length,0)
+      assert.ok(!embedded.some(n=>n.properties?.className?.includes('panorama-viewer')))
+    }
+    // Execute the actual compiled component event handlers with a synthetic
+    // renderer. Native dialog/keyboard and layout geometry still need a real browser.
+    const { createRenderer, nextTick, toRaw } = await import('vue')
+    globalThis.__atlasLanguage='zh-CN'; globalThis.__atlasPage='panorama.md'
+    let focused, scrolled, reduced=false, disconnects=0
+    const listeners=new Map()
+    const globals=new Map(['window','document','ResizeObserver'].map(key=>[key,globalThis[key]]))
+    const node=(tag,value='')=>({tag,text:value,props:{},children:[],parent:null,clientWidth:840,clientHeight:720,
+      focus(opts){focused={node:this,opts}},scrollIntoView(opts){scrolled=opts},
+      querySelectorAll(tag){return all(this).filter(n=>n.tag===tag)},querySelector(tag){return this.querySelectorAll(tag)[0]},
+      showModal(){this.open=true},close(){this.open=false}
+    })
+    const root=node('root'), body=node('body')
+    const insert=(n,parent,anchor=null)=>{if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);n.parent=parent;const i=parent.children.indexOf(anchor);parent.children.splice(i<0?parent.children.length:i,0,n)}
+    const renderer=createRenderer({createElement:tag=>node(tag),createText:value=>node('#text',value),createComment:value=>node('#comment',value),
+      setText:(n,value)=>{n.text=value},setElementText:(n,value)=>{n.text=value;n.children=[]},parentNode:n=>n.parent,nextSibling:n=>n.parent?.children[n.parent.children.indexOf(n)+1]??null,
+      patchProp:(n,key,prev,value)=>{n.props[key]=value;if(key==='open')n.open=Boolean(value)},insert,remove:n=>{if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);n.parent=null},
+      querySelector:selector=>selector==='body'?body:null,insertStaticContent:(content,parent,anchor)=>{const n=node('#static',content);insert(n,parent,anchor);return[n,n]}
+    })
+    globalThis.window={matchMedia:()=>({matches:reduced})}
+    const documentElement={style:{overflow:'auto'}}
+    globalThis.document={documentElement,addEventListener:(type,handler)=>listeners.set(type,handler),removeEventListener:type=>listeners.delete(type)}
+    globalThis.ResizeObserver=class{observe(){} disconnect(){disconnects++}}
+    const app=renderer.createApp(Component)
+    try {
+      app.mount(root);await nextTick();await nextTick()
+      const click=async(aria)=>{const button=all(root).find(n=>n.tag==='button'&&n.props['aria-label']===aria);assert.ok(button,aria);await button.props.onClick();await nextTick()}
+      await click('展开检验与演进')
+      assert.equal(focused.node.tag,'summary');assert.equal(toRaw(focused.node.parent),all(root).filter(n=>n.tag==='details').at(-1));assert.deepEqual(scrolled,{block:'center',behavior:'smooth'})
+      reduced=true;await click('展开根本难题')
+      assert.deepEqual(scrolled,{block:'center',behavior:'auto'})
+      const trigger=all(root).find(n=>n.tag==='button'&&n.props['aria-haspopup']==='dialog');assert.ok(trigger);assert.equal(trigger.props.disabled,false)
+      await trigger.props.onClick();await nextTick()
+      const dialog=all(body).find(n=>n.tag==='dialog');assert.equal(dialog.open,true);assert.equal(documentElement.style.overflow,'hidden')
+      const canvas=()=>all(body).find(n=>n.tag==='object')
+      assert.equal(canvas().props.style.height,'720px');assert.equal(canvas().props.style.width,'560px')
+      const zoom=all(body).find(n=>n.tag==='button'&&n.props['aria-label']==='放大');await zoom.props.onClick();await nextTick()
+      assert.equal(canvas().props.style.height,'900px');assert.equal(canvas().props.style.width,'700px')
+      let cancelled=false;dialog.props.onCancel({preventDefault(){cancelled=true}});await nextTick()
+      assert.equal(cancelled,true);assert.equal(dialog.open,false);assert.equal(documentElement.style.overflow,'auto');assert.equal(toRaw(focused.node),trigger);assert.equal(canvas(),undefined)
+    } finally {
+      app.unmount();for(const [key,value] of globals)if(value===undefined)delete globalThis[key];else globalThis[key]=value
+    }
+    assert.equal(listeners.size,0);assert.equal(disconnects,1)
+  } finally {
+    delete globalThis.__atlasLanguage;delete globalThis.__atlasPage
   }
 })
 

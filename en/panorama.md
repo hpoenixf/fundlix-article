@@ -1,5 +1,6 @@
 ---
 title: Panorama Series · Systems, Business and Engineering
+aside: false
 description: Explore agent engineering through seven overviews, six worked examples and reading paths for design reviews, reliable delivery and financial research.
 ---
 
@@ -28,6 +29,10 @@ The report opens but the alert is missing. Find out what is safe to retry.\
 **Build a financial research product**
 Trace a reported figure back to its source and check dates and definitions.\
 [Financial systems](/en/articles/financial-agent-system-panorama) → [Data to report](/en/articles/fundlix-data-source-to-report-panorama)
+
+**One case in six steps · From meeting to task board**
+Follow the same meeting through clarification, replay, approval, duplicate prevention, recovery and evaluation.\
+[Start with Part 1: What Should a Meeting Agent Deliver in Ten Minutes?](/en/articles/agent-meeting-brief)
 
 </div>
 
