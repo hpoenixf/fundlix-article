@@ -205,6 +205,19 @@ export const collections = [
         ]
       },
       {
+        "id": "meeting-practice",
+        "title": "架构原则应用篇 · 从会议到待办",
+        "desc": "跟着一场会，练习写验收条件、选证据、核对批准、排查重复、处理断线和比较两个版本。",
+        "items": [
+          ["agent-meeting-brief", "散会十分钟，Agent 该交出什么？"],
+          ["agent-meeting-replay", "只能回听一段录音，选哪一段？"],
+          ["agent-meeting-approval", "我勾了第一行，Agent 该建哪张卡？"],
+          ["agent-meeting-duplicate", "任务板上只有一张卡，手机上为什么有两张？"],
+          ["agent-meeting-recovery", "建卡时断线了，还能再点一次吗？"],
+          ["agent-meeting-evaluation", "都答对了三次，旧提示词能删吗？"]
+        ]
+      },
+      {
         "title": "系统边界与演进",
         "desc": "跨模块证据关系、职责边界、故障归因、可靠性与长期架构演化。",
         "items": [
@@ -390,6 +403,7 @@ export const collections = [
 ];
 export const chapters = collections.flatMap(collection => collection.chapters);
 export const articleCount = chapters.reduce((n, chapter) => n + chapter.items.length, 0);
+export const meetingPractice = chapters.find(chapter => chapter.id === 'meeting-practice').items
 
 // #全景系列 is a cross-category tag: curated existing essays, never an additional canonical collection.
 export const architectureSeriesSlugs = Object.freeze([

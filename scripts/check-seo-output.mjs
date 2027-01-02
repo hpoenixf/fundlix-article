@@ -2,7 +2,7 @@ import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { chapters, mergedArticles, historicalEditions } from '../book.mjs'
+import { chapters, mergedArticles, historicalEditions, meetingPractice } from '../book.mjs'
 import { SITE_URL, canonicalUrl } from '../seo-routes.mjs'
 import { recommendedReading } from '../recommended-reading.mjs'
 import { recentPublishedReleases } from '../open-etf-topic.mjs'
@@ -413,6 +413,33 @@ for (const prefix of ['', 'en/']) {
   const other = prefix ? 'getting-started' : 'en/getting-started'
   assert.ok(html.includes('href="' + ARTICLE_BASE + other + '"'), 'Missing language switch: ' + route)
   for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp', '--case compact-and-reread', 'src/specialist-cli.mjs run', 'src/research-cli.mjs run inspect']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
+}
+
+// Each map section has one case, with a complete localized path even without JavaScript.
+for (const prefix of ['', 'en/']) {
+  const read = route => readFileSync(resolve(output, prefix + route + '.html'), 'utf8')
+  const routes = meetingPractice.map(([slug]) => 'articles/' + slug)
+  const href = route => ARTICLE_BASE + prefix + route
+  for (const route of ['panorama', 'articles/agent-engineering-overview']) {
+    const atlas = read(route).match(/<nav class="engineering-atlas"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    assert.ok(atlas, prefix + route)
+    const groups = [...atlas.matchAll(/<details\b[\s\S]*?<\/details>/g)]
+    assert.equal(groups.length, routes.length)
+    groups.forEach(([group], i) => {
+      const links = [...group.matchAll(/<li class="atlas-practice"[^>]*>\s*<a href="([^"]+)"/g)]
+      assert.deepEqual(links.map(m => m[1]), [href(routes[i])], prefix + route)
+    })
+  }
+  for (const [i, route] of ['principles', ...routes].entries()) {
+    const html = read(route)
+    if (i > 0) assert.ok(!html.match(/<main\b[\s\S]*?<\/main>/)?.[0].includes('**'), 'Unparsed emphasis: ' + route)
+    const nav = html.match(/<nav id="practice"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    assert.ok(nav, prefix + route)
+    assert.equal(nav.match(/<a class="meeting-next" href="([^"]+)"/)?.[1], href(routes[i] ?? 'principles'))
+    assert.equal(nav.match(/<a class="sheet" href="([^"]+)"/)?.[1], ARTICLE_BASE + 'visuals/' + prefix + 'agent-meeting-brief/review.html')
+    const links = [...nav.matchAll(/<li\b[^>]*><a href="([^"]+)"/g)].map(m => m[1])
+    assert.deepEqual(links, routes.filter(r => r !== route).map(href), prefix + route)
+  }
 }
 
 // Curated routes remain bilingual, indexable and SSR-readable without JavaScript.
