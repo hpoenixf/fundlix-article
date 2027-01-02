@@ -33,7 +33,7 @@
 <text x="528" y="506" fill="#046d64" font-weight="750" font-size="21" text-anchor="middle" letter-spacing="0">任务内环　·　观察、判断与行动</text>
 <rect x="76" y="530" width="290" height="106" rx="13" fill="#e8f2ff" stroke="none" stroke-width="1"/>
 <text x="94" y="573" fill="#1557a0" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">信息论</text>
-<text x="94" y="611" fill="#122d43" font-weight="500" font-size="22" text-anchor="start" letter-spacing="0">能分清哪几种情形？</text>
+<text x="94" y="611" fill="#122d43" font-weight="500" font-size="19" text-anchor="start" letter-spacing="0">哪些信息能帮我们分清情况？</text>
 <rect x="315" y="566" width="6" height="9" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
 <rect x="324" y="556" width="6" height="19" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
 <rect x="333" y="547" width="6" height="28" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
@@ -65,7 +65,7 @@
 <text x="100" y="762" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">01</text>
 <text x="146" y="762" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">语义交给模型，事实和规则交给系统</text>
 <text x="100" y="812" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">02</text>
-<text x="146" y="812" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">给模型必要的行动选择</text>
+<text x="146" y="812" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">给模型必要的选择，消除不必要的选择</text>
 <text x="100" y="862" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">03</text>
 <text x="146" y="862" fill="#122d43" font-weight="550" font-size="24" text-anchor="start" letter-spacing="0">上下文是工作台，事实有出处</text>
 <text x="100" y="912" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">04</text>
@@ -106,7 +106,7 @@
 <rect x="802.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
 <text x="882.33" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">执行引擎</text>
 <rect x="972.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
-<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">模型</text>
+<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">模型能力</text>
 <rect x="1143.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
 <text x="1223.67" y="1210" fill="#122d43" font-weight="600" font-size="22" text-anchor="middle" letter-spacing="0">数据与证据</text>
 <text x="76" y="1302" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">05</text>
@@ -116,14 +116,14 @@
 <text x="226" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">人机协同</text>
 <text x="226" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">追问、审批、人工接管</text>
 <rect x="392" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
-<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">证据追溯</text>
-<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">原文与版本可核对</text>
+<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">证据与轨迹</text>
+<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">原文、版本与关键行动可追溯</text>
 <rect x="708" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
 <text x="858" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">授权与预算</text>
 <text x="858" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">核对动作范围与预算</text>
 <rect x="1024" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
-<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">恢复与交付</text>
-<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="21" text-anchor="middle" letter-spacing="0">中断后仍能核对结果</text>
+<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="25" text-anchor="middle" letter-spacing="0">中断与恢复</text>
+<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">核对已有结果，再决定如何继续</text>
 <text x="76" y="1490" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">06</text>
 <text x="120" y="1490" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">两种检验方法</text>
 <text x="1324" y="1490" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">硬性条件必须同时满足，偏好可以权衡</text>

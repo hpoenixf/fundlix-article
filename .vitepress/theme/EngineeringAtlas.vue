@@ -29,10 +29,10 @@ const groups = [
 
 const notes = [
   ['人的委托要逐步问清。谁能批准，材料是否可信，哪些后果难以撤回，何时交给人接手？时间、Token、调用和费用各有上限。', 'Clarify the goal, who can approve, what to trust, what is hard to undo and when to hand back. Time, tokens, calls and cost have separate limits.'],
-  ['一次任务里，信息论问能分清什么，决策理论问哪一步值得做，控制论问还能怎样纠偏。软件设计关心系统怎样长期演进。', 'Within a task, distinguish cases, choose an action and correct it using feedback. Software design asks how the system can evolve over time.'],
-  ['第二条看模型能选哪些行动。第八条看系统得维护多少机制。模型升级后重试旧题，精简多余步骤，保留授权和真实回执。', 'Principle 2 concerns the model’s choices. Principle 8 concerns the machinery behind them. After an upgrade, retest before removing steps. Preserve authority checks and receipts.'],
-  ['一张图循着任务查断点，界面贯穿输入、流式反馈、审批、中断和交付。另一张图沿着产品职责，看哪些部分可以分开替换。', 'Trace one task across the interface, from input and live progress through approval, interruption and delivery. Then ask which product responsibilities can change separately.'],
-  ['人可以改口、批准或接手。每次换人、换进程，再核对依据哪份原件，授权是否仍有效，交付结果能不能查到。', 'People may revise, approve or take over. At each handoff, check the original evidence, current authority and proof of delivery.'],
+  ['哪些信息能帮我们分清情况？这一步值得做吗？偏离目标以后还能怎样纠正？信息论、决策理论、控制论分别回答这三个问题。软件设计关心系统怎样长期演进。', 'Which facts tell cases apart? Which action is worth taking? Can feedback still help us correct it? Software design asks how the system can evolve over time.'],
+  ['第二条给模型必要的选择，消除不必要的选择。第八条看系统得维护多少机制。模型升级后重试旧题，精简多余步骤，保留授权和真实回执。', 'Principle 2 keeps useful choices and removes unnecessary ones. Principle 8 concerns the machinery behind them. After an upgrade, retest before removing steps. Preserve authority checks and receipts.'],
+  ['一张图循着任务查断点，界面贯穿输入、流式反馈、审批、中断和交付。另一张图看哪些职责可以独立改变。升级模型能力，业务规则也要跟着改吗？', 'Trace one task across the interface, from input and live progress through approval, interruption and delivery. Can model capabilities change independently of business rules?'],
+  ['人可以改口、审批和接管。证据与轨迹要能追到原文、版本和关键行动。执行中断后，先核对已有结果，再决定如何恢复。报告能打开，投递却没有回执，就先查原投递，别急着重发。', 'People can revise, approve and take over. Trace sources, versions and key actions. After an interruption, verify existing results before deciding how to resume. If the report opens but delivery is unknown, check the original attempt before sending again.'],
   ['任务内根据观测纠偏。验收时，目标、授权、副作用、时限和预算要一起查。跨版本用同批任务比较，找出原因、修改设计，再验证。', 'Use feedback to correct this task. Check the goal, permission, side effects, deadline and budget together. Across versions, compare matched tasks, explain differences, redesign and retest.']
 ]
 </script>

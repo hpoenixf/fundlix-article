@@ -8,7 +8,7 @@ outline: false
 import { onMounted } from 'vue'
 import { withBase } from 'vitepress'
 onMounted(() => {
-  window.location.replace(withBase("/articles/agent-multi-agent-value-evaluation") + (window.location.hash || "#资料明明在-agent-为什么读不到"))
+  window.location.replace(withBase("/articles/agent-multi-agent-value-evaluation") + window.location.search + (window.location.hash || "#资料明明在-agent-为什么读不到"))
 })
 </script>
 

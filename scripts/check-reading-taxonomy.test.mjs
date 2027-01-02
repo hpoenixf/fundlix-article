@@ -1065,3 +1065,23 @@ test('engineering map opens six question groups with current bilingual destinati
     assert.match(text(lang + 'principles.md'), lang ? /Goal Attainment/ : /生效与目标达成/)
   }
 })
+
+test('document navigation bookmarks open their original section inside the evaluation', async () => {
+  const { createMarkdownRenderer } = await import('vitepress')
+  const md = await createMarkdownRenderer(process.cwd(), { highlight: code => code })
+  const old = 'agent-document-navigation-after-empty-search'
+  const target = 'agent-multi-agent-value-evaluation'
+  assert.equal(mergedArticles[old], target)
+  for (const prefix of ['', 'en/']) {
+    const redirect = text(prefix + 'articles/' + old + '.md')
+    const receiving = md.render(text(prefix + 'articles/' + target + '.md'))
+    const fragments = [...redirect.matchAll(/<span id="([^"]+)"/g)].map(match => match[1])
+    assert.equal(new Set(fragments).size, 4)
+    assert.ok(redirect.includes('window.location.search') && redirect.includes('window.location.hash'))
+    assert.ok(redirect.includes('search: false'))
+    for (const fragment of fragments) {
+      assert.ok(redirect.includes('](' + target + '.md#' + fragment + ')'))
+      assert.ok(receiving.includes('id="' + fragment + '"'), prefix + fragment)
+    }
+  }
+})

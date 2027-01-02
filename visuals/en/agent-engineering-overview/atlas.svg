@@ -33,7 +33,7 @@
 <text x="528" y="506" fill="#046d64" font-weight="750" font-size="19" text-anchor="middle" letter-spacing="0">Within a task   /   Observe, decide and act</text>
 <rect x="76" y="530" width="290" height="106" rx="13" fill="#e8f2ff" stroke="none" stroke-width="1"/>
 <text x="94" y="573" fill="#1557a0" font-weight="750" font-size="23" text-anchor="start" letter-spacing="0">Information theory</text>
-<text x="94" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">What can we tell apart?</text>
+<text x="94" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">Which facts tell cases apart?</text>
 <rect x="315" y="566" width="6" height="9" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
 <rect x="324" y="556" width="6" height="19" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
 <rect x="333" y="547" width="6" height="28" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
@@ -65,7 +65,7 @@
 <text x="100" y="762" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">01</text>
 <text x="146" y="762" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Models interpret. Systems establish facts and rules.</text>
 <text x="100" y="812" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">02</text>
-<text x="146" y="812" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Keep meaningful actions available to the model.</text>
+<text x="146" y="812" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Keep useful choices. Remove unnecessary ones.</text>
 <text x="100" y="862" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">03</text>
 <text x="146" y="862" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Keep sources beyond the working context.</text>
 <text x="100" y="912" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">04</text>
@@ -106,7 +106,7 @@
 <rect x="802.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
 <text x="882.33" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Harness</text>
 <rect x="972.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
-<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Model</text>
+<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="17" text-anchor="middle" letter-spacing="0">Model capability</text>
 <rect x="1143.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
 <text x="1223.67" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Evidence</text>
 <text x="76" y="1302" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">05</text>
@@ -114,16 +114,16 @@
 <text x="1324" y="1302" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Keep the same commitments at every handoff</text>
 <rect x="76" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
 <text x="226" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Human oversight</text>
-<text x="226" y="1406" fill="#435d70" font-weight="500" font-size="19" text-anchor="middle" letter-spacing="0">Clarify, approve, take over</text>
+<text x="226" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Clarify, approve, take over</text>
 <rect x="392" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
-<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Evidence</text>
-<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="19" text-anchor="middle" letter-spacing="0">Check source and version</text>
+<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Evidence and traces</text>
+<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0">Trace sources, versions and actions</text>
 <rect x="708" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
 <text x="858" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Authority and limits</text>
-<text x="858" y="1406" fill="#435d70" font-weight="500" font-size="19" text-anchor="middle" letter-spacing="0">Check scope and budget</text>
+<text x="858" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Check scope and budget</text>
 <rect x="1024" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
-<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Recovery and delivery</text>
-<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="19" text-anchor="middle" letter-spacing="0">Verify after interruption</text>
+<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="20" text-anchor="middle" letter-spacing="0">Interruption and recovery</text>
+<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Check results before resuming</text>
 <text x="76" y="1490" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">06</text>
 <text x="120" y="1490" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Two tests</text>
 <text x="1324" y="1490" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Meet every hard constraint. Weigh preferences.</text>
