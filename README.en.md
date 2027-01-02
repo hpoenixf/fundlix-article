@@ -65,9 +65,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v2.4.1 · Retirement savings catch-up, household cash floor and historical preview snapshots](https://github.com/hpoenixf/fundlix/releases/tag/v2.4.1)
 - [v2.4.0 · Statement due dates, purchasing power, drawdowns and historical record readback](https://github.com/hpoenixf/fundlix/releases/tag/v2.4.0)
 - [v2.3.2 · Household budget comparisons, research recovery and original-answer export checks](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.2)
-- [v2.3.1 · Additional HTTPS sign-in domains per environment and host-only sessions](https://github.com/hpoenixf/fundlix/releases/tag/v2.3.1)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/fundlix) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
