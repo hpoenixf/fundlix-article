@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent 设计评审单</title>
+  <link rel="stylesheet" href="./review.css">
+  <script defer src="./review.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker"><span>FUNDLIX / AGENT</span><a href="../../principles#practice" target="_blank" rel="noopener">八条原则 ↗</a></div>
+    <h1>Agent 设计评审单</h1>
+    <p>选一件正在做的功能。每格只写一句，能让同事照着试就够了。</p>
+  </header>
+  <div class="request">
+    <label for="request">用户的原话</label>
+    <textarea id="request" rows="2"></textarea>
+  </div>
+  <div class="grid">
+    <section>
+      <h2><span><span class="index">01</span> 根本难题</span><a href="../../articles/agent-meeting-brief" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer1">什么时候，谁要拿到什么？哪件事必须等？</label>
+      <textarea id="answer1" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>五点前让主持人看到清单。勾选后还得点确认，才能把选中的待办建到项目板。</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">02</span> 理论视角</span><a href="../../articles/agent-meeting-replay" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer2">只够再查一次，查什么会改变决定？</label>
+      <textarea id="answer2" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>小林已在群里确认周五交稿。回听小周开头说的是“我去问”还是“你去问”。给交清单留十五秒。</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">03</span> 架构原则</span><a href="../../articles/agent-meeting-approval" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer3">用户确认了哪一版？改什么需要再问？</label>
+      <textarea id="answer3" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>小林交两版首页草图，周五下班前。只换顺序可以照办，改到周四就先让主持人看差异。</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">04</span> 工程架构</span><a href="../../articles/agent-meeting-duplicate" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer4">从哪一步开始出错？改哪一处就够了？</label>
+      <textarea id="answer4" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>板上只有一张。手机把回执追加到了临时行下面。按原请求找到临时行，用正式卡替换。</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">05</span> 跨环节能力</span><a href="../../articles/agent-meeting-recovery" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer5">行动中断，凭哪条记录接着办？</label>
+      <textarea id="answer5" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>先查助手的操作记录。还不知道是否建成，就按原请求向项目板核实。结果没查清，先不补建。</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">06</span> 检验与演进</span><a href="../../articles/agent-meeting-evaluation" target="_blank" rel="noopener">读应用篇 ↗</a></h2>
+      <label for="answer6">怎样验收这一次？下个版本拿什么来比？</label>
+      <textarea id="answer6" rows="3"></textarea>
+      <details class="example"><summary>看会议助手的例子</summary>
+        <p>打开小林的卡，核对到期日，小周名下没有新卡。让新旧版本做同一批会议题，分开看漏记和误派。</p>
+      </details>
+    </section>
+  </div>
+  <footer>
+    <p>填写内容只留在当前页面，离开前请导出。示例不会写入评审单。</p>
+    <div class="actions">
+      <button id="save" type="button">导出 Markdown</button>
+      <button id="print" type="button">打印或存为 PDF</button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

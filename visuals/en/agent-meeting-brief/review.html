@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent design review</title>
+  <link rel="stylesheet" href="../../agent-meeting-brief/review.css">
+  <script defer src="../../agent-meeting-brief/review.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker"><span>FUNDLIX / AGENT</span><a href="../../../en/principles#practice" target="_blank" rel="noopener">Eight principles ↗</a></div>
+    <h1>Agent design review</h1>
+    <p>Pick one feature. Write a sentence in each box that a teammate can put to the test.</p>
+  </header>
+  <div class="request">
+    <label for="request">In the user’s own words</label>
+    <textarea id="request" rows="2"></textarea>
+  </div>
+  <div class="grid">
+    <section>
+      <h2><span><span class="index">01</span> Challenges</span><a href="../../../en/articles/agent-meeting-brief" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer1">Who needs what by when? What has to wait?</label>
+      <textarea id="answer1" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>Show the chair the list before five. Create selected cards only after the chair confirms.</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">02</span> Theory</span><a href="../../../en/articles/agent-meeting-replay" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer2">If you can check one thing, what would change your decision?</label>
+      <textarea id="answer2" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>Lin confirmed Friday in chat. Replay the start of Zhou’s remark to find out who will ask Legal. Leave 15 seconds for delivery.</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">03</span> Principles</span><a href="../../../en/articles/agent-meeting-approval" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer3">Which version did the user approve? What change needs review?</label>
+      <textarea id="answer3" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>Lin will deliver two homepage sketches by close of business Friday. Reordering is fine. Moving the deadline to Thursday needs review.</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">04</span> Architecture</span><a href="../../../en/articles/agent-meeting-duplicate" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer4">Where did the error first appear? What is the smallest fix?</label>
+      <textarea id="answer4" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>One card on the board. The phone added the receipt below a pending row. Find that row by request and replace it with the saved card.</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">05</span> Capabilities</span><a href="../../../en/articles/agent-meeting-recovery" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer5">After an interruption, which record tells you how to resume?</label>
+      <textarea id="answer5" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>Check the assistant’s log, then ask the board about the original request. Hold off on another write while the result is unknown.</p>
+      </details>
+    </section>
+    <section>
+      <h2><span><span class="index">06</span> Evaluation</span><a href="../../../en/articles/agent-meeting-evaluation" target="_blank" rel="noopener">Read case ↗</a></h2>
+      <label for="answer6">How will you check this result and compare the next version?</label>
+      <textarea id="answer6" rows="3"></textarea>
+      <details class="example"><summary>See meeting example</summary>
+        <p>Open Lin’s card, verify the date and check that Zhou has no new card. Give both versions the same meetings. Count omissions and invented assignments separately.</p>
+      </details>
+    </section>
+  </div>
+  <footer>
+    <p>Your notes stay on this page. Export before leaving. Examples are excluded from the review.</p>
+    <div class="actions">
+      <button id="save" type="button">Save Markdown</button>
+      <button id="print" type="button">Print or save PDF</button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

@@ -9,6 +9,8 @@ At 07:49 a push notification is queued. At 07:50 the user says, “Skip today’
 
 First check who may change which edition. Can we still stop the push? Time, tokens, calls and money are limited. With one lookup left, which record matters most? See the [engineering overview and map](/en/articles/agent-engineering-overview).
 
+<MeetingPracticeNav />
+
 <details>
 <summary>Browse the challenges, theory and engineering guides</summary>
 

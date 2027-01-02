@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { chapters } from '../../book.mjs'
+import { chapters, meetingPractice } from '../../book.mjs'
 import { englishTitles } from '../../book.en.mjs'
 
 const { lang, page } = useData()
@@ -49,6 +49,9 @@ const notes = [
       </summary>
       <p class="atlas-note">{{ notes[i][english ? 1 : 0] }}</p>
       <ul>
+        <li class="atlas-practice">
+          <a :href="route(meetingPractice[i][0])"><strong>{{ english ? 'In practice' : '应用篇' }}</strong>{{ title(meetingPractice[i][0]) }}</a>
+        </li>
         <li v-for="slug in slugs" :key="slug"><a :href="route(slug)">{{ title(slug) }}</a></li>
       </ul>
     </details>
@@ -68,6 +71,7 @@ const notes = [
 .engineering-atlas details[open] { background: var(--vp-c-bg-soft); }
 .engineering-atlas .atlas-note { margin: 0 20px 8px 44px; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.7; }
 .engineering-atlas ul { padding: 0 20px 14px 44px; margin: 0; list-style: none; }
+.atlas-practice strong { display: inline-block; margin-inline-end: .65em; font-size: .85em; color: var(--vp-c-text-2); }
 .engineering-atlas li { margin: 0; line-height: 1.55; }
 .engineering-atlas li a { display: block; padding: 8px 0; font-size: 15px; }
 .engineering-atlas :is(summary, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }

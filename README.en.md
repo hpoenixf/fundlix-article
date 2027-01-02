@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2027-01-02 · New · [Does Software Engineering Still Matter in the Age of Vibe Coding?](en/articles/vibe-coding-software-engineering.md)
-- 2027-01-02 · New · [How Do Eight Agent Architecture Principles Shape a Design Review?](en/articles/agent-architecture-principles.md)
-- 2027-01-02 · New · [How Does a Change of Plan Reach the Whole Agent?](en/articles/agent-capability-overview.md)
+- 2027-01-02 · New · [I Checked the First Row. Which Card Should the Agent Create?](en/articles/agent-meeting-approval.md)
+- 2027-01-02 · New · [What Should a Meeting Agent Deliver in Ten Minutes?](en/articles/agent-meeting-brief.md)
+- 2027-01-02 · New · [One Card on the Board, Two on the Phone](en/articles/agent-meeting-duplicate.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

@@ -86,6 +86,12 @@ export const englishTitles = {
   "ci-test-ownership": "Two CI Jobs Run the Same Tests. Break the Build Before Dropping One Copy",
   "agent-article-code-evidence-contract": "Does the Code Really Support the Article? An Evidence Contract for Technical Writing",
   "agent-engineering-suite": "Agent Engineering Suite: Connecting Requirements to Release",
+  "agent-meeting-brief": "What Should a Meeting Agent Deliver in Ten Minutes?",
+  "agent-meeting-replay": "Which Clip Should the Agent Replay?",
+  "agent-meeting-approval": "I Checked the First Row. Which Card Should the Agent Create?",
+  "agent-meeting-duplicate": "One Card on the Board, Two on the Phone",
+  "agent-meeting-recovery": "The Connection Dropped. Should I Create the Card Again?",
+  "agent-meeting-evaluation": "Both Versions Scored Three Out of Four. Can We Drop the Old Prompt?",
   "agent-engineering-overview": "Agent Engineering: How Do You Check a Report That Never Arrived?",
   "agent-uncertainty": "Where Does Uncertainty in an Agent Come From?",
   "agent-theory-overview": "Moving Friday’s Appointment: Four Questions for an Agent",
@@ -278,6 +284,12 @@ export const englishArticleSlugs = [
   "open-source-contribution-loop",
   "agent-article-code-evidence-contract",
   "agent-engineering-suite",
+  "agent-meeting-brief",
+  "agent-meeting-replay",
+  "agent-meeting-approval",
+  "agent-meeting-duplicate",
+  "agent-meeting-recovery",
+  "agent-meeting-evaluation",
   "agent-engineering-overview",
   "agent-uncertainty",
   "agent-theory-overview",
@@ -433,6 +445,10 @@ const headings = {
   "架构学习路线": [
     "Architecture Learning Path",
     "An ordered getting-started series: concepts, execution, system design, hands-on research, roles, review and the six-layer architecture."
+  ],
+  "架构原则应用篇 · 从会议到待办": [
+    "Architecture in Practice · From Meeting to Task Board",
+    "Follow one meeting through scoping, evidence, approval, duplicate rows, a lost receipt and a comparison of two versions."
   ],
   "系统边界与演进": [
     "System Boundaries and Evolution",

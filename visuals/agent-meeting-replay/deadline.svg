@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="264" viewBox="0 0 480 264" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同样的五十秒，赶得上五点吗？</title>
+  <desc id="desc">16:59:00 开始，回听 35 秒，再用 15 秒改好并送到，提前 10 秒。若从 16:59:20 开始，送到时已是 17:00:10。</desc>
+  <rect width="480" height="264" rx="12" fill="#f2f6f4"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#123146">
+    <g font-weight="600">
+      <rect x="23" y="22" width="13" height="13" rx="2" fill="#1e5265"/>
+      <text x="45" y="36">回听</text>
+      <rect x="130" y="22" width="13" height="13" rx="2" fill="#08765f"/>
+      <text x="152" y="36">改好并送到</text>
+      <text x="390" y="36" fill="#953e12" text-anchor="middle">17:00 截止</text>
+    </g>
+    <path d="M24 104H450M24 207H450" stroke="#c4d4d0" stroke-width="2"/>
+    <text x="30" y="76">16:59:00 开始</text>
+    <text x="150" y="179">16:59:20 开始</text>
+    <g font-weight="650" fill="white" text-anchor="middle">
+      <rect x="30" y="86" width="210" height="36" fill="#1e5265"/>
+      <text x="135" y="111">35 秒</text>
+      <rect x="240" y="86" width="90" height="36" fill="#08765f"/>
+      <text x="285" y="111">15 秒</text>
+      <rect x="150" y="189" width="210" height="36" fill="#1e5265"/>
+      <text x="255" y="214">35 秒</text>
+      <rect x="360" y="189" width="90" height="36" fill="#08765f"/>
+      <text x="420" y="214">15 秒</text>
+    </g>
+    <path d="M390 47V189M390 225V231" stroke="#a24819" stroke-dasharray="5 4" stroke-width="2.5"/>
+    <path d="M390 189V225" stroke="#fff6e5" stroke-dasharray="5 4" stroke-width="2"/>
+    <g font-weight="600" text-anchor="end">
+      <text x="330" y="148" fill="#02654e">16:59:50 送到，早 10 秒</text>
+      <text x="450" y="250" fill="#953e12">17:00:10 送到，迟 10 秒</text>
+    </g>
+  </g>
+</svg>

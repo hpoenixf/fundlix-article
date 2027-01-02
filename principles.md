@@ -9,6 +9,8 @@ description: 跟着一条排队中的日报推送，从模型选择、事实依�
 
 先确认谁能改动哪一期，再看拦不拦得住。时间、Token、调用次数和费用都有限。要是只够再查一次，该查哪条记录？[工程总论与全景图](/articles/agent-engineering-overview)从一次委托讲起。
 
+<MeetingPracticeNav />
+
 <details>
 <summary>展开阅读路线，按难题、理论与工程实践选读</summary>
 

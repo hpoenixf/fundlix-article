@@ -9,6 +9,8 @@ description: 关于 Agent 系统边界、职责 Owner、可靠性、反馈归因
 
 下列阅读分组不是产品上线清单；设计讨论、受控验证与真实交付的边界以各篇原文为准。
 
+想动手试一次？用[一场会的六个小问题](/articles/agent-meeting-brief)，把架构原则用在一个会议助手上。
+
 <ChapterCatalog category="thinking" />
 
 ## 工程参考和延伸阅读

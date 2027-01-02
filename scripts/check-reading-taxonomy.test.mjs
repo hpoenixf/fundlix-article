@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parse, compileStyle } from 'vue/compiler-sfc'
-import { collections, mergedArticles, historicalEditions, panoramaSeriesSlugs } from '../book.mjs'
+import { collections, mergedArticles, historicalEditions, panoramaSeriesSlugs, architectureSeriesSlugs, meetingPractice } from '../book.mjs'
 import { englishCollections, englishArticleSlugs } from '../book.en.mjs'
 import { readingSidebar as buildReadingSidebar } from '../reading-sidebar.mjs'
 import { groupTopCategories } from '../.vitepress/theme/reading-directory.mjs'
@@ -1046,6 +1046,21 @@ test('consolidated historical operation entry and diagnostic readings retain leg
   }
  }
 });
+
+test('six meeting cases form a bilingual practice chapter alongside the architecture path', () => {
+  const cases = ['brief', 'replay', 'approval', 'duplicate', 'recovery', 'evaluation'].map(key => 'agent-meeting-' + key)
+  assert.deepEqual(meetingPractice.map(([slug]) => slug), cases)
+  assert.equal(collection('thinking').chapters.find(ch => ch.id === 'meeting-practice').items, meetingPractice)
+  for (const slug of cases) {
+    assert.ok(!architectureSeriesSlugs.includes(slug) && !panoramaSeriesSlugs.includes(slug), slug)
+    assert.ok(englishArticleSlugs.includes(slug), slug)
+  }
+  for (const lang of ['', 'en/']) {
+    const sheet = text('visuals/' + lang + 'agent-meeting-brief/review.html')
+    assert.deepEqual([...sheet.matchAll(/href="[^"]*articles\/(agent-meeting-[a-z]+)"/g)].map(m => m[1]), cases)
+    assert.equal(sheet.match(/<textarea /g).length, 7)
+  }
+})
 
 test('engineering map opens six question groups with current bilingual destinations', () => {
   const atlas = text('.vitepress/theme/EngineeringAtlas.vue')
