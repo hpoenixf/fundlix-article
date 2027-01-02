@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2027-01-02 · 更新 · [精确数字并不等于正确投资：数值核的单位、舍入与残差](articles/agent-numeric-kernel-exact-units-rounding.md)
 - 2027-01-02 · 新增 · [我勾了第一行，Agent 该建哪张卡？](articles/agent-meeting-approval.md)
 - 2027-01-02 · 新增 · [散会十分钟，Agent 该交出什么？](articles/agent-meeting-brief.md)
-- 2027-01-02 · 新增 · [任务板上只有一张卡，手机上为什么有两张？](articles/agent-meeting-duplicate.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
