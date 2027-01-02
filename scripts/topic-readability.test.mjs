@@ -140,7 +140,13 @@ test('topic cleanup preserves article-tag sources and every original heading anc
       const grouped = Object.values(financeTopicGroups).flat()
       assert.deepEqual(grouped.slice().sort(), [...entry.slugs, 'vertical-financial-agent-principles-panorama', 'etf-agent-framework-comparison-panorama', 'financial-agent-from-talk-to-research', 'financial-briefing-time-contract', 'fund-account-returns', 'agent-evaluation-environment-design'].sort())
       assert.deepEqual(slugs, [], 'No duplicate static article list')
-    } else assert.deepEqual(slugs, entry.slugs, entry.path)
+    } else {
+      const { panoramaSeriesSlugs } = await import('../book.mjs')
+      for (const slug of entry.slugs) {
+        assert.ok(slugs.includes(slug) || panoramaSeriesSlugs.includes(slug), entry.path + ': ' + slug)
+      }
+      assert.equal((text.match(/^\*\*.+\*\*$/gm) || []).length, 4)
+    }
     const html = md.render(text)
     const expected = ids(md.render(entry.headings.join('\n\n')))
     for (const id of expected) assert.ok(ids(html).includes(id), entry.path + '#' + id)

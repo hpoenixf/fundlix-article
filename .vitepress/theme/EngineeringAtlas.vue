@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import zhMap from '../../visuals/agent-engineering-overview/atlas.svg?url'
+import enMap from '../../visuals/en/agent-engineering-overview/atlas.svg?url'
+import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { chapters, meetingPractice } from '../../book.mjs'
 import { englishTitles } from '../../book.en.mjs'
@@ -18,7 +20,7 @@ const groups = [
   ['理论视角', 'Theory', '这次怎么做，下一版怎么改？', 'What should we do now and change later?',
     ['agent-theory-overview', 'agent-information-theory', 'agent-decision-theory', 'agent-control-theory', 'agent-software-design']],
   ['架构原则', 'Principles', '评审时，哪些承诺必须守住？', 'What must survive a design review?',
-    ['agent-architecture-principles', 'principles', '019-agent-answer-publication']],
+    ['agent-architecture-principles', 'principles', 'runtime-model-protocol-boundary-agent-article-v2', 'agent-tool-choice-and-control', 'agent-memory-and-control-order', 'agent-context-governance-principles', '019-agent-answer-publication', 'agent-model-runtime-mcp-skill-boundaries', 'agent-veto-authority-and-run-termination', 'agent-independent-evolution-panorama', 'code-cheaper-systems-harder-to-evolve']],
   ['工程架构', 'Architecture', '错误发生在哪儿？哪些部分能独立改？', 'Where did it break? What can change separately?',
     ['agent-six-by-six-engineering-panorama', '017-prompt-to-answer-six-layer-panorama-v3', 'agent-from-four-to-six-layers']],
   ['跨环节能力', 'Capabilities', '交接时，怎样守住用户的约定？', 'Which promises must survive a handoff?',
@@ -35,33 +37,71 @@ const notes = [
   ['人可以改口、审批和接管。证据与轨迹要能追到原文、版本和关键行动。执行中断后，先核对已有结果，再决定如何恢复。报告能打开，投递却没有回执，就先查原投递，别急着重发。', 'People can revise, approve and take over. Trace sources, versions and key actions. After an interruption, verify existing results before deciding how to resume. If the report opens but delivery is unknown, check the original attempt before sending again.'],
   ['任务内根据观测纠偏。验收时，目标、授权、副作用、时限和预算要一起查。跨版本用同批任务比较，找出原因、修改设计，再验证。', 'Use feedback to correct this task. Check the goal, permission, side effects, deadline and budget together. Across versions, compare matched tasks, explain differences, redesign and retest.']
 ]
+const landing = computed(() => page.value.relativePath.endsWith('panorama.md'))
+const map = computed(() => english.value ? enMap : zhMap)
+// Section boundaries in the shared 1400 × 1800 viewBox.
+const rows = [212, 405, 640, 947, 1250, 1440, 1700]
+const atlas = ref<HTMLElement>()
+function explore(index: number) {
+  const panel = atlas.value?.querySelectorAll('details')[index]
+  if (!panel) return
+  panel.open = true
+  panel.querySelector('summary')?.focus({ preventScroll: true })
+  panel.querySelector('summary')?.scrollIntoView({ block: 'center' })
+}
 </script>
 
 <template>
-  <nav class="engineering-atlas" :aria-label="english ? 'Explore agent engineering' : '按问题阅读 Agent 工程'">
-    <a v-if="page.relativePath.endsWith('panorama.md')" class="atlas-entry" :href="route('agent-engineering-overview')">
-      {{ english ? 'Open the engineering overview' : '从一份没发来的日报，读懂 Agent 工程' }} <span aria-hidden="true">↗</span>
+  <nav class="engineering-atlas" :data-landing="landing || undefined" :aria-label="english ? 'Explore agent engineering' : '按问题阅读 Agent 工程'">
+    <figure v-if="landing" class="atlas-figure">
+      <div class="atlas-map">
+        <img :src="map" width="1400" height="1800" :alt="english ? 'Agent engineering from delegation to evaluation' : 'Agent 工程全景图，从人的委托到检验与演进'" />
+        <button v-for="([zh, en], i) in groups" :key="en" type="button"
+          :style="{ top: rows[i] / 18 + '%', height: (rows[i + 1] - rows[i]) / 18 + '%' }"
+          :aria-label="english ? 'Explore ' + en : '展开' + zh" @click="explore(i)" />
+      </div>
+      <a class="diagram-original" :href="map" target="_blank" rel="noopener">{{ english ? 'Enlarge diagram' : '放大查看全景图' }} ↗</a>
+    </figure>
+    <div ref="atlas" class="atlas-sections">
+    <a v-if="landing" class="atlas-entry" :href="route('agent-engineering-overview')">
+      {{ english ? 'Start with the engineering overview' : '先读工程总论 · 约 13 分钟' }} <span aria-hidden="true">↗</span>
     </a>
-    <details v-for="([zh, en, question, prompt, slugs], i) in groups" :key="en">
+    <details v-for="([zh, en, question, prompt, slugs], i) in groups" :key="en" :name="landing ? 'panorama-section' : undefined">
       <summary>
         <span class="index" aria-hidden="true">0{{ i + 1 }}</span>
         <span><strong>{{ english ? en : zh }}</strong>{{ english ? prompt : question }}</span>
       </summary>
       <p class="atlas-note">{{ notes[i][english ? 1 : 0] }}</p>
       <ul>
+        <li class="atlas-overview">
+          <a :href="route(slugs[0])"><strong>{{ english ? 'Overview' : '总论' }}</strong>{{ title(slugs[0]) }}</a>
+        </li>
         <li class="atlas-practice">
           <a :href="route(meetingPractice[i][0])"><strong>{{ english ? 'In practice' : '应用篇' }}</strong>{{ title(meetingPractice[i][0]) }}</a>
         </li>
-        <li v-for="slug in slugs" :key="slug"><a :href="route(slug)">{{ title(slug) }}</a></li>
+        <li class="atlas-more">{{ english ? 'Further reading' : '深入阅读' }}</li>
+        <li v-for="(slug, j) in slugs.slice(1)" :key="slug"><a :href="route(slug)"><span v-if="i === 2 && j">{{ ['01','02a','02b','03','04','05','06','07','08'][j-1] }} · </span>{{ title(slug) }}</a></li>
       </ul>
     </details>
+    </div>
   </nav>
 </template>
 
 <style scoped>
 .engineering-atlas { margin: 24px 0 30px; border-block: 1px solid var(--vp-c-divider); }
 .engineering-atlas .atlas-entry { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-weight: 650; }
-.engineering-atlas > * + details { border-top: 1px solid var(--vp-c-divider); }
+[data-landing] { display:grid; grid-template-columns: 44% 1fr; gap:20px; align-items:start; padding:16px 0; }
+.atlas-figure { margin:0; text-align:center; font-size:14px; }
+.atlas-map { position:relative; margin-bottom:6px; }
+.atlas-map img { display:block; width:100%; height:auto; }
+.atlas-map button { position:absolute; left:5%; width:90%; border-radius:6px; cursor:pointer; }
+.atlas-map button:is(:hover,:focus-visible) { outline:2px solid var(--vp-c-brand-1); background:var(--vp-c-brand-soft); }
+.atlas-more { color:var(--vp-c-text-2); font-size:13px; padding-top:8px; }
+.engineering-atlas[data-landing] summary strong { display:block; }
+.engineering-atlas[data-landing] details { margin:0; padding:0; }
+.engineering-atlas[data-landing] summary { font-size:14px; padding:12px 2px; }
+[data-landing] .atlas-note, [data-landing] ul { margin-left:0; padding-inline:12px; }
+.atlas-sections > * + details { border-top: 1px solid var(--vp-c-divider); }
 .engineering-atlas summary { display: grid; align-items: center; grid-template-columns: 2em 1fr 1em; gap: 9px; list-style: none; cursor: pointer; padding: 12px 5px; font-size: 15px; line-height: 1.55; }
 .engineering-atlas summary::-webkit-details-marker { display: none; }
 .engineering-atlas summary::after { content: '+'; font-size: 21px; color: var(--vp-c-brand-1); }
@@ -71,11 +111,13 @@ const notes = [
 .engineering-atlas details[open] { background: var(--vp-c-bg-soft); }
 .engineering-atlas .atlas-note { margin: 0 20px 8px 44px; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.7; }
 .engineering-atlas ul { padding: 0 20px 14px 44px; margin: 0; list-style: none; }
-.atlas-practice strong { display: inline-block; margin-inline-end: .65em; font-size: .85em; color: var(--vp-c-text-2); }
+.atlas-overview strong, .atlas-practice strong { display: inline-block; margin-inline-end: .65em; font-size: .85em; color: var(--vp-c-text-2); }
 .engineering-atlas li { margin: 0; line-height: 1.55; }
 .engineering-atlas li a { display: block; padding: 8px 0; font-size: 15px; }
 .engineering-atlas :is(summary, a):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 @media(max-width: 680px) {
+  [data-landing] { grid-template-columns:minmax(0,1fr); gap:0; }
+  .atlas-figure { width:min(100%,320px); margin:auto; }
   .engineering-atlas .atlas-note { margin-left: 14px; }
   .engineering-atlas ul { padding-left: 14px; }
   .engineering-atlas summary strong { display: block; }

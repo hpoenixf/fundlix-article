@@ -1,33 +1,42 @@
 ---
 title: 全景系列 · 系统、业务与工程全景
-description: 精选系统、金融业务与完整工程专题全景，串起架构取舍、上下文、可观测、测评、Subagent 协作、长期研究、知识检索和客户端体验。
+description: 从一张 Agent 工程全景图出发，按入门、架构评审、交付排障或金融投研选读。七篇总论串起工程骨架，六篇应用用同一次会议演示怎样把原则用起来。
 ---
 
 # 全景系列
 
-先看系统怎样运转、业务规则怎样改变判断，再深入完整工程专题，理解信息、协作与用户体验的交接。这里既有系统总论，也有可观测、测评和 Subagent 等专题全景；各篇通过完整问题和跨环节关系建立整体认识。
+点图中 01–06 任一区域，读一篇总论，或看怎样把同一场会议的决定变成看板上的待办。
 
 <EngineeringAtlas />
 
 ## 按你要解决的问题开始
 
-- 初次接触 Agent：先读[十五分钟入门](/articles/agent-in-15-minutes)，再看[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)。
-- 分清聊天与执行：用[运行身份全景](/articles/agent-task-session-run-worker-schedule)理解一次对话里的 Run、模型回合、请求尝试和工具动作，再判断追问、重试与恢复究竟延续什么。
-- 从[工程总论](/articles/agent-engineering-overview)出发。遇到设计难题，读[三大难题](/articles/agent-architecture-uncertainty-and-complexity)、[四种理论视角](/articles/agent-theory-overview)和[工程师能做什么](/articles/what-engineers-add-to-capable-models)。第二条原则分[工具与选择](/articles/agent-tool-choice-and-control)、[记忆与顺序](/articles/agent-memory-and-control-order)上下篇。评审用[原则速查](/principles)。
-- 理解金融业务与框架选择：先读[金融 Agent 全景](/articles/financial-agent-system-panorama)，再按需要看金融垂类原则与四方架构对照。
-- 设计上下文：先读[原则篇](/articles/agent-context-governance-principles)，再读[行动篇](/articles/agent-context-governance-actions)。
-- 建设完整研究体验：按问题选择[超长研究](/articles/agent-long-horizon-research-panorama)、[RAG 全链路](/articles/agent-knowledge-retrieval-end-to-end)或[客户端交互](/articles/agent-client-interaction-panorama)，追踪任务从输入到结果、再到后续使用的关系。
+<div class="panorama-routes">
 
-- 对 AI 开发的项目质量负责：先读[AI Coding 质量全景](/articles/ai-coding-quality-panorama)，贯通约定、设计、验证、审查与交付，再按需要采用具体方法。
+**第一次读 · 约 30 分钟**
+看懂一次委托有哪些风险，交接时要保留什么。\
+[工程总论](/articles/agent-engineering-overview) → [四种视角](/articles/agent-theory-overview) → [跨环节能力](/articles/agent-capability-overview)
 
-- 设计完整工程方法：用[可观测全景](/articles/025-agent-langfuse-from-trace-to-trustworthy-observability)贯通采集、诊断与回查，用[测评全景](/articles/honest-agent-evaluation)串起样本、评分与实际交付，用[Subagent 全景](/articles/agent-subagent-context-specialization)理解分工、独立上下文和成果交接。
+**准备架构评审**
+用撤销分享的例子，检查改动会不会误伤其他人。\
+[评审示例](/articles/agent-architecture-principles) → [八条原则速查](/principles)
+
+**排查交付故障**
+报告能打开，通知却没到。查清哪一步可以重试。\
+[运行身份](/articles/agent-task-session-run-worker-schedule) → [中断与恢复](/articles/agent-checkpoint-ownership-and-recovery) → [交付回执](/articles/agent-asynchronous-research-time-bound-delivery)
+
+**设计金融投研产品**
+从报告里的数字追到原始数据，核对日期和计算口径。\
+[金融业务](/articles/financial-agent-system-panorama) → [数据到报告](/articles/fundlix-data-source-to-report-panorama)
+
+</div>
+
+## 七篇总论与四组专题
 
 <PanoramaSeries />
 
 ## 继续深入专题
 
-[引用系统](/articles/ai-citations-do-not-prove-reliability)深入来源签发与版本绑定；[可信与不可信](/articles/agent-trust-from-claims-to-commitments)、[脆弱与反脆弱](/articles/agent-fragility-and-antifragility)展开具体架构论点。它们保留在原阅读分类中，可在理解整体后按需选读。
-
-全景标签关注文章是否独立讲清一个系统、领域或完整专题体系，以及各环节如何配合。篇幅、图表数量或标题含有“全景”，都不会自动决定入选。
+刚接触 Agent，可以先读[十五分钟入门](/articles/agent-in-15-minutes)。想追查一条结论的依据，可选读[引用系统](/articles/ai-citations-do-not-prove-reliability)、[可信与不可信](/articles/agent-trust-from-claims-to-commitments)和[脆弱与反脆弱](/articles/agent-fragility-and-antifragility)。
 
 [全部文章](/catalog) · [架构思考](/thinking) · [金融专题](/fintech) · [English](/en/panorama)
