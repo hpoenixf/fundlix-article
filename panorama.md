@@ -7,11 +7,13 @@ description: 精选系统、金融业务与完整工程专题全景，串起架�
 
 先看系统怎样运转、业务规则怎样改变判断，再深入完整工程专题，理解信息、协作与用户体验的交接。这里既有系统总论，也有可观测、测评和 Subagent 等专题全景；各篇通过完整问题和跨环节关系建立整体认识。
 
+<EngineeringAtlas />
+
 ## 按你要解决的问题开始
 
 - 初次接触 Agent：先读[十五分钟入门](/articles/agent-in-15-minutes)，再看[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)。
 - 分清聊天与执行：用[运行身份全景](/articles/agent-task-session-run-worker-schedule)理解一次对话里的 Run、模型回合、请求尝试和工具动作，再判断追问、重试与恢复究竟延续什么。
-- 设计整套系统，先读[不确定性与复杂性](/articles/agent-architecture-uncertainty-and-complexity)和[既然大模型已经这么聪明了，我们还要做什么？](/articles/what-engineers-add-to-capable-models)。前十三篇依次展开总论、工程价值、八条原则和两项检验方法。第二条原则分[工具与选择](/articles/agent-tool-choice-and-control)、[记忆与顺序](/articles/agent-memory-and-control-order)上下两篇。评审时可直接翻[速查页](/principles)。
+- 从[工程总论](/articles/agent-engineering-overview)出发。遇到设计难题，读[三大难题](/articles/agent-architecture-uncertainty-and-complexity)、[四种理论视角](/articles/agent-theory-overview)和[工程师能做什么](/articles/what-engineers-add-to-capable-models)。第二条原则分[工具与选择](/articles/agent-tool-choice-and-control)、[记忆与顺序](/articles/agent-memory-and-control-order)上下篇。评审用[原则速查](/principles)。
 - 理解金融业务与框架选择：先读[金融 Agent 全景](/articles/financial-agent-system-panorama)，再按需要看金融垂类原则与四方架构对照。
 - 设计上下文：先读[原则篇](/articles/agent-context-governance-principles)，再读[行动篇](/articles/agent-context-governance-actions)。
 - 建设完整研究体验：按问题选择[超长研究](/articles/agent-long-horizon-research-panorama)、[RAG 全链路](/articles/agent-knowledge-retrieval-end-to-end)或[客户端交互](/articles/agent-client-interaction-panorama)，追踪任务从输入到结果、再到后续使用的关系。

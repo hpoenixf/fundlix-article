@@ -12,6 +12,66 @@ const chineseTitles = new Map<string, string>(
 
 // Descriptions are editorial labels, not another index of article IDs or ownership.
 const descriptions: Record<string, { zh: [string, string, string?]; en: [string, string, string?] }> = {
+  'agent-engineering-overview': {
+    zh: ['工程总论', '三份公告都没变，和压根没查，手机都很安静。用户凭什么放心出门？'],
+    en: ['ENGINEERING OVERVIEW', 'Three unchanged notices and a job that never ran both leave a quiet phone. What lets the user trust it?']
+  },
+  'agent-uncertainty': {
+    zh: ['不确定性', '同一个费率，为什么有两个答案？从资料、口径和判断追到证据。'],
+    en: ['UNCERTAINTY', 'Two answers about one fee. Locate the gap in the source, definition or inference.']
+  },
+  'agent-theory-overview': {
+    zh: ['理论总论', '把周五的预约提前，又不能丢原号。用四种眼光审查同一个改期按钮。'],
+    en: ['FOUR PERSPECTIVES', 'Move an appointment without risking Friday. Examine one button from four perspectives.']
+  },
+  'agent-information-theory': {
+    zh: ['信息论', '再查一份资料值多少比特？用八份季报对比新证据与重复消息。'],
+    en: ['INFORMATION THEORY', 'Use eight reports to measure what another source adds, in bits.']
+  },
+  'agent-decision-theory': {
+    zh: ['决策理论', '只剩三分钟，先打电话还是先打印？翻十张卡片算一次查询的价值。'],
+    en: ['DECISION THEORY', 'With three minutes left, call or print? Ten cards reveal the value of one more lookup.']
+  },
+  'agent-control-theory': {
+    zh: ['控制论', '离签到还差十二张名牌，打印机已经在工作。现在还要补几张？'],
+    en: ['CONTROL THEORY', 'Twelve badges are missing at check-in. How many more should the printer start?']
+  },
+  'agent-software-design': {
+    zh: ['软件设计', '更正公告迟到了。分清该让调用方知道的条件，以及可以留在模块里的变化。'],
+    en: ['SOFTWARE DESIGN', 'A correction arrives late. What should the caller know and what can stay inside a module?']
+  },
+  'agent-architecture-principles': {
+    zh: ['原则总论', '撤销一份已分享的报告。八条原则在一次评审里会怎样互相制约？'],
+    en: ['DESIGN REVIEW', 'Revoke a shared report. Follow eight principles through conflicting design choices.']
+  },
+  'agent-capability-overview': {
+    zh: ['跨环节总论', '值班表换了，旧群消息还在排队。一次改口要传到哪些环节？'],
+    en: ['CROSS-CUTTING CAPABILITIES', 'The roster changed while a message was queued. Trace the updated request across the system.']
+  },
+  'agent-evaluation-and-evolution': {
+    zh: ['检验与演进', '从一格漏掉单位的数据开始，找出值得修的地方，再决定下一版要保留什么。'],
+    en: ['TESTING AND EVOLUTION', 'Start with a missing unit. Reproduce the failure and decide which fix earns a place in the next version.']
+  },
+  'agent-tool-lifecycle-and-model-input': {
+    zh: ['工具与行动', '从工具被发现到模型读回结果，沿一次调用找出证据消失的位置。'],
+    en: ['TOOL LIFECYCLE', 'Trace a tool from discovery to the next model input and find where evidence went missing.']
+  },
+  '011-model-understands-code-authorizes': {
+    zh: ['身份与授权', '从用户委托到子任务，再到恢复，核对哪项权限仍然有效。'],
+    en: ['IDENTITY AND PERMISSION', 'Which permissions carry from the request to a child task and through recovery?']
+  },
+  'agent-runtime-constraint-governance-v2': {
+    zh: ['资源治理', '时间、调用和上下文各有上限。追查一次研究把交付的机会花在了哪里。'],
+    en: ['RESOURCES', 'Time, calls and context have separate limits. Where did this task lose its chance to deliver?']
+  },
+  'agent-checkpoint-ownership-and-recovery': {
+    zh: ['中断与恢复', '进程停了，哪些事实还在？分清读回、继续和重新执行。'],
+    en: ['RECOVERY', 'After a crash, distinguish reading, continuing and repeating an action.']
+  },
+  'agent-asynchronous-research-time-bound-delivery': {
+    zh: ['发布与交付', '用户离开后，研究能否按时交付？核对报告、截止时间与通知回执。'],
+    en: ['DELIVERY', 'Can research arrive on time after the user leaves? Check the report, deadline and receipt.']
+  },
   'financial-agent-from-talk-to-research': {
     zh: ['专业研究全景', '从用户目的定义研究产物，沿组合比较理解事实、方法与计算怎样形成有用的判断，并在前提变化时修订。'],
     en: ['PROFESSIONAL RESEARCH', 'Define research by the user’s purpose, then follow a portfolio comparison from facts and methods to a useful judgment that can be revised.']
@@ -41,8 +101,8 @@ const descriptions: Record<string, { zh: [string, string, string?]; en: [string,
     en: ['FINANCIAL SYSTEMS', 'Connect investors, institutions and accountability while distinguishing research, financial data, authorization and real effects.']
   },
   'agent-architecture-uncertainty-and-complexity': {
-    zh: ['架构总论', '一条已排队的日报推送还能拦住吗？从预测的限度出发，理解控制与信息隐藏怎样帮助架构设计。'],
-    en: ['AGENT ARCHITECTURE', 'Can you stop a queued push? Explore the limits of prediction, feedback and information hiding.']
+    zh: ['架构总论', '一条已排队的日报推送还能拦住吗？手机没响，背后有三种可能。看工程师怎样查清事实、赶在截止前行动、守住明早的约定。'],
+    en: ['AGENT ARCHITECTURE', 'Can you stop a queued push? A quiet phone has three explanations. Which evidence, action and design can keep tomorrow’s promise?']
   },
   'what-engineers-add-to-capable-models': {
     zh: ['工程价值', '同一个模型，为什么一边说涨了 20%，另一边说跌了 10%？分清缺口径、缺数据和缺方法，再决定哪些工作值得做。'],
@@ -61,8 +121,8 @@ const descriptions: Record<string, { zh: [string, string, string?]; en: [string,
     en: ['CONTROL II · MEMORY AND ORDER', 'A refresh loses the old report. Run 100,000 searches and trace sixteen cases to see when to exclude, revisit or save evidence first.']
   },
   '019-agent-answer-publication': {
-    zh: ['发布与生效', '跟踪一份答案从候选稿到实际可见的过程，区分批准、执行和最终效果。', '提议、批准、执行、生效是不同的事实'],
-    en: ['PUBLICATION', 'Follow a draft to a visible answer and separate approval, execution and observable effects.', 'Proposal, Approval, Execution and Effect Are Separate Facts']
+    zh: ['发布与生效', '正文保存了，报告却打不开。查清发布回执能证明什么，用户还缺什么。', '提议、批准、执行、生效与目标达成是不同的事实'],
+    en: ['PUBLICATION', 'The answer was saved, yet the report will not open. What can a receipt establish, and what does the user still need?', 'Proposal, Approval, Execution, Effect and Goal Attainment Are Distinct Facts']
   },
   'agent-model-runtime-mcp-skill-boundaries': {
     zh: ['模块分工', '模型、运行时、工具和技能各自需要知道什么？找出一条规则真正应该维护在哪里。', '复杂度归属真正掌握它的模块'],

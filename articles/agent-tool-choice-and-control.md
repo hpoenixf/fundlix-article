@@ -155,6 +155,8 @@ setThreshold(taskId, percent)
 
 *把中间两条线都遮住，通知程序看到的就是完全相同的两次读数。* [放大查看](../visuals/agent-tool-choice-and-control/sampling-gap.svg)
 
+即使行情源准确记下了 09:55 的上穿，也可能错过提醒。假设消息送到手机要一分钟，用户要求最迟 09:57 收到，助手到 09:56:30 才拿到事件。即使这条记录精确到毫秒，也晚了。用[信息论](/articles/agent-information-theory)看，我们会问采样留下了哪些差别。再用[控制论](/articles/agent-control-theory)看，还得算一笔时间账。等看清了，手里的动作还赶得上吗？
+
 ## 四、如果只能先加一个工具
 
 先让同一个助手听四次“帮我少发几条”。每次只换它手里的工具。看看它从哪一步开始有可能把事办对。
@@ -358,4 +360,4 @@ A 对 B 检查工具集变化，B 对 D 检查机制变化；若想进一步分�
 
 ---
 
-[Agent 架构全景](/panorama) 04/13 · [← 语义与事实](/articles/runtime-model-protocol-boundary-agent-article-v2) · [控制论下篇 · 记忆与顺序 →](/articles/agent-memory-and-control-order)
+[Agent 架构全景](/panorama) 12/24 · [← 语义与事实](/articles/runtime-model-protocol-boundary-agent-article-v2) · [记忆与顺序 →](/articles/agent-memory-and-control-order)

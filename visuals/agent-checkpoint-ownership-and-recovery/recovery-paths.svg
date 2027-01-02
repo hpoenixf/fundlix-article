@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">重新打开页面，要不要再执行？</title><desc id="desc">同一份进度快照，可以出现在三种处境里。</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="510" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">重新打开页面，要不要再执行？</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">同一份进度快照，可以出现在三种处境里。</text>
+<rect x="32" y="126" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">页面重连</text>
+<text x="167.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">原任务仍在运行</text>
+<rect x="365" y="126" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">按当前权限读</text>
+<text x="500.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">进度与已提交版本</text>
+<rect x="698" y="126" width="270" height="96" rx="12" fill="#d8f1e8"/>
+<text x="833.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">恢复显示</text>
+<text x="833.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">不重新发起研究</text>
+<path d="M302 174h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 174h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="250" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">获准的唤醒</text>
+<text x="167.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">原任务仍在等待</text>
+<rect x="365" y="250" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">核对原等待</text>
+<text x="500.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">执行身份与安全点</text>
+<rect x="698" y="250" width="270" height="96" rx="12" fill="#d8f1e8"/>
+<text x="833.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">接续获准工作</text>
+<text x="833.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">限匹配的等待</text>
+<path d="M302 298h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 298h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="374" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">旧进程退出</text>
+<text x="167.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">无有效执行者</text>
+<rect x="365" y="374" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">核对原请求</text>
+<text x="500.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">保留已生效的结果</text>
+<rect x="698" y="374" width="270" height="96" rx="12" fill="#fee7d9"/>
+<text x="833.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">按实结算</text>
+<text x="833.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">继续需新准入</text>
+<path d="M302 422h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 422h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

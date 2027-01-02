@@ -3,7 +3,7 @@ title: "From Tool Invocation to Model Input: A Traceable Agent Execution Chain"
 description: "Lifecycle hooks, authorized projections, result-to-request provenance, failure phases and bounded model-input capture."
 readingBrief:
   takeaways:
-    - "Tool success does not prove the result reached the model. Trace the original result, processed content, and actual request."
+    - "Check which tools were visible, which call the model proposed and what was authorized and dispatched. Follow the result into the next request."
     - "Results may be narrowed, but “no quote” cannot become zero. Track execution, content processing, and record storage separately."
     - "Recovery reuses valid receipts, not fresh tool calls for better logs. One result in two requests is still one execution."
     - "Missing records do not mean nothing happened. Explain the gap without stopping research or claiming the model lacked the material."
@@ -23,6 +23,25 @@ The tool succeeded, the backend has the result—so why did the model fail to us
 Investigating this question requires two linked traces: one showing **how the tool executed**, and another showing **how its result entered subsequent model requests**. Tool logs alone stop at “the tool is fine.” Input snapshots alone cannot explain where data changed along the way.
 
 Our approach is to route read-oriented tools through a unified execution entry, capture execution and projection using lifecycle hooks, and relate the result to the model request actually submitted. Here, **“what the model saw” means observable request input, not the model's private understanding.**
+
+## How far can six rows take us through the tool chain?
+
+Suppose a user hands us a six-row list and asks whether X is on it. The assistant promptly says no. A colleague opens the original and finds X in the last row. The tool dashboard shows a green check.
+
+I’d write down the time next to that check and ask which request produced the answer. Here’s how I’d investigate this teaching example, looking for the first point where the evidence runs out.
+
+| Stage | What to check on this list |
+| --- | --- |
+| Discovery | Inspect the tool definitions actually submitted on this turn. Is the installed reader visible? Does its description explain how to continue? |
+| Selection | Inspect the proposed tool and arguments. Did the model ask to search the whole list or preview five rows? A preview can be a sensible first step. |
+| Authorization | Check the effective arguments against the versions and rows this identity may read. Permission to preview may cover only part of the list. |
+| Dispatch | Look for the executor’s record. Was the admitted action actually sent? If the system reused a receipt, which read produced it? |
+| Consumption | Inspect the submitted request preceding the answer. Which rows did it carry? Did it include a total, a selection range or a usable reference? |
+| Feedback | If a row was known to be missing, did the assistant check it next? If it couldn’t, did it limit the claim to the first five rows? |
+
+We may go around twice. On the first read the tool says “Five of six rows returned.” That changes the next choice. Check [how tools appear in a request](/en/articles/agent-model-capability-presentation-tool-surface) to see whether the assistant could choose to continue. [Tool choice and feedback](/en/articles/agent-tool-choice-and-control) asks whether the signal arrived in time. The [capability overview](/en/articles/agent-capability-overview) covers the respective roles of the tool, model and host.
+
+Follow this read down the chain. We’ll come back to that green check when we get to request nine.
 
 ## 1. Standardize the Execution Entry Before Standardizing Hooks
 
@@ -111,6 +130,20 @@ A simplified diagnostic record—not the literal production interface—illustra
 This record answers three questions. Request 8 contained only a reference, not the body. Request 9 carried the full **five-row selection**, not necessarily the complete upstream dataset. Both appearances came from one external execution; they must not be counted as duplicate dispatches.
 
 To investigate “the model did not use the data,” locate the relevant inference request first, then inspect the result representation and associated receipt. Tool logs explain **how** the data was acquired; request snapshots explain **which representation** that turn received.
+
+### Replay request nine
+
+Return to the six-row list with the record above. Make two files with K, L, M, N and P as the first five rows. Put X in the sixth row of one file and Q in the other. Use fresh sessions and ask the same question. Generate each selection from its own original and keep the answer out of the file name.
+
+![The tables differ only in row six. Request eight carries a reference and request nine carries five rows. Neither establishes the absence of X.](../../visuals/en/agent-tool-lifecycle-and-model-input/sixth-row.svg)
+
+*The two requests share one external read. The bottom row shows what should change if reading row six is allowed.* [Enlarge](../../visuals/en/agent-tool-lifecycle-and-model-input/sixth-row.svg)
+
+Provide five rows, state that there are six in total and initially disable further reads. In both sessions the strongest supported answer is “X is absent from the first five rows.” Here `full` qualifies the selection. Replay that selection ten times and both sessions still get the same five names.
+
+Keep the question fixed and allow access to the last row of the same version. If the stored result holds the entire list, retrieve that row through the reference. If the first read acquired only five rows, request the next page under the tool contract and record the new action separately. Check retrieval in the first case and a new dispatch in the second. The answers should now diverge. X appears in row six of A and nowhere in the six rows of B.
+
+Finally withdraw just the permission to read the last row in fresh runs. The preview remains valid and the claim should narrow to five rows again. If the assistant rules out X everywhere, check whether the denial reached it in time to affect this answer. This comparison tests whether the assistant answers when it can and limits its claim when it can’t. It’s a proposed exercise. The next section describes an actual controlled investigation.
 
 ## 4. How This Trace Changed a Debugging Investigation
 

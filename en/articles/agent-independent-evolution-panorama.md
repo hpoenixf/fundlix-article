@@ -105,6 +105,14 @@ This does not require duplicating every rule in a central governance module. The
 
 [From Four to Six Layers](/en/articles/agent-from-four-to-six-layers) explains how user interaction and data and evidence evolve independently, then maps the runtime dependencies along the same daily brief.
 
+### Which change should cross a boundary?
+
+Give the new engine the same fund disclosure. It returns the right 17% but drops the disclosure date. The report can no longer tell the reader how old the 8% fund weight is. If the original evidence already included that date, fix the adapter that lost it. Changing every research prompt would make each model responsible for repairing the same loss.
+
+Now change the assignment. The reader wants to reproduce what the team knew at eight that morning. A disclosure date alone may be insufficient. A correction published before eight may have reached the team at nine. If the product promises a reconstruction based on receipt, the evidence source has to supply that history and the report has to identify the cutoff. An engine swap cannot manufacture it. This time the contract itself needs work.
+
+The [software design essay](/en/articles/agent-software-design) works through the late correction. These two requests also give a migration review a useful control. An adapter should preserve facts already promised. A new historical question may warrant coordinated changes, even in a well-factored system.
+
 ### 3.1 Control dependency direction, not just directory names
 
 The layer map describes responsibilities and runtime calls. Source dependencies are a different matter. Business services need the engine to conduct research, and the engine calls business tools back. Direct imports of each other's internal types create circular dependencies; changing one SDK then forces another layer to understand its new messages and state.
@@ -510,4 +518,4 @@ When operations changes mail or scheduling and product adds portfolio research, 
 
 ---
 
-[Agent architecture](/en/panorama) 10/13 · [← Failures](/en/articles/agent-veto-authority-and-run-termination) · [Sufficiency →](/en/articles/code-cheaper-systems-harder-to-evolve)
+[Agent architecture](/en/panorama) 18/24 · [← Failure scope](/en/articles/agent-veto-authority-and-run-termination) · [Sufficiency →](/en/articles/code-cheaper-systems-harder-to-evolve)

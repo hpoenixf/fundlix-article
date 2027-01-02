@@ -1,11 +1,12 @@
 ---
-title: "The Two Challenges of Agent Architecture: Uncertainty and Complexity"
+title: "Three Challenges of Agent Architecture: Uncertainty, Finite Resources and Complexity"
 description: "From the landing point of an electron to a daily report that should stay quiet, eight design principles show which decisions a model can make, who can keep a promise, and when another safeguard can backfire."
 article_type: panorama
 readingBrief:
   takeaways:
     - "A model can change its research strategy. Permissions, the scope a user approved, and the effects of past actions need evidence independent of the model's account."
     - "Find the last moment at which someone can still change the outcome. Whoever decides at that point needs both the information to tell cases apart and the authority to act."
+    - "Time, tokens and calls have separate limits. Running out of any one can change what the team can deliver."
     - "Let each component maintain the facts it can establish. Independent results can survive a partial failure. If a shared prerequisite fails, every dependent action must stop."
     - "Define success through the user's task, then compare changes on matched inputs. Testing a one-day mute also requires checking today's report, unrelated messages, and tomorrow's delivery."
   appliesTo:
@@ -14,7 +15,9 @@ readingBrief:
     - "The daily report is a design exercise. It describes no particular production deployment and supplies no estimates of reliability or performance gains."
 ---
 
-# The Two Challenges of Agent Architecture: Uncertainty and Complexity
+<div><a id="the-two-challenges-of-agent-architecture-uncertainty-and-complexity"></a></div>
+
+# Three Challenges of Agent Architecture: Uncertainty, Finite Resources and Complexity
 
 Working on agents, I sometimes come to an awkward stop: I've found the request, recovered the exact words the model saw, and sent them again. This time it gets the answer right. As a front-end developer, I used to expect that recovering the conditions of a failure would usually make it repeatable.
 
@@ -58,7 +61,9 @@ That leaves engineers with a third question.
 
 ## 2. Can we control what we can't predict?
 
-Narrow the problem to a single morning. Imagine you subscribe to a daily portfolio report at eight. You read it in the app and get a push notification on your phone. At 7:50 this morning, just before a meeting, you send your assistant a message.
+Even the user’s goal can emerge in conversation. “Do my funds overlap?” might be followed by “I’m worried all three are betting on the same industry.” A disclosure can be stale, a model can confuse two definitions, and an alert can arrive late. Asking the user clarifies the goal. A new disclosure can correct the facts. Neither establishes delivery.
+
+Consider how [different kinds of uncertainty](/en/articles/agent-uncertainty) arise in a single morning. Imagine you subscribe to a daily portfolio report at eight. You read it in the app and get a push notification on your phone. At 7:50 this morning, just before a meeting, you send your assistant a message.
 
 > Skip the push notification for today's report. Still make the report. Back to normal tomorrow morning.
 
@@ -70,15 +75,31 @@ If you were the engineer responsible for the system, would you feel comfortable 
 
 Perhaps the report is ready and the system correctly skipped the notification. Perhaps the whole scheduled job has been disabled. Or perhaps your phone is offline and a message will pop up ten minutes from now when you join the conference room Wi-Fi.
 
-Three cases. One silent phone. In the first case your work is done. In the second you need to restore the job. In the third it may already be too late to stop the message.
+Three cases. One silent phone. In the second case you need to restore the job. In the third it may already be too late to stop the message. Even the first case only accounts for this morning. Tomorrow’s notification is still due.
+
+### How much does a silent phone tell you?
+
+Put yourself at the help desk. Would you learn more by watching the phone for another minute or by asking, “Can you open today’s report in the app?”
+
+The phone could stay quiet in all three cases. If the user can open the report, we can at least rule out the case where the job was disabled and no report was produced. Two possibilities remain. To tell them apart, look for a handoff to the push provider for this edition.
+
+In [*A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) in 1948, Claude Shannon studied how to measure the choice involved in a message. Applied here, information theory asks us to specify what we want to know and then ask how much uncertainty an observation removes. Counting three possible explanations doesn’t give us a number of bits. We haven’t assigned probabilities. The [information theory essay](/en/articles/agent-information-theory) works through a sample you can check by hand.
+
+![All three phones are silent. Opening the report rules out a disabled job. The handoff record separates a mute from an offline device.](../../visuals/en/agent-architecture-uncertainty-and-complexity/quiet-phone.svg)
+
+*This example assumes three possible cases, normal access to reports and complete delivery records. Real failures can overlap. [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/quiet-phone.svg)*
+
+If the provider has already accepted the notification, can a perfect account of the handoff keep that phone quiet?
+
+### Is there still time to act?
 
 In 1948, Norbert Wiener published [*Cybernetics*](https://libraries.mit.edu/150books/2011/04/04/1948/), a study of control and communication in animals and machines. Think of steering a ship. The person at the helm can keep the vessel on course without predicting the direction of every wave. They need to see when the ship has drifted off course and turn the rudder in time.
 
-“In time” is easy to overlook. A chart of yesterday's course makes an excellent aid to investigation. It does little for a ship that ran aground yesterday.
+“In time” is easy to overlook in [feedback control](/en/articles/agent-control-theory). A chart of yesterday's course makes an excellent aid to investigation. It does little for a ship that ran aground yesterday.
 
 ![A mute can prevent a push before the send claim. Past the cutoff, a local change alone gives no guarantee.](../../visuals/en/agent-architecture-uncertainty-and-complexity/feedback-window.svg)
 
-*Assume a send claim closes the cancellation window. Section six zooms in on the two writes competing at that boundary.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/feedback-window.svg)
+*Assume a send claim closes the cancellation window. Section seven zooms in on the two writes competing at that boundary.* [Enlarge](../../visuals/en/agent-architecture-uncertainty-and-complexity/feedback-window.svg)
 
 In 1956, W. Ross Ashby examined the law of requisite variety in [Chapter 11 of *An Introduction to Cybernetics*](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=108). Following his line of thought, let's count the ways our system can respond to the request.
 
@@ -104,7 +125,21 @@ But what if the notification was already in a queue at 7:49? Will our new switch
 
 Hold that thought. To answer it, we'll have to find out who still has the last chance to say “don't send.”
 
-## 3. How much complexity have we created trying to control the model?
+## 3. Do we have enough resources once we know the facts?
+
+Set the mute aside. Another request is due at eight. The user wants a line-by-line comparison of 50 fees across two reports. Assume we have verified the amounts, units and periods, and the comparison code works. The required format calls for a separate model-written explanation per row, each at least 40 output tokens long.
+
+The remaining output allowance is 1,200 tokens. Even with perfect packing, the 50 explanations require at least 2,000. Checking every source again or shrinking the program to one function leaves the same 800-token gap.
+
+If the user wants to know which fees rose, the program can isolate the three increases and ask the model to explain those. If an auditor needs every line explained, ask for a larger allowance or export the complete table directly from the comparison program and say which explanations remain due. Quietly turning fifty rows into three changes the assignment.
+
+Time can be the limiting factor too. Suppose the combined output of all concurrent requests cannot exceed twenty tokens per second. Even with a 20,000-token allowance, we cannot produce 2,000 tokens in sixty seconds. Ten more minutes will not pay for another lookup when the spending allowance is gone. **Finite resources can make a goal unreachable even when all the facts are known.** A budget allocates resources. It cannot create them.
+
+That is why [the last lookup deserves a decision of its own](/en/articles/agent-decision-theory). An extra source might increase confidence in a figure. What if consulting it costs the only chance to reach the user before they leave? [Resource governance](/en/articles/agent-runtime-constraint-governance-v2) must show the decision maker what remains and prevent concurrent tasks from spending the same allowance twice.
+
+<div><a id="_3-how-much-complexity-have-we-created-trying-to-control-the-model"></a><a id="3-how-much-complexity-have-we-created-trying-to-control-the-model"></a></div>
+
+## 4. How much complexity have we created trying to control the model?
 
 Suppose the first version consists of one scheduled routine. At eight it fetches holdings, generates the report, saves it, and sends a notification. It works beautifully until someone asks for a quiet morning.
 
@@ -118,13 +153,17 @@ In [a 1972 paper on decomposing systems into modules](https://www.cs.lafayette.e
 
 Back to the report. If the subscription component resolves “today” to one specific edition, the retry worker can use that edition without learning the rules of time zones. If we change push providers, we may need new code to interpret delivery receipts. The code that works out which edition is due can stay put.
 
-That is what information hiding buys us here. We can keep a changeable decision in one place and expose the result that others actually need.
+That is what [information hiding](/en/articles/agent-software-design) buys us here. We can keep a changeable decision in one place and expose the result that others actually need.
 
 The two goals pull in apparently opposite directions. To prevent an unwanted notification, the sender **must be able to see** that this edition is muted. To keep a future change local, the sender **shouldn't need to know** how the system worked out what “today” meant.
 
-The eight principles that follow grew out of trade-offs like these. The first four follow a request to see where we can grant discretion and where we need constraints. The next four take a longer view. Add a channel, lose a dependency, or replace a framework. How much of the original promise survives? Cybernetics and modular design offer two ways to examine those questions. The authority to grant access, the acceptability of partial results, and the cost worth paying for rare cases still require product decisions and engineering judgment.
+The eight principles that follow grew out of trade-offs like these. The first four follow a request to see where we can grant discretion and where we need constraints. The next four take a longer view. Add a channel, lose a dependency, or replace a framework. How much of the original promise survives? [Information theory, decision theory, control theory and software design](/en/articles/agent-theory-overview) give us four questions. Which cases must we distinguish? Which action is worth taking? When can we still act? Who should own a rule? The authority to grant access, the acceptability of partial results, and the cost worth paying for rare cases still require product decisions and engineering judgment.
 
-## 4. Managing uncertainty starts with what the model has to work with
+<div><a id="_4-managing-uncertainty-starts-with-what-the-model-has-to-work-with"></a><a id="4-managing-uncertainty-starts-with-what-the-model-has-to-work-with"></a></div>
+
+## 5. Managing uncertainty starts with what the model has to work with
+
+In [a design review](/en/articles/agent-architecture-principles), scarce resources surface across the principles. Which exact words survive a shorter context? Could one more retry spend the last chance to deliver? We’ll follow one request and then look at the longer life of the system.
 
 ### 01　Let the model interpret intent and the system establish facts and enforce rules
 
@@ -140,7 +179,7 @@ This division of labor works in both directions. Keep a string of keywords from 
 
 ### 02　Give the model the choices it needs and remove the ones it doesn't
 
-Now we know the user wants the last row of the table. A tool that can rewrite an entire subscription could certainly do the job. But to skip one push, the model might have to resubmit the delivery time, portfolio scope, and whether the subscription continues tomorrow. A mistake in any one of those fields becomes an edit the user never requested.
+We now know the user wants the report produced as usual, with just this push suppressed. A tool that can rewrite an entire subscription could certainly do the job. But to skip one push, the model might have to resubmit the delivery time, portfolio scope, and whether the subscription continues tomorrow. A mistake in any one of those fields becomes an edit the user never requested.
 
 A narrower operation can take just the verified subscription, edition, and channel. All other fields stay untouched. If an existing interface can already change that one thing in isolation, use it.
 
@@ -162,7 +201,9 @@ Resolve the word to a particular edition when the request is accepted. For insta
 
 The same information is useful at different levels of detail for different tasks. A single mute flag may suffice to stop the send, yet tell you nothing about who changed the setting or when. [Before compressing context](/en/articles/agent-context-governance-principles), know which questions it will have to answer.
 
-### 04　Distinguish a proposal, approval, execution, and actual effect
+<div><a id="_04-distinguish-a-proposal-approval-execution-and-actual-effect"></a><a id="04-distinguish-a-proposal-approval-execution-and-actual-effect"></a></div>
+
+### 04　Proposal, Approval, Execution, Effect and Goal Attainment Are Distinct Facts
 
 Suppose the user approves the change on a confirmation card. The client sends the request. The connection drops.
 
@@ -172,9 +213,15 @@ Give the change a stable identifier so the agent can look up the outcome first. 
 
 Even a confirmed change warrants only “The mute is set for this edition.” At eight, the report and the suppressed notification each need evidence of their own. [Publishing an answer](/en/articles/019-agent-answer-publication) poses the same problem. There's a distance between the model writing its last word and the user getting the result.
 
-Some operations fit inside a single local transaction. Authorization may already exist. Keeping these facts straight doesn't require four confirmation screens or four database tables.
+Now introduce a deliberate bug. The system disables push notifications **permanently**. The write has a receipt, today’s report opens and the phone stays quiet. What goes wrong tomorrow morning?
 
-## 5. Managing complexity means keeping one new rule from spreading everywhere
+The change took effect. That very success broke the promise to resume tomorrow. At 7:50 we can check whether the recurring subscription is intact. Actual delivery of the next edition will need evidence from tomorrow. Keeping those claims separate lets us tell the user exactly what we have done today.
+
+Approval may already be in place. A single local transaction can confirm both execution and effect. Making these distinctions needn’t add more confirmation dialogs.
+
+<div><a id="_5-managing-complexity-means-keeping-one-new-rule-from-spreading-everywhere"></a><a id="5-managing-complexity-means-keeping-one-new-rule-from-spreading-everywhere"></a></div>
+
+## 6. Managing complexity means keeping one new rule from spreading everywhere
 
 ### 05　Put complexity where the knowledge to handle it lives
 
@@ -220,7 +267,11 @@ There is a cost. Every delivery needs to know the relevant edition and its excep
 
 When estimating the [long-term cost of a new mechanism](/en/articles/code-cheaper-systems-harder-to-evolve), a good opening question is whether we can design away tomorrow's restore operation altogether.
 
-## 6. Turn the clock back to 7:49
+Principle two concerns the actions available to the model now. Principle eight asks how much machinery the system must maintain to offer them. After a model upgrade, replay difficult requests with a prompt, skill or fixed sequence removed in turn. Keep the simplifications that hold up. We still need permission records and actual receipts to know who may mute an alert and which edition was skipped.
+
+<div><a id="_6-turn-the-clock-back-to-7-49"></a><a id="6-turn-the-clock-back-to-749"></a></div>
+
+## 7. Turn the clock back to 7:49
 
 Back to our unfinished question. To deliver on time, the system put a push job in its queue at 7:49. The user asked for silence at 7:50.
 
@@ -263,7 +314,9 @@ A channel that supports recall might allow a later cutoff. If we had handed the 
 
 Now we can put a time on “skip today.” **An architectural decision can turn on the instant between a user still being able to change their mind and a system losing the ability to take an action back.**
 
-## 7. How do we know we got it right?
+<div><a id="_7-how-do-we-know-we-got-it-right"></a><a id="7-how-do-we-know-we-got-it-right"></a></div>
+
+## 8. How do we know we got it right?
 
 ### Define success through the user's task
 
@@ -282,6 +335,8 @@ Use a clock you control. Prepare one muted daily report and an unrelated notific
 Run both orderings of the mute and the send claim. A late request must get a truthful answer about whether there's still time. Missing the cancellation window and accepting a cancellation only to send anyway are very different experiences.
 
 The test channel tells us whether the system tried to send. A product promising arrival at a real device needs end-to-end evidence of that outcome too. As the [end-to-end argument](https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf#page=5) reminds us, the level at which an acknowledgment suffices depends on what the user ultimately needs. This is often the missing step [between fixing bugs and accepting a finished task](/en/articles/032-ai-development-from-bug-loop-to-task-convergence).
+
+If the agreement also requires an answer within ten seconds, no change to another subscription and at most one paid lookup, check these alongside the mute. Compare speed and token savings among the options that pass.
 
 ### Use controlled comparisons to establish what helped
 
@@ -329,4 +384,4 @@ In [the next essay](/en/articles/what-engineers-add-to-capable-models) the same 
 
 ---
 
-[Agent architecture](/en/panorama) 01/13 · [Engineering value →](/en/articles/what-engineers-add-to-capable-models)
+[Agent architecture](/en/panorama) 02/24 · [← Engineering overview](/en/articles/agent-engineering-overview) · [Uncertainty →](/en/articles/agent-uncertainty)

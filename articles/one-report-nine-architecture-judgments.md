@@ -23,7 +23,7 @@ readingBrief:
 ---
 # 一份报告背后的九个架构判断
 
-> **历史全文，2026 年 12 月 31 日归档。** 当前体系请读[《Agent 架构设计的两大难题：不确定性与复杂性》](/articles/agent-architecture-uncertainty-and-complexity)。
+> **历史全文，2026 年 12 月 31 日归档。** 当前体系请读[《Agent 架构设计的三大难题：不确定性、资源有限性与复杂性》](/articles/agent-architecture-uncertainty-and-complexity)。
 
 ![两份资料经过研究与核对，汇成一份可追溯的报告](../visuals/one-report-nine-architecture-judgments/cover.png)
 

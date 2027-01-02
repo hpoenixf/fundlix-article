@@ -22,9 +22,10 @@ const product = computed(() => `https://fundlix.net/${english.value ? '' : 'zh-C
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
           <h3 id="architecture-series-heading">{{ t('Agent architecture series', 'Agent 架构设计系列', 'Agent 架構設計系列') }}</h3>
         </div>
-        <p>{{ t('Two challenges, eight principles and two ways to test designs. Read in order or use the review index.', '两大难题、八条原则、两种检验方法。按顺序学，也可以从评审场景反查。', '兩大難題、八條原則、兩種檢驗方法。按順序學，也可以從評審場景反查。') }}</p>
+        <p>{{ t('Explore three challenges, four perspectives and eight principles. Test the outcome and the change.', '从三大难题、四种理论视角读到八条原则，再检验用户结果和改动收益。', '從三大難題、四種理論視角讀到八條原則，再檢驗使用者結果和改動收益。') }}</p>
         <ul>
-          <li><a :href="article('/articles/agent-architecture-uncertainty-and-complexity')">{{ t('Start with the two challenges', '架构总论：不确定性与复杂性', '架構總論：不確定性與複雜性') }}</a></li>
+          <li><a :href="article('/articles/agent-engineering-overview')">{{ t('Agent engineering overview and map', 'Agent 工程总论与全景图', 'Agent 工程總論與全景圖') }}</a></li>
+          <li><a :href="article('/articles/agent-architecture-uncertainty-and-complexity')">{{ t('Three challenges in agent architecture', '不确定性、资源有限性与复杂性', '不確定性、資源有限性與複雜性') }}</a></li>
           <li><a :href="article('/articles/what-engineers-add-to-capable-models')">{{ t('The value of Agent engineering', '大模型已经这么聪明了，我们还要做什么？', '大模型已經這麼聰明了，我們還要做什麼？') }}</a></li>
         </ul>
         <a class="series-action" :href="article('/principles')">{{ t('Explore the eight principles and complete series', '进入八条原则与完整系列', '進入八條原則與完整系列') }} <span aria-hidden="true">→</span></a>

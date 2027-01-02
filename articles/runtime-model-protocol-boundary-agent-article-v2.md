@@ -176,4 +176,4 @@ ETF Agent 也经历过类似取舍：个人持仓应来自获准的数据读取�
 
 ---
 
-[Agent 架构全景](/panorama) 03/13 · [← 工程价值](/articles/what-engineers-add-to-capable-models) · [必要选择 →](/articles/agent-tool-choice-and-control)
+[Agent 架构全景](/panorama) 11/24 · [← 设计评审](/articles/agent-architecture-principles) · [工具与选择 →](/articles/agent-tool-choice-and-control)

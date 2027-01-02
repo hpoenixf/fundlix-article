@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 312" width="360" height="312" role="img" aria-labelledby="title desc"><title id="title">同一份报告，两个交付目标</title><desc id="desc">原任务获准写入个人空间，不能自动改发项目群。</desc><rect width="360" height="312" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">同一份报告，两个交付目标</text>
+<rect x="34" y="54" width="292" height="37" rx="8" fill="#dfeafb"/>
+<text x="180.0" y="78" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">原委托 · 读取 A，存到我的空间</text>
+<path d="M180 91 L180 116" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="34" y="116" width="292" height="37" rx="8" fill="#dfeafb"/>
+<text x="180.0" y="140" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">重连 · 找回原任务和保存记录</text>
+<path d="M180 153 L180 172" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M93 172 L267 172" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M93 172 L93 187" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="13" y="187" width="160" height="108" rx="8" fill="#d4f2e7"/>
+<text x="93" y="214" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">个人空间</text>
+<text x="93" y="244" font-size="15" font-weight="500" text-anchor="middle" fill="#153650">已保存</text>
+<text x="93" y="274" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">读回原件</text>
+<path d="M267 172 L267 187" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="187" y="187" width="160" height="108" rx="8" fill="#ffe5d3"/>
+<text x="267" y="214" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">项目群</text>
+<text x="267" y="244" font-size="15" font-weight="500" text-anchor="middle" fill="#153650">未授权外发</text>
+<text x="267" y="274" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">不发送</text>
+</g></svg>

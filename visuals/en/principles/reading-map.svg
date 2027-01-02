@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 606" width="840" height="606" role="img" aria-labelledby="title desc">
-<title id="title">Three questions to revisit as models improve</title><desc id="desc">Control theory and information hiding organize four principles each. Both groups face the same outcome and comparison tests.</desc>
-<g font-family="Arial, Noto Sans CJK SC, sans-serif">
-<rect x="0" y="0" width="840" height="606" rx="20" fill="#f3f6f9" stroke="none" stroke-width="2"/>
-<rect x="0" y="28" width="8" height="34" rx="3" fill="#006955" stroke="none" stroke-width="2"/>
-<text x="35" y="54" fill="#102d46" font-size="33" font-weight="700" text-anchor="start">Three questions to revisit as models improve</text>
-<text x="36" y="96" fill="#465f74" font-size="24" font-weight="400" text-anchor="start">Start with the user’s outcome. Decide what to add, protect and retire.</text>
-<rect x="31" y="136" width="378" height="70" rx="10" fill="#deebfc" stroke="none" stroke-width="2"/>
-<text x="220.0" y="179.5" fill="#145995" font-size="25" font-weight="700" text-anchor="middle">Uncertainty  ·  Control theory</text>
-<rect x="430" y="136" width="378" height="70" rx="10" fill="#d7efe6" stroke="none" stroke-width="2"/>
-<text x="619.0" y="179.5" fill="#006955" font-size="22" font-weight="700" text-anchor="middle">Complexity  ·  Information hiding</text>
-<path d="M220 217L220 244" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M212 232L220 244L228 232" stroke="#145995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="33" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
-<text x="220" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">Intent and choice</text>
-<text x="220" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">Context and effects</text>
-<path d="M220 374L220 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M220 400L420 400" stroke="#145995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M619 217L619 244" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M611 232L619 244L627 232" stroke="#006955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="432" y="254" width="374" height="119" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
-<text x="619" y="301" fill="#102d46" font-size="25" font-weight="600" text-anchor="middle">Ownership and failure</text>
-<text x="619" y="342" fill="#102d46" font-size="24" font-weight="500" text-anchor="middle">Evolution and sufficiency</text>
-<path d="M619 374L619 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M619 400L420 400" stroke="#006955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M420 400L420 431" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M412 419L420 431L428 419" stroke="#465f74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="31" y="442" width="777" height="132" rx="14" fill="#102d46" stroke="none" stroke-width="2"/>
-<text x="420" y="492" fill="#ffffff" font-size="24" font-weight="600" text-anchor="middle">Acceptance  ·  Did the user get the intended outcome?</text>
-<text x="420" y="536" fill="#9af0dc" font-size="24" font-weight="600" text-anchor="middle">Comparison  ·  Which change made a difference?</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="640" viewBox="0 0 790 640" role="img" aria-labelledby="title"><title id="title">Eight principles for a single request</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="790" height="640" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">Eight principles for a single request</text>
+<rect x="28" y="74" width="734" height="74" rx="10" fill="#132f45" stroke="none"/>
+<text x="395" y="120" font-size="24" font-weight="700" fill="white" text-anchor="middle">Skip one alert. Keep the report. Resume tomorrow.</text>
+<rect x="28" y="164" width="238" height="95" rx="10" fill="#e7f2ff" stroke="none"/>
+<text x="147" y="202" font-size="23" font-weight="720" fill="#155ba3" text-anchor="middle">Uncertainty</text>
+<text x="147" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">Which edition?</text>
+<rect x="276" y="164" width="238" height="95" rx="10" fill="#fff0df" stroke="none"/>
+<text x="395" y="202" font-size="23" font-weight="720" fill="#9a4616" text-anchor="middle">Finite resources</text>
+<text x="395" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">Still in time?</text>
+<rect x="524" y="164" width="238" height="95" rx="10" fill="#e0f4ef" stroke="none"/>
+<text x="643" y="202" font-size="23" font-weight="720" fill="#02685f" text-anchor="middle">Complexity</text>
+<text x="643" y="236" font-size="21" font-weight="500" fill="#132f45" text-anchor="middle">Whose rule?</text>
+<rect x="28" y="281" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="312" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">01   Verify the edition</text>
+<rect x="28" y="335" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="366" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">02   Allow a single skip</text>
+<rect x="28" y="389" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="420" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">03   Preserve the original date</text>
+<rect x="28" y="443" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="42" y="474" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">04   Verify effect and goal</text>
+<rect x="402" y="281" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="312" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">05   Locate the rule in one place</text>
+<rect x="402" y="335" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="366" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">06   A paused push needn’t stop work</text>
+<rect x="402" y="389" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="420" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">07   Keep promises across changes</text>
+<rect x="402" y="443" width="360" height="47" rx="9" fill="white" stroke="#d5dee2"/>
+<text x="416" y="474" font-size="18" font-weight="620" fill="#132f45" text-anchor="start">08   Record just the exception</text>
+<rect x="28" y="516" width="360" height="98" rx="10" fill="#132f45" stroke="none"/>
+<text x="45" y="554" font-size="22" font-weight="700" fill="#a0e6d5" text-anchor="start">A   Test tomorrow too</text>
+<text x="45" y="590" font-size="18" font-weight="500" fill="white" text-anchor="start">Open the report. Check the next alert.</text>
+<rect x="402" y="516" width="360" height="98" rx="10" fill="#132f45" stroke="none"/>
+<text x="419" y="554" font-size="22" font-weight="700" fill="#a0e6d5" text-anchor="start">B   Compare matched tasks</text>
+<text x="419" y="590" font-size="18" font-weight="500" fill="white" text-anchor="start">Fewer false alerts, more misses?</text>
 </g></svg>

@@ -39,6 +39,8 @@ readingBrief:
 | 计算和文件能否交接？ | 脚本真实执行、产物保存、下载与重开一致 | 模型声称“已生成报告” |
 | 用户任务是否完成？ | 原问题所需内容、交付和独立质量要求均满足 | 某个接口绿灯或 Run 正常结束 |
 
+再给这张卡加两项约定。假设用户要求“九点前给我，只给我，付费查询最多两次”。九点零一分拿到满分报告、八点五十把报告发到了项目群、第三次付费查询才找到关键数据，这三份答卷各自缺什么，一眼就能看出来。**目标、授权范围、允许的副作用和约定的资源上限要一起验。** 如果用户说的是“尽量省点钱”，费用就用来比较已经达标的方案。
+
 先挑一行，问这次改动准备让用户多得到什么，或者让哪一段交接重新可用。要结案，再拿出原题。假如原题还要求解释回撤原因，只交一张计算正确的回撤表，依然缺了一段回答。
 
 ### 故意把结果弄错一次
@@ -192,4 +194,4 @@ readingBrief:
 
 ---
 
-[Agent 架构全景](/panorama) 12/13 · [← 最小充分机制](/articles/code-cheaper-systems-harder-to-evolve) · [对照测评 →](/articles/local-improvement-is-not-system-progress)
+[Agent 架构全景](/panorama) 23/24 · [← 检验与演进](/articles/agent-evaluation-and-evolution) · [对照测评 →](/articles/local-improvement-is-not-system-progress)

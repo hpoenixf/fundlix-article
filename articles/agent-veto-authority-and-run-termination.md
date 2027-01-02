@@ -179,4 +179,4 @@ Ousterhout 关于[模块化与信息隐藏](https://web.stanford.edu/~ouster/cgi
 
 ---
 
-[Agent 架构全景](/panorama) 09/13 · [← 责任归属](/articles/agent-model-runtime-mcp-skill-boundaries) · [独立演进 →](/articles/agent-independent-evolution-panorama)
+[Agent 架构全景](/panorama) 17/24 · [← 职责归属](/articles/agent-model-runtime-mcp-skill-boundaries) · [独立演进 →](/articles/agent-independent-evolution-panorama)

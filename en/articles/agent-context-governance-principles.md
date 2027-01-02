@@ -121,6 +121,10 @@ Ask for overlap by weight and the note falls short. We need to agree on a measur
 
 This is where observation matters in [tool choice and control](/en/articles/agent-tool-choice-and-control). If the system expects the model to choose between answering and investigating further, it needs to show the scope of the comparison.
 
+I’d keep a small test for the summarizer. Change only the headings and run it twice. Before reading either answer, compare what reached the model. If the inputs are identical and there’s no other way to recover the scope, compression lost the distinction. If the only difference is a footnote at the end, try moving it above the names. If the assistant quotes “top two only” correctly yet insists W is impossible, ask it to construct a third position consistent with those headings. That gives us a reasoning step to inspect.
+
+Then test retrieval separately. Give each note a reference to its own table. Can this turn retrieve the right heading under current permissions before the answer is due? That tells us what the entire path can recover beyond what the summary retained. The [data processing inequality](/en/articles/agent-information-theory) explains why we need both tests.
+
 ### Can a stale summary crowd out current evidence?
 
 Replace today’s full holdings with screenshots of the top ten. Put last month’s “only one shared holding” back in the summary. One overlap happens to be visible today too. “Still one” sounds convincing.
@@ -298,4 +302,4 @@ Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf
 
 ---
 
-[Agent architecture](/en/panorama) 06/13 · [← Control theory II](/en/articles/agent-memory-and-control-order) · [Effects →](/en/articles/019-agent-answer-publication)
+[Agent architecture](/en/panorama) 14/24 · [← Memory and order](/en/articles/agent-memory-and-control-order) · [Effects and goals →](/en/articles/019-agent-answer-publication)

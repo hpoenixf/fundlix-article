@@ -287,7 +287,7 @@ Native 工具循环、工具契约与 Host 能力查询的职责已经经历实�
 
 开头那条 `complete` 不用删。请组合工具说明它保证了哪一组数据的完整，请调用链保住这句说明，再让模型根据研究方法判断这些数据能回答用户的哪一问。
 
-[架构总论](/articles/agent-architecture-uncertainty-and-complexity)把不确定性和复杂度放在一起讨论。这里刚好能看到两者的区别。模型不知道重叠率，需要补证据。团队不知道哪一层定义了“完整”，需要厘清[职责归属](/principles#ownership)。前一个问题多查一份材料可能就解决了，后一个问题查再多也没用。
+拿[三大难题](/articles/agent-architecture-uncertainty-and-complexity)回看这张表。模型不知道两只基金的重叠率，得补证据。口径已定，持仓也获准查，可数据分两页，每次只能取一页，手里只剩一次调用，得重新分配资源。团队不知道哪一层定义了“完整”，就该厘清[职责归属](/principles#ownership)。给第三种问题多批十次查询，有什么用？
 
 如果正在考虑增加或删除一层，可以接着做一次[职责和拒绝范围的评审](/principles#method-2)。下一次规则变化时，谁能发现，谁能纠正，谁只需要读到纠正后的结果？
 
@@ -302,4 +302,4 @@ Native 工具循环、工具契约与 Host 能力查询的职责已经经历实�
 
 ---
 
-[Agent 架构全景](/panorama) 08/13 · [← 执行与生效](/articles/019-agent-answer-publication) · [局部故障 →](/articles/agent-veto-authority-and-run-termination)
+[Agent 架构全景](/panorama) 16/24 · [← 生效与目标](/articles/019-agent-answer-publication) · [局部故障 →](/articles/agent-veto-authority-and-run-termination)

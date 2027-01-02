@@ -230,7 +230,7 @@ Clear answers give us grounds to use its results within the relevant scope and a
 
 ## Further reading
 
-- [Uncertainty and complexity](/en/articles/agent-architecture-uncertainty-and-complexity) follows a queued push to the last point where a promise can be kept.
+- [Uncertainty, finite resources and complexity](/en/articles/agent-architecture-uncertainty-and-complexity) follows a queued push to the last point where a promise can be kept.
 - [The Evidence Chain Behind a Trustworthy Financial Agent (Chinese original)](/articles/financial-agent-trustworthy-evidence-chain): sources, numbers, versions, and how results are consumed.
 - [The Costliest Part of AI Coding Is Deciding What Is Worth Verifying](/en/articles/ai-coding-judgment-and-verification): key assumptions and the allocation of verification effort.
 - [The Agent Evaluation Panorama](/en/articles/honest-agent-evaluation): separate checks for execution, quality, and actual delivery.

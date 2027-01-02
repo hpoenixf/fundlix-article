@@ -23,7 +23,7 @@ readingBrief:
 ---
 # Nine Architecture Judgments Behind One Report
 
-> **Historical edition, archived 2026-12-31.** For the current framework, read [The Two Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity).
+> **Historical edition, archived 2026-12-31.** For the current framework, read [Three Challenges of Agent Architecture](/en/articles/agent-architecture-uncertainty-and-complexity).
 
 ![Two sources converge into a report whose origins can still be traced](../../visuals/one-report-nine-architecture-judgments/cover.png)
 

@@ -69,7 +69,7 @@ When we drew [the six stages from prompt to answer](/en/articles/017-prompt-to-a
 
 **Request and trigger** records the action. **Identity, session and context** establishes who is acting, which conversation continues and what sources are available. **Agent reasoning and execution** turns unfinished work into a proposed next action. **Tools and domain capabilities** run queries and calculations. **Publication and delivery** decides what can go out and how far it got. The **user interface** makes those distinctions visible.
 
-The interface also starts the interaction. The model may go back and forth with tools repeatedly. An authorized reader can jump straight to a saved artifact. Treating the rows as a mandatory sequence would add inference to a simple file read.
+The interface spans the entire task. People enter requests, follow live progress, approve the next step, interrupt work, take over and retrieve files there. The model may go back and forth with tools repeatedly. An authorized reader can jump straight to a saved artifact. Treating the rows as a mandatory sequence would add inference to a simple file read.
 
 Later we wrote about [how a product grew from four responsibilities to six](/en/articles/agent-from-four-to-six-layers). Why should changing the report schedule involve model retries? Why should switching data suppliers require renaming fields all over the UI? To see what can change independently, look at the same code from another direction.
 
@@ -82,6 +82,8 @@ Read across a row to find participants in a handoff. Read down a column to see t
 [Explore six scenarios in the interactive matrix](https://fundlix.net/article/visuals/en/agent-six-by-six-engineering-panorama/index.html)
 
 If you learned agents through topics like models, memory and retrieval, tools, multi-agent workflows, interfaces, governance and evaluation, try mapping “memory.” Recording a preference, compressing prior research into a summary and preserving an original filing all involve remembering. They have different writers, lifetimes and conditions of use. We can remove a preference in isolation and check whether it affected a factual judgment.
+
+Bring one question from the [four perspectives](/en/articles/agent-theory-overview) to this matrix. Which two cases must remain distinguishable here? If yesterday’s original and today’s update share a single “current value,” ten more components cannot recover the original from that value alone. Trace the handoffs back to the first one that lost the version.
 
 Blank cells can help too. Suppose someone proposes a model upgrade to speed up old reports. Trace the retrieval path. Where does the model participate? First measure file access, authorization, layout and network time. If you actually find inference on that path, that’s a finding worth investigating.
 
@@ -371,3 +373,7 @@ The architectural views come from the two essays linked above. R17, R18, the UI,
 [Suite · Engineering examples](https://github.com/hpoenixf/fundlix-suite/blob/d47223cfdf0493be6b1b48a4c065bedb8a4015a1/packaging/npm/README.md)　[DevOps · Offline release protocol](https://github.com/hpoenixf/fundlix-devops/blob/b3f1664cb555f8b1919644b6cabd010b75d74f61/protocol/PROTOCOL.md)
 
 [Pass · Revisions and sync](https://github.com/hpoenixf/fundlix-pass/blob/b16a3d6525518576024c9469ed80ffb46e23237d/docs/records-and-sync.md)　[Experimental interface limits](https://github.com/hpoenixf/fundlix-pass/blob/b16a3d6525518576024c9469ed80ffb46e23237d/docs/mcp-stdio.md)
+
+---
+
+[Agent architecture](/en/panorama) 20/24 · [← Sufficiency](/en/articles/code-cheaper-systems-harder-to-evolve) · [Cross-cutting capabilities →](/en/articles/agent-capability-overview)

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 307" width="360" height="307" role="img" aria-labelledby="title desc"><title id="title">撤掉小林的分享，谁会受影响？</title><desc id="desc">匿名链接无法区分两人，按身份授权可单独撤销。</desc><rect width="360" height="307" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">撤掉小林的分享，谁会受影响？</text>
+<path d="M180 89 L180 101" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M92 101 L268 101" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M92 101 L92 113" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M268 101 L268 113" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="45" y="52" width="270" height="37" rx="8" fill="#dfeafb"/>
+<text x="180.0" y="76" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">停用共用匿名链接</text>
+<rect x="12" y="113" width="160" height="37" rx="8" fill="#ffe5d3"/>
+<text x="92.0" y="137" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">小林被挡住</text>
+<rect x="188" y="113" width="160" height="37" rx="8" fill="#ffe5d3"/>
+<text x="268.0" y="137" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">小周也被挡住</text>
+<path d="M180 221 L180 233" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M92 233 L268 233" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M92 233 L92 245" stroke="#657e96" stroke-width="2" fill="none"/>
+<path d="M268 233 L268 245" stroke="#657e96" stroke-width="2" fill="none"/>
+<rect x="45" y="184" width="270" height="37" rx="8" fill="#dfeafb"/>
+<text x="180.0" y="208" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">核对身份，只撤小林的授权</text>
+<rect x="12" y="245" width="160" height="37" rx="8" fill="#ffe5d3"/>
+<text x="92.0" y="269" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">小林被挡住</text>
+<rect x="188" y="245" width="160" height="37" rx="8" fill="#d4f2e7"/>
+<text x="268.0" y="269" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">小周照常阅读</text>
+</g></svg>

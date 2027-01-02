@@ -21,6 +21,20 @@ Viewed separately, each looks like a missing check or a limit that needs increas
 
 The cases below come from **September 25–26, 2026 development investigations**. They are neither production incident statistics nor repeated measurements of one fixed version.
 
+## What runs out even if we remove the budget?
+
+Imagine a model that picks the right source on its first try and a program simple enough to fit on one screen. The meeting still starts in forty seconds. A disclosure can still exceed the model’s input window. The provider may still accept only one more call. Even with a predictable answer and very little code, the work may be impossible in the time and capacity available.
+
+That is why **finite resources** belong alongside uncertainty and complexity as a third fundamental problem. A budget is one way to allocate scarce capacity. Removing the counter cannot extend a deadline, fit another page into a full context window or persuade a provider to take a call. A local limit can also be stricter than the underlying capacity. In that case changing the limit may help, once we know what else depends on it.
+
+The units matter. A short excerpt can save input tokens and omit a decisive footnote. A second call can retrieve that footnote and use up the remaining time. To judge a policy, follow one request all the way to the result a reader can open.
+
+Consider a separate illustration. Suppose the evidence allowance is 800 input tokens after accounting for the rest of the request. A 600-token preamble and 200-token fee table fill it. The next 200 tokens name the applicable share class. If the reader can locate the table and its note together, the two fit in 400 tokens. The saving depends on having a reliable way to find that note. Any extra lookup still costs time and calls.
+
+![An 800-token prefix omits the share class. Retrieving the fee table and linked note takes 400 tokens in this example.](../../visuals/en/agent-runtime-constraint-governance-v2/footnote.svg)
+
+*Illustrative token counts. Check that the footnote belongs to this row before crediting the shorter input.* [Enlarge](../../visuals/en/agent-runtime-constraint-governance-v2/footnote.svg)
+
 ## 1. One Research Question, Several Different Failure Classes
 
 The model chooses the next evidence to inspect and how to present a conclusion. Host Runtime executes tools, records results, validates Publication candidates, and settles the Run.
@@ -228,6 +242,22 @@ Otherwise SDK, Gateway, and Runtime could each retry a failure and report "only 
 Input fitting follows related principles. Shorten the *model view*, preserving the original user request and tool-call/result pairing, without deleting persisted facts. If the projection still exceeds capacity, reject **before dispatch**.
 
 Byte-based input preflight is not the same as Provider token metering; fewer bytes do not establish an actual cost reduction.
+
+### Three calls left and only forty seconds
+
+Try a hypothetical calculation, separate from the diagnostics above. A user asks for a comparison of fees in two disclosures before a meeting. The report must be available by the agreed deadline. After a restart both fee tables are on hand, three model calls remain and the meeting starts in forty seconds. Assume one optional round of exploration takes twenty seconds, submission takes fifteen and a single repair takes another fifteen. Each step uses one call. For this example those times include tools and saving.
+
+![Exploration, submission and repair take fifty seconds. Submitting now and repairing once takes thirty, inside the forty-second window.](../../visuals/en/agent-runtime-constraint-governance-v2/deadline.svg)
+
+*The vertical line marks the deadline. Both paths fit the request budget. Only one leaves time for a repair.* [Enlarge](../../visuals/en/agent-runtime-constraint-governance-v2/deadline.svg)
+
+If both tables already establish the requested fee comparison, the extra search for industry commentary can wait. A first submission after exploration might still succeed at second 35. The risk is losing the chance to repair it. Submitting now leaves ten seconds after one repair. These are assumed durations. A slow provider could consume that margin.
+
+Change just one input. The second table omits the applicable share class. Now a lookup could determine whether the comparison is valid at all. Spending twenty seconds to check it may be worth giving up the repair margin. If the class remains unclear, deliver the verified terms separately with the gap identified, provided the user accepts a partial answer. Never count that as a completed comparison.
+
+This is why [resource management cuts across layers](/en/articles/agent-capability-overview). The interface captures the deadline. Orchestration restores the original deadline and usage, including time spent offline. The runtime limits new calls, the evidence reader reports what it lacks, and the model judges which missing fact could change the conclusion. The delivery service establishes when the saved report became accessible. Submitting at second 35 means little if the reader can open it only at second 45.
+
+For a recovery test, disconnect for fifteen of the forty remaining seconds. On return there are still three calls but only twenty-five seconds. The thirty-second repair path no longer fits. Check that the system does not promise it, and verify the time the reader can actually open the result.
 
 ## 7. Did the Fixes Guarantee Successful Answers?
 

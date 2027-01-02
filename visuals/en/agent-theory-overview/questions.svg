@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="640" viewBox="0 0 650 640" role="img" aria-labelledby="title"><title id="title">Three questions for this booking and one for future versions</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="650" height="640" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">Three questions for this booking</text>
+<rect x="24" y="70" width="602" height="108" rx="12" fill="#e7f2ff" stroke="none"/>
+<text x="47" y="109" font-size="25" font-weight="750" fill="#155ba3" text-anchor="start">Information theory</text>
+<text x="47" y="151" font-size="25" font-weight="500" fill="#132f45" text-anchor="start">Does availability tell us the holding limit?</text>
+<rect x="24" y="194" width="602" height="108" rx="12" fill="#fff0df" stroke="none"/>
+<text x="47" y="233" font-size="25" font-weight="750" fill="#9a4616" text-anchor="start">Decision theory</text>
+<text x="47" y="275" font-size="25" font-weight="500" fill="#132f45" text-anchor="start">Check queue length or confirmed status?</text>
+<rect x="24" y="318" width="602" height="108" rx="12" fill="#e0f4ef" stroke="none"/>
+<text x="47" y="357" font-size="25" font-weight="750" fill="#02685f" text-anchor="start">Control theory</text>
+<text x="47" y="399" font-size="25" font-weight="500" fill="#132f45" text-anchor="start">Will confirmation arrive in time to act?</text>
+<text x="32" y="483" font-size="26" font-weight="740" fill="#132f45">One question for every upgrade</text>
+<rect x="24" y="506" width="602" height="108" rx="12" fill="#f0ebfc" stroke="none"/>
+<text x="47" y="545" font-size="25" font-weight="750" fill="#66459a" text-anchor="start">Software design</text>
+<text x="47" y="587" font-size="25" font-weight="500" fill="#132f45" text-anchor="start">Will a new provider still protect Friday?</text>
+</g></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">Same batch, one minute later</title><desc id="desc">Three per minute. All twelve travel together and must reach the desk by nine.</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="420" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">Same batch, one minute later</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">Three per minute. All twelve travel together and must reach the desk by nine.</text>
+<text x="182" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:54</text>
+<path d="M182 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="287" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:55</text>
+<path d="M287 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="392" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:56</text>
+<path d="M392 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="497" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:57</text>
+<path d="M497 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="602" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:58</text>
+<path d="M602 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="707" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">08:59</text>
+<path d="M707 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="812" y="148" fill="#a33e24" font-size="20" font-weight="700" text-anchor="middle">09:00</text>
+<path d="M812 163V357" fill="none" stroke="#a33e24" stroke-width="3" stroke-linejoin="round"/>
+<text x="917" y="148" fill="#122f45" font-size="20" font-weight="700" text-anchor="middle">09:01</text>
+<path d="M917 163V357" fill="none" stroke="#cdd8e2" stroke-width="3" stroke-linejoin="round"/>
+<text x="88" y="223" fill="#096b60" font-size="24" font-weight="700" text-anchor="middle">On time</text>
+<rect x="182" y="183" width="420" height="64" rx="12" fill="#dfedfc"/>
+<rect x="602" y="183" width="210" height="64" rx="12" fill="#d8f1e8"/>
+<text x="392" y="223" fill="#24588f" font-size="23" font-weight="700" text-anchor="middle">Print · 4 min</text>
+<text x="707" y="223" fill="#096b60" font-size="22" font-weight="700" text-anchor="middle">Walk · 2 min</text>
+<text x="88" y="318" fill="#a33e24" font-size="24" font-weight="700" text-anchor="middle">Late</text>
+<rect x="287" y="278" width="420" height="64" rx="12" fill="#dfedfc"/>
+<rect x="707" y="278" width="210" height="64" rx="12" fill="#fee7d9"/>
+<text x="497" y="318" fill="#24588f" font-size="23" font-weight="700" text-anchor="middle">Print · 4 min</text>
+<text x="812" y="318" fill="#a33e24" font-size="22" font-weight="700" text-anchor="middle">Walk · 2 min</text>
+<text x="812" y="389" fill="#a33e24" font-size="21" font-weight="700" text-anchor="middle">Doors open</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="525" viewBox="0 0 1000 525" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">同一条通知，可以查到哪些事实？</title><desc id="desc">按原通知和正文版本核对。每一行都可能单独出问题。</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="525" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">同一条通知，可以查到哪些事实？</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">按原通知和正文版本核对。每一行都可能单独出问题。</text>
+<rect x="32" y="124" width="936" height="78" rx="12" fill="#dfedfc"/>
+<text x="128" y="172" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">发出</text>
+<text x="410" y="171" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">发送方记录了原通知</text>
+<text x="787" y="171" fill="#a33e24" font-size="20" font-weight="500" text-anchor="middle">终端可能离线</text>
+<rect x="32" y="220" width="936" height="78" rx="12" fill="#e7edf0"/>
+<text x="128" y="268" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">接收</text>
+<text x="410" y="267" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">终端确认收到该通知</text>
+<text x="787" y="267" fill="#a33e24" font-size="20" font-weight="500" text-anchor="middle">应用可能在后台</text>
+<rect x="32" y="316" width="936" height="78" rx="12" fill="#dfedfc"/>
+<text x="128" y="364" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">可见</text>
+<text x="410" y="363" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">页面显示对应入口</text>
+<text x="787" y="363" fill="#a33e24" font-size="20" font-weight="500" text-anchor="middle">链接可能指向旧版</text>
+<rect x="32" y="412" width="936" height="78" rx="12" fill="#d8f1e8"/>
+<text x="128" y="460" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">目标达成</text>
+<text x="410" y="459" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">按时打开约定的修订稿</text>
+<text x="787" y="459" fill="#a33e24" font-size="20" font-weight="500" text-anchor="middle">仍不证明用户认可结论</text>
+</svg>

@@ -119,6 +119,10 @@ readingBrief:
 
 如果它刚好猜中下降 10%，我也不会把这条样本记为通过。把第二种拆法偷偷换进去，它凭什么知道要改口？
 
+拿这道题做排查，我会先请同事把两份材料里不同的地方圈出来。只拿到 300 和 360，没地方可圈，缺的是信息。上半年金额也在，表头却隔了好几页才出现，就试着把原有的表头挪到数字旁边，看是不是表达让人读岔了。要是能准确复述四个数和各自的期间，下一行却拿两个增速相减，才有了具体的推理错误可查。
+
+这里有个容易算错的功劳。把文档里那句定义第一次交给模型，等于补了信息。它本来就能在这次输入里读到定义，改成就近标注，才方便单看表达的作用。[用八份季报做一次实验](/articles/agent-information-theory)，还能看出同一份资料在什么时候值得再查。
+
 ### 三次改动，解决了三个不同的问题
 
 **第一次，把口径写在数字旁边。** 原来不知道 20% 指什么，现在知道了。我们已经能避免把一个正确的数字安到错误的标题下。
@@ -183,7 +187,7 @@ readingBrief:
 
 ## 四、为什么一边要给模型更多，一边又要藏起来？
 
-[架构总论](/articles/agent-architecture-uncertainty-and-complexity)里有两条线索。拿这份财报来看，它们恰好管着同一张表的两面。
+从[架构总论](/articles/agent-architecture-uncertainty-and-complexity)里挑两个视角。控制论和软件设计看的是同一张财报，各有一个问题。
 
 从控制论看，我们希望用户拿到的是所问期间的可靠答案。工具返回的 20% 是一次观察。如果它只能看见这个数，两种不同的经营情况就混在了一起。给助手多一个动作，让它查单季利润，或者取回两期累计金额，两种情况才有机会分开。
 
@@ -288,4 +292,4 @@ readingBrief:
 
 ---
 
-[Agent 架构全景](/panorama) 02/13 · [← 架构总论](/articles/agent-architecture-uncertainty-and-complexity) · [语义与事实 →](/articles/runtime-model-protocol-boundary-agent-article-v2)
+[Agent 架构全景](/panorama) 04/24 · [← 不确定性](/articles/agent-uncertainty) · [四种视角 →](/articles/agent-theory-overview)

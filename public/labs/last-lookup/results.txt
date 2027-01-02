@@ -1,0 +1,5 @@
+{"print":3,"call":1,"now":3,"perfect":0.6,"withCall":2.08,"saving":0.92,"choice":"call"}
+{"print":12,"call":1,"now":6,"perfect":2.4,"withCall":4.12,"saving":1.88,"choice":"call"}
+{"print":3,"call":2,"now":3,"perfect":0.6,"withCall":3.08,"saving":-0.08,"choice":"print"}
+{"print":12,"call":2,"now":6,"perfect":2.4,"withCall":5.12,"saving":0.88,"choice":"call"}
+dependent {"print":3,"call":1,"now":3,"perfect":0.6,"withCall":1.6,"saving":1.4,"choice":"call"}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="430" viewBox="0 0 740 430" role="img" aria-labelledby="title"><title id="title">电话接通后，时间还够打印吗？</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="740" height="430" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">电话接通后，时间还够打印吗？</text>
+<text x="36" y="111" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:56</text>
+<text x="180" y="111" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:57</text>
+<text x="324" y="111" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:58</text>
+<text x="468" y="111" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:59</text>
+<text x="612" y="111" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">8:00</text>
+<rect x="36" y="128" width="144" height="50" rx="6" fill="#155ba3" stroke="none"/>
+<rect x="180" y="128" width="432" height="50" rx="6" fill="#02685f" stroke="none"/>
+<text x="108" y="161" font-size="20" font-weight="650" fill="white" text-anchor="middle">电话 1 分钟</text>
+<text x="324" y="161" font-size="21" font-weight="650" fill="white" text-anchor="middle">打印 3 分钟</text>
+<path d="M612 115v76" fill="none" stroke="#132f45" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><text x="36" y="209" font-size="20" font-weight="500" fill="#405972" text-anchor="start">还有四分钟，电话后可以打完。</text>
+<text x="180" y="249" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:57</text>
+<text x="324" y="249" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:58</text>
+<text x="468" y="249" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">7:59</text>
+<text x="612" y="249" font-size="18" font-weight="600" fill="#405972" text-anchor="middle">8:00</text>
+<rect x="180" y="266" width="144" height="50" rx="6" fill="#155ba3" stroke="none"/>
+<rect x="324" y="266" width="432" height="50" rx="6" fill="#9a4616" stroke="none"/>
+<text x="252" y="299" font-size="20" font-weight="650" fill="white" text-anchor="middle">电话 1 分钟</text>
+<text x="468" y="299" font-size="21" font-weight="650" fill="white" text-anchor="middle">打印 3 分钟</text>
+<path d="M612 253v76" fill="none" stroke="#132f45" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><rect x="611" y="266" width="110" height="50" rx="6" fill="#fcd6ba" stroke="none"/>
+<text x="664" y="298" font-size="20" font-weight="750" fill="#9a4616" text-anchor="middle">超时</text>
+<text x="36" y="347" font-size="20" font-weight="500" fill="#405972" text-anchor="start">只剩三分钟，先打电话会晚一分钟。</text>
+<text x="36" y="397" font-size="20" font-weight="640" fill="#132f45" text-anchor="start">前提是不能边打电话边打印，八点必须走。</text>
+</g></svg>

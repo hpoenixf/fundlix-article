@@ -321,8 +321,16 @@ console.log('Article provenance verified:', authoredSchemas, 'explicit authors,'
 
 // Panorama tag pages and article badges must be real, crawlable built pages.
 const panoramaIds = [
+  'agent-engineering-overview',
   'agent-architecture-uncertainty-and-complexity',
+  'agent-uncertainty',
   'what-engineers-add-to-capable-models',
+  'agent-theory-overview',
+  'agent-information-theory',
+  'agent-decision-theory',
+  'agent-control-theory',
+  'agent-software-design',
+  'agent-architecture-principles',
   'runtime-model-protocol-boundary-agent-article-v2',
   'agent-tool-choice-and-control',
   'agent-memory-and-control-order',
@@ -332,8 +340,16 @@ const panoramaIds = [
   'agent-veto-authority-and-run-termination',
   'agent-independent-evolution-panorama',
   'code-cheaper-systems-harder-to-evolve',
+  'agent-six-by-six-engineering-panorama',
+  'agent-capability-overview',
+  'agent-evaluation-and-evolution',
   '032-ai-development-from-bug-loop-to-task-convergence',
   'local-improvement-is-not-system-progress',
+  'agent-tool-lifecycle-and-model-input',
+  '011-model-understands-code-authorizes',
+  'agent-runtime-constraint-governance-v2',
+  'agent-checkpoint-ownership-and-recovery',
+  'agent-asynchronous-research-time-bound-delivery',
   '017-prompt-to-answer-six-layer-panorama-v3',
   'financial-agent-system-panorama',
   'agent-knowledge-retrieval-end-to-end'

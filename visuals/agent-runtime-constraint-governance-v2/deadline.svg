@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" width="360" height="310" role="img" aria-labelledby="title desc"><title id="title">还剩三次请求，够用吗？</title><desc id="desc">剩余四十秒，继续探索后只够提交一次。</desc><rect width="360" height="310" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">还剩三次请求，够用吗？</text>
+<text x="28" y="75" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">0 s</text>
+<text x="128" y="75" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">20 s</text>
+<text x="228" y="75" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">40 s</text>
+<text x="328" y="75" font-size="14" font-weight="500" text-anchor="middle" fill="#153650">60 s</text>
+<text x="180" y="105" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">继续探索，修正将超时</text>
+<rect x="28" y="118" width="98" height="40" rx="3" fill="#dfeafb"/>
+<text x="78.0" y="143" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">探索</text>
+<rect x="128" y="118" width="73" height="40" rx="3" fill="#d4f2e7"/>
+<text x="165.5" y="143" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">提交</text>
+<rect x="203" y="118" width="73" height="40" rx="3" fill="#ffe5d3"/>
+<text x="240.5" y="143" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">修正</text>
+<text x="180" y="201" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">现在提交，留出一次修正</text>
+<rect x="28" y="214" width="73" height="40" rx="3" fill="#d4f2e7"/>
+<text x="65.5" y="239" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">提交</text>
+<rect x="103" y="214" width="73" height="40" rx="3" fill="#d4f2e7"/>
+<text x="140.5" y="239" font-size="14" font-weight="600" text-anchor="middle" fill="#153650">修正</text>
+<path d="M228 111 L228 126" stroke="#9a3d20" stroke-width="2" fill="none"/>
+<path d="M228 149 L228 163" stroke="#9a3d20" stroke-width="2" fill="none"/>
+<path d="M228 209 L228 265" stroke="#9a3d20" stroke-width="2" fill="none"/>
+<text x="180" y="289" font-size="15" font-weight="700" text-anchor="middle" fill="#883f19">示例截止时间 · 第 40 秒</text>
+</g></svg>

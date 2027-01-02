@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 317" width="360" height="317" role="img" aria-labelledby="title desc"><title id="title">What survives the new roster?</title><desc id="desc">The gap moves from Saturday to Sunday. Staffing and deadline stay fixed.</desc><rect width="360" height="317" fill="#f7f9fc" rx="15"/><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18344d">
+<text x="180" y="31" font-size="18" font-weight="700" text-anchor="middle" fill="#153650">What survives the new roster?</text>
+<text x="134" y="70" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">Original</text>
+<text x="273" y="70" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">Revised</text>
+<text x="35" y="111" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">Sat</text>
+<rect x="74" y="86" width="120" height="37" rx="8" fill="#ffe5d3"/>
+<text x="134.0" y="110" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">1 · short by 1</text>
+<rect x="213" y="86" width="120" height="37" rx="8" fill="#d4f2e7"/>
+<text x="273.0" y="110" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">2 · covered</text>
+<text x="35" y="169" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">Sun</text>
+<rect x="74" y="144" width="120" height="37" rx="8" fill="#d4f2e7"/>
+<text x="134.0" y="168" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">2 · covered</text>
+<rect x="213" y="144" width="120" height="37" rx="8" fill="#ffe5d3"/>
+<text x="273.0" y="168" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">1 · short by 1</text>
+<path d="M15 205 L345 205" stroke="#afbdca" stroke-width="1" fill="none"/>
+<text x="180" y="232" font-size="15" font-weight="700" text-anchor="middle" fill="#153650">Keep both constraints</text>
+<rect x="12" y="250" width="162" height="37" rx="8" fill="#dfeafb"/>
+<text x="93.0" y="274" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">At least 2 / night</text>
+<rect x="186" y="250" width="162" height="37" rx="8" fill="#dfeafb"/>
+<text x="267.0" y="274" font-size="15" font-weight="600" text-anchor="middle" fill="#153650">Due by 5 p.m.</text>
+</g></svg>

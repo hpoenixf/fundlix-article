@@ -7,11 +7,13 @@ description: Selected system, financial-business and complete engineering-topic 
 
 Start with how the system works and how business rules change decisions, then explore complete engineering topics and the handoffs of information, collaboration and user experience. This selection includes both whole-system essays and topic panoramas such as observability, evaluation and Subagents. Each builds a coherent view through a complete reader problem and cross-stage relationships.
 
+<EngineeringAtlas />
+
 ## Start with Your Current Problem
 
 - New to agents? Start with [Agents in 15 Minutes](/en/articles/agent-in-15-minutes), then the [six-layer runtime panorama](/en/articles/017-prompt-to-answer-six-layer-panorama-v3).
 - Distinguishing chat from execution? Use the [execution identity panorama](/en/articles/agent-task-session-run-worker-schedule) to follow runs, model turns, request attempts and tool actions, then identify what continues through follow-ups, retries and recovery.
-- Start with [uncertainty and complexity](/en/articles/agent-architecture-uncertainty-and-complexity) and [what engineers add](/en/articles/what-engineers-add-to-capable-models). The first thirteen essays cover the architecture, the engineering work, eight principles and two tests. Principle 02 spans [tool choice](/en/articles/agent-tool-choice-and-control) and [memory and order](/en/articles/agent-memory-and-control-order). Use the [quick reference](/en/principles) during reviews.
+- Start with the [engineering overview](/en/articles/agent-engineering-overview). Follow [three challenges](/en/articles/agent-architecture-uncertainty-and-complexity), [four perspectives](/en/articles/agent-theory-overview) and [what engineers add](/en/articles/what-engineers-add-to-capable-models). For principle 02, read [tool choice](/en/articles/agent-tool-choice-and-control) and [memory and order](/en/articles/agent-memory-and-control-order). Keep the [quick reference](/en/principles) for reviews.
 - Exploring financial business and framework choices? Read the [financial agent panorama](/en/articles/financial-agent-system-panorama), then the financial-domain principles and four-way architecture comparison as needed.
 - Designing context? Read [Principles](/en/articles/agent-context-governance-principles), then [Practice](/en/articles/agent-context-governance-actions).
 - Designing a complete research experience? Choose [long-horizon research](/en/articles/agent-long-horizon-research-panorama), [end-to-end RAG](/en/articles/agent-knowledge-retrieval-end-to-end) or [client interaction](/en/articles/agent-client-interaction-panorama) to follow the task from input to delivery and subsequent use.

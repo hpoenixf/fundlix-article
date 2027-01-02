@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="486" viewBox="0 0 740 486" role="img" aria-labelledby="title"><title id="title">别人先抢到了周三，周五还在吗？</title><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="740" height="486" rx="18" fill="#f5f8f8" stroke="none"/>
+<text x="32" y="48" font-size="26" font-weight="740" fill="#132f45" text-anchor="start">别人先抢到了周三，周五还在吗？</text>
+<text x="32" y="99" font-size="23" font-weight="740" fill="#132f45" text-anchor="start">先取消，再预约</text>
+<rect x="28" y="124" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="100.5" y="167" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">持有周五</text>
+<path d="M178 157h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="207" y="124" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="279.5" y="167" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">取消周五</text>
+<path d="M357 157h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="386" y="124" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="458.5" y="167" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">周三已满</text>
+<path d="M536 157h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="565" y="124" width="145" height="68" rx="11" fill="#fff0df" stroke="#d5dee2"/>
+<text x="637.5" y="167" font-size="21" font-weight="680" fill="#9a4616" text-anchor="middle">两个都没了</text>
+<text x="32" y="235" font-size="24" font-weight="500" fill="#405972" text-anchor="start">退号已经生效，抢不到新号也不会自动恢复。</text>
+<text x="32" y="292" font-size="23" font-weight="740" fill="#132f45" text-anchor="start">平台承诺改成或保留</text>
+<rect x="28" y="317" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="100.5" y="360" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">持有周五</text>
+<path d="M178 350h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="207" y="317" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="279.5" y="360" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">申请改期</text>
+<path d="M357 350h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="386" y="317" width="145" height="68" rx="11" fill="white" stroke="#d5dee2"/>
+<text x="458.5" y="360" font-size="21" font-weight="680" fill="#132f45" text-anchor="middle">周三已满</text>
+<path d="M536 350h21l-7 -6m7 6 -7 6" fill="none" stroke="#405972" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><rect x="565" y="317" width="145" height="68" rx="11" fill="#e0f4ef" stroke="#d5dee2"/>
+<text x="637.5" y="360" font-size="21" font-weight="680" fill="#02685f" text-anchor="middle">周五仍在</text>
+<text x="32" y="428" font-size="24" font-weight="500" fill="#405972" text-anchor="start">有服务端保证，竞争失败后原预约不动。</text>
+</g></svg>

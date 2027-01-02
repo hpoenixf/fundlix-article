@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1800" viewBox="0 0 1400 1800" role="img" aria-labelledby="title desc"><title id="title">Agent engineering</title><desc id="desc">Begin with the person delegating the work. Balance uncertainty, finite resources and complexity. Use feedback within a task to act and evidence across tasks to improve the design.</desc><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="1400" height="1800" rx="0" fill="#f4f7f6" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1400" height="208" rx="0" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="76" y="41" fill="#8ad8c4" font-weight="750" font-size="18" text-anchor="start" letter-spacing="2">FUNDLIX    /    AGENT ENGINEERING</text>
+<text x="74" y="106" fill="#fff" font-weight="750" font-size="52" text-anchor="start" letter-spacing="0">The engineering behind an agent</text>
+<text x="1100" y="77" fill="#9cd6ff" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">3</text>
+<text x="1100" y="107" fill="#9cd6ff" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">problems</text>
+<text x="1190" y="77" fill="#f1bf82" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1190" y="107" fill="#f1bf82" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">lenses</text>
+<text x="1280" y="77" fill="#8ad8c4" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="0">8</text>
+<text x="1280" y="107" fill="#8ad8c4" font-weight="600" font-size="16" text-anchor="middle" letter-spacing="0">principles</text>
+<path d="M76 130H1324" stroke="#396076" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="76" y="177" fill="#9ce4d1" font-weight="740" font-size="25" text-anchor="start" letter-spacing="0">Start with the person</text>
+<text x="1324" y="177" fill="#f1f8fb" font-weight="500" font-size="23" text-anchor="end" letter-spacing="0">Clarify the goal. Check authority and trust. Weigh risks. Agree when a person takes over.</text>
+<text x="76" y="264" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">01</text>
+<text x="120" y="264" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Three fundamental problems</text>
+<text x="1324" y="264" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Every task faces all three</text>
+<rect x="76" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="91" y="305" width="6" height="76" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<text x="113" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">Uncertainty</text>
+<text x="113" y="372" fill="#435d70" font-weight="500" font-size="19" text-anchor="start" letter-spacing="0">Intent, facts, behavior and outcomes</text>
+<rect x="497" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="512" y="305" width="6" height="76" rx="3" fill="#9f4b12" stroke="none" stroke-width="1"/>
+<text x="534" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">Finite resources</text>
+<text x="534" y="372" fill="#435d70" font-weight="500" font-size="19" text-anchor="start" letter-spacing="0">Time, tokens, calls and money run out</text>
+<rect x="918" y="286" width="406" height="114" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1.5"/>
+<rect x="933" y="305" width="6" height="76" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<text x="955" y="333" fill="#122d43" font-weight="750" font-size="29" text-anchor="start" letter-spacing="0">Complexity</text>
+<text x="955" y="372" fill="#435d70" font-weight="500" font-size="19" text-anchor="start" letter-spacing="0">How far does one change spread?</text>
+<text x="76" y="456" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">02</text>
+<text x="120" y="456" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Four perspectives</text>
+<text x="1324" y="456" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Three for one task, one for the evolving system</text>
+<rect x="76" y="478" width="904" height="42" rx="8" fill="#d9ede9" stroke="none" stroke-width="1"/>
+<text x="528" y="506" fill="#046d64" font-weight="750" font-size="19" text-anchor="middle" letter-spacing="0">Within a task   /   Observe, decide and act</text>
+<rect x="76" y="530" width="290" height="106" rx="13" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="94" y="573" fill="#1557a0" font-weight="750" font-size="23" text-anchor="start" letter-spacing="0">Information theory</text>
+<text x="94" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">Which facts tell cases apart?</text>
+<rect x="315" y="566" width="6" height="9" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="324" y="556" width="6" height="19" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="333" y="547" width="6" height="28" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="342" y="562" width="6" height="13" rx="3" fill="#1557a0" stroke="none" stroke-width="1"/>
+<rect x="383" y="530" width="290" height="106" rx="13" fill="#fff0df" stroke="none" stroke-width="1"/>
+<text x="401" y="573" fill="#9f4b12" font-weight="750" font-size="23" text-anchor="start" letter-spacing="0">Decision theory</text>
+<text x="401" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">Which step is worth it?</text>
+<path d="M607 563h20l15 -11m-15 11 15 11" stroke="#9f4b12" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="643" cy="552" r="5" fill="#9f4b12"/>
+<circle cx="643" cy="574" r="4" fill="#d7a07b"/>
+<rect x="690" y="530" width="290" height="106" rx="13" fill="#dff5ef" stroke="none" stroke-width="1"/>
+<text x="708" y="573" fill="#046d64" font-weight="750" font-size="23" text-anchor="start" letter-spacing="0">Control theory</text>
+<text x="708" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">Can we still correct course?</text>
+<path d="M953 564a15 15 0 1 1 -6 -12m-1 -8 3 10 -11 0" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1031" y="478" width="293" height="42" rx="8" fill="#e9e2f6" stroke="none" stroke-width="1"/>
+<text x="1177.5" y="506" fill="#6a489f" font-weight="750" font-size="19" text-anchor="middle" letter-spacing="0">Across versions   /   Redesign</text>
+<rect x="1031" y="530" width="293" height="106" rx="13" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1049" y="573" fill="#6a489f" font-weight="750" font-size="23" text-anchor="start" letter-spacing="0">Software design</text>
+<text x="1049" y="611" fill="#122d43" font-weight="500" font-size="18" text-anchor="start" letter-spacing="0">What can change separately?</text>
+<rect x="1262" y="549" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1278" y="549" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1262" y="565" width="12" height="12" rx="3" fill="#6a489f" stroke="none" stroke-width="1"/>
+<rect x="1278" y="565" width="12" height="12" rx="3" fill="#b69bdc" stroke="none" stroke-width="1"/>
+<text x="76" y="692" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">03</text>
+<text x="120" y="692" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Eight architecture principles</text>
+<text x="1324" y="692" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">What can the model choose? What must the system guarantee?</text>
+<rect x="76" y="717" width="1248" height="224" rx="15" fill="#fff" stroke="#d7e1e5" stroke-width="1"/>
+<path d="M700 737v184" stroke="#d7e1e5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="100" y="762" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">01</text>
+<text x="146" y="762" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Models interpret. Systems establish facts and rules.</text>
+<text x="100" y="812" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">02</text>
+<text x="146" y="812" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Keep useful choices. Remove unnecessary ones.</text>
+<text x="100" y="862" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">03</text>
+<text x="146" y="862" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Keep sources beyond the working context.</text>
+<text x="100" y="912" fill="#046d64" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">04</text>
+<text x="146" y="912" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Proposal, approval, execution, effect and goal attainment</text>
+<text x="724" y="762" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">05</text>
+<text x="770" y="762" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Put decisions where the knowledge lives.</text>
+<text x="724" y="812" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">06</text>
+<text x="770" y="812" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Limit failures to their dependents.</text>
+<text x="724" y="862" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">07</text>
+<text x="770" y="862" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Separate things that change independently.</text>
+<text x="724" y="912" fill="#6a489f" font-weight="750" font-size="19" text-anchor="start" letter-spacing="0">08</text>
+<text x="770" y="912" fill="#122d43" font-weight="550" font-size="19" text-anchor="start" letter-spacing="0">Retest after upgrades. Keep only what is needed.</text>
+<text x="76" y="998" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">04</text>
+<text x="120" y="998" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Two views of one system</text>
+<text x="1324" y="998" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Locate the break. Identify what can change independently.</text>
+<rect x="76" y="1020" width="1248" height="226" rx="14" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="98" y="1064" fill="#1557a0" font-weight="750" font-size="22" text-anchor="start" letter-spacing="0">Trace the task</text>
+<rect x="290" y="1037" width="1014" height="43" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="797" y="1066" fill="#1557a0" font-weight="680" font-size="21" text-anchor="middle" letter-spacing="0">The interface spans input, live progress, approval, interruption and delivery.</text>
+<rect x="290.0" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="387.4" y="1123" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Trigger</text>
+<rect x="494.8" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="592.2" y="1123" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Identity &amp; context</text>
+<rect x="699.6" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="797.0" y="1123" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Decisions &amp; runs</text>
+<rect x="904.4" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="1001.8" y="1123" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Domain tools</text>
+<rect x="1109.2" y="1088" width="194.8" height="53" rx="9" fill="#e8f2ff" stroke="none" stroke-width="1"/>
+<text x="1206.6" y="1123" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Delivery</text>
+<path d="M98 1159H1304" stroke="#d7e1e5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="98" y="1210" fill="#6a489f" font-weight="750" font-size="22" text-anchor="start" letter-spacing="0">Separate roles</text>
+<rect x="290.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="370.33" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Interaction</text>
+<rect x="460.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="541.0" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Business</text>
+<rect x="631.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="711.67" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Orchestration</text>
+<rect x="802.0" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="882.33" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Harness</text>
+<rect x="972.67" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1053.0" y="1210" fill="#122d43" font-weight="600" font-size="17" text-anchor="middle" letter-spacing="0">Model capability</text>
+<rect x="1143.33" y="1175" width="160.67" height="53" rx="9" fill="#f1ebfc" stroke="none" stroke-width="1"/>
+<text x="1223.67" y="1210" fill="#122d43" font-weight="600" font-size="19" text-anchor="middle" letter-spacing="0">Evidence</text>
+<text x="76" y="1302" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">05</text>
+<text x="120" y="1302" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Cross-cutting capabilities</text>
+<text x="1324" y="1302" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Keep the same commitments at every handoff</text>
+<rect x="76" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="226" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Human oversight</text>
+<text x="226" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Clarify, approve, take over</text>
+<rect x="392" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="542" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Evidence and traces</text>
+<text x="542" y="1406" fill="#435d70" font-weight="500" font-size="16" text-anchor="middle" letter-spacing="0">Trace sources, versions and actions</text>
+<rect x="708" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="858" y="1369" fill="#122d43" font-weight="720" font-size="22" text-anchor="middle" letter-spacing="0">Authority and limits</text>
+<text x="858" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Check scope and budget</text>
+<rect x="1024" y="1325" width="300" height="107" rx="10" fill="white" stroke="#d7e1e5" stroke-width="1"/>
+<text x="1174" y="1369" fill="#122d43" font-weight="720" font-size="20" text-anchor="middle" letter-spacing="0">Interruption and recovery</text>
+<text x="1174" y="1406" fill="#435d70" font-weight="500" font-size="18" text-anchor="middle" letter-spacing="0">Check results before resuming</text>
+<text x="76" y="1490" fill="#046d64" font-weight="800" font-size="22" text-anchor="start" letter-spacing="0">06</text>
+<text x="120" y="1490" fill="#122d43" font-weight="750" font-size="30" text-anchor="start" letter-spacing="0">Two tests</text>
+<text x="1324" y="1490" fill="#435d70" font-weight="500" font-size="21" text-anchor="end" letter-spacing="0">Meet every hard constraint. Weigh preferences.</text>
+<rect x="76" y="1514" width="612" height="135" rx="14" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="99" y="1569" fill="#99e4d1" font-weight="750" font-size="27" text-anchor="start" letter-spacing="0">A    Did this task succeed?</text>
+<text x="99" y="1615" fill="#fff" font-weight="500" font-size="20" text-anchor="start" letter-spacing="0">Check the goal, authority, side effects, cost and deadline.</text>
+<rect x="76" y="1660" width="612" height="66" rx="12" fill="#d9ede9" stroke="none" stroke-width="1"/>
+<text x="382" y="1702" fill="#046d64" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0">Observe the result   →   Correct course   →   Act again</text>
+<rect x="712" y="1514" width="612" height="135" rx="14" fill="#122d43" stroke="none" stroke-width="1"/>
+<text x="735" y="1569" fill="#d9c9ff" font-weight="750" font-size="27" text-anchor="start" letter-spacing="0">B    Did the change help?</text>
+<text x="735" y="1615" fill="#fff" font-weight="500" font-size="20" text-anchor="start" letter-spacing="0">Compare outcomes on matched tasks across versions.</text>
+<rect x="712" y="1660" width="612" height="66" rx="12" fill="#e9e2f6" stroke="none" stroke-width="1"/>
+<text x="1018" y="1702" fill="#6a489f" font-weight="700" font-size="19" text-anchor="middle" letter-spacing="0">Compare runs   →   Explain gaps   →   Redesign   →   Retest</text>
+<path d="M76 1693H49Q30 1693 30 1674V518Q30 499 49 499H64" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M53 489l12 10 -12 10" stroke="#046d64" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1324 1693H1351Q1370 1693 1370 1674V518Q1370 499 1351 499H1336" stroke="#6a489f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1347 489l-12 10 12 10" stroke="#6a489f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="700" y="1771" fill="#122d43" font-weight="640" font-size="22" text-anchor="middle" letter-spacing="0">Use feedback to adjust the current task. Learn across tasks to improve the system.</text></g></svg>

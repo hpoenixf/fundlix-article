@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="836" viewBox="0 0 380 418" role="img" aria-labelledby="title desc"><title id="title">新增都是零，今天要提醒吗？</title><desc id="desc">周一 B 站未读到，需要提醒。周二三份已核，要求没变，可以静默。</desc><g font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="380" height="418" rx="14" fill="#f4f6f5"/>
+<rect x="0" y="0" width="380" height="80" rx="14" fill="#122d43"/>
+<rect x="0" y="64" width="380" height="16" rx="0" fill="#122d43"/>
+<text x="18" y="24" font-size="13" font-weight="700" fill="#92dfc8" text-anchor="start">公告核对    /    两个早晨</text>
+<text x="18" y="57" font-size="20" font-weight="700" fill="#fff" text-anchor="start">新增都是零，今天要提醒吗？</text>
+<text x="137" y="108" font-size="16" font-weight="700" fill="#122d43" text-anchor="middle">周一</text>
+<text x="289" y="108" font-size="16" font-weight="700" fill="#122d43" text-anchor="middle">周二</text>
+<rect x="15" y="120" width="40" height="40" rx="7" fill="#fff"/>
+<path d="M26 130 h13 l5 5 v15 h-18 Z M39 130 v5 h5" fill="none" stroke="#a2b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="146" font-size="13" font-weight="700" fill="#122d43" text-anchor="middle">A</text>
+<rect x="66" y="120" width="142" height="40" rx="8" fill="#d9f1e8"/>
+<circle cx="86" cy="140" r="9" fill="#0c665d"/>
+<path d="M82 140 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="145" font-size="15" font-weight="600" fill="#0c665d" text-anchor="middle">要求未变</text>
+<rect x="218" y="120" width="142" height="40" rx="8" fill="#d9f1e8"/>
+<circle cx="238" cy="140" r="9" fill="#0c665d"/>
+<path d="M234 140 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="145" font-size="15" font-weight="600" fill="#0c665d" text-anchor="middle">要求未变</text>
+<rect x="15" y="168" width="40" height="40" rx="7" fill="#fff"/>
+<path d="M26 178 h13 l5 5 v15 h-18 Z M39 178 v5 h5" fill="none" stroke="#a2b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="194" font-size="13" font-weight="700" fill="#122d43" text-anchor="middle">B</text>
+<rect x="66" y="168" width="142" height="40" rx="8" fill="#f9e6ca"/>
+<circle cx="86" cy="188" r="9" fill="#974314"/>
+<text x="86" y="193" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">?</text>
+<text x="150" y="193" font-size="15" font-weight="600" fill="#974314" text-anchor="middle">没读到</text>
+<rect x="218" y="168" width="142" height="40" rx="8" fill="#d9f1e8"/>
+<circle cx="238" cy="188" r="9" fill="#0c665d"/>
+<path d="M234 188 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="193" font-size="15" font-weight="600" fill="#0c665d" text-anchor="middle">要求未变</text>
+<rect x="15" y="216" width="40" height="40" rx="7" fill="#fff"/>
+<path d="M26 226 h13 l5 5 v15 h-18 Z M39 226 v5 h5" fill="none" stroke="#a2b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="242" font-size="13" font-weight="700" fill="#122d43" text-anchor="middle">C</text>
+<rect x="66" y="216" width="142" height="40" rx="8" fill="#d9f1e8"/>
+<circle cx="86" cy="236" r="9" fill="#0c665d"/>
+<path d="M82 236 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="241" font-size="15" font-weight="600" fill="#0c665d" text-anchor="middle">要求未变</text>
+<rect x="218" y="216" width="142" height="40" rx="8" fill="#d9f1e8"/>
+<circle cx="238" cy="236" r="9" fill="#0c665d"/>
+<path d="M234 236 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="241" font-size="15" font-weight="600" fill="#0c665d" text-anchor="middle">要求未变</text>
+<path d="M137 259 L137 273" fill="none" stroke="#974314" stroke-width="2" stroke-linecap="round"/>
+<rect x="66" y="273" width="142" height="100" rx="8" fill="#fff"/>
+<text x="137" y="302" font-size="22" font-weight="700" fill="#974314" text-anchor="middle">2 / 3</text>
+<text x="137" y="331" font-size="16" font-weight="700" fill="#974314" text-anchor="middle">提醒 B 站未查完</text>
+<text x="137" y="355" font-size="14" font-weight="500" fill="#456073" text-anchor="middle">还可以电话核实</text>
+<path d="M289 259 L289 273" fill="none" stroke="#0c665d" stroke-width="2" stroke-linecap="round"/>
+<rect x="218" y="273" width="142" height="100" rx="8" fill="#fff"/>
+<text x="289" y="302" font-size="22" font-weight="700" fill="#0c665d" text-anchor="middle">3 / 3</text>
+<text x="289" y="331" font-size="16" font-weight="700" fill="#0c665d" text-anchor="middle">不用推送</text>
+<text x="289" y="355" font-size="14" font-weight="500" fill="#456073" text-anchor="middle">保留三份核对记录</text>
+<text x="35" y="301" font-size="14" font-weight="700" fill="#456073" text-anchor="middle">已核</text>
+<text x="190" y="400" font-size="15" font-weight="600" fill="#122d43" text-anchor="middle">先看查了几份，再看要求有没有变。</text>
+</g></svg>

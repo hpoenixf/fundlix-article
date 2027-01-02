@@ -107,6 +107,14 @@ Where can we stop? Save the chart request with the report and let the existing w
 
 This is the [smallest sufficient mechanism](/en/principles#sufficiency) in practice. Remove a proposed part, name the first user promise that can now fail and construct the interruption that exposes it. If the existing worker already passes, a second queue needs a different justification. If no record survives, adding retries in memory will never recover the missing intent.
 
+### What if the cheaper design misses its deadline?
+
+Suppose someone proposes scanning saved reports every five minutes for pending charts. The report already stores the request, so a scan would save a separate queue. Save a request one second after a scan. Under a two-minute delivery promise, it will already be late before the renderer even starts.
+
+Try waking the existing worker on save and keeping the scan for recovery. Now drop that wake-up on purpose. If the deadline also holds during a lost notification, a five-minute recovery interval still fails. Check whether a shorter scan meets the deadline under load, including time to render, and measure its effect on ordinary reports. A reliable handoff starts to earn its keep if frequent scans cost too much.
+
+The [software design question](/en/articles/agent-software-design) is who needs to know about the scan. If the page, the scheduler and the export job each set a timer to compensate, removing the queue has spread its job across three callers.
+
 ## 4. Replacement Is Finished When the Old Burden Can Leave
 
 Now replace the old chart library. One tempting upgrade adds a wrapper that tries the new renderer and falls back to the old one. Both result formats remain, and the page understands both sets of states.
@@ -188,4 +196,4 @@ More articles are available in the [reading catalog](/en/catalog) and [public Gi
 
 ---
 
-[Agent architecture](/en/panorama) 11/13 · [← Evolution](/en/articles/agent-independent-evolution-panorama) · [Task acceptance →](/en/articles/032-ai-development-from-bug-loop-to-task-convergence)
+[Agent architecture](/en/panorama) 19/24 · [← Evolution](/en/articles/agent-independent-evolution-panorama) · [Two views of six →](/en/articles/agent-six-by-six-engineering-panorama)

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">Does reopening a page require execution?</title><desc id="desc">The same progress snapshot can appear in three different situations.</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="1000" height="510" rx="20" fill="#f6f8fa"/>
+<text x="36" y="52" fill="#122f45" font-size="31" font-weight="700" text-anchor="start">Does reopening a page require execution?</text>
+<text x="36" y="91" fill="#122f45" font-size="21" font-weight="400" text-anchor="start">The same progress snapshot can appear in three different situations.</text>
+<rect x="32" y="126" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Page reconnects</text>
+<text x="167.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Original job active</text>
+<rect x="365" y="126" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Check read access</text>
+<text x="500.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Progress and saved text</text>
+<rect x="698" y="126" width="270" height="96" rx="12" fill="#d8f1e8"/>
+<text x="833.0" y="165" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Restore display</text>
+<text x="833.0" y="198" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">No new research</text>
+<path d="M302 174h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 174h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="250" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Approved wake-up</text>
+<text x="167.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Original job waiting</text>
+<rect x="365" y="250" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Match the wait</text>
+<text x="500.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Executor and safe point</text>
+<rect x="698" y="250" width="270" height="96" rx="12" fill="#d8f1e8"/>
+<text x="833.0" y="289" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Resume allowed work</text>
+<text x="833.0" y="322" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Only the matched wait</text>
+<path d="M302 298h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 298h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="374" width="270" height="96" rx="12" fill="#dfedfc"/>
+<text x="167.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Process exits</text>
+<text x="167.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">No active executor</text>
+<rect x="365" y="374" width="270" height="96" rx="12" fill="#e7edf0"/>
+<text x="500.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Reconcile requests</text>
+<text x="500.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Preserve known effects</text>
+<rect x="698" y="374" width="270" height="96" rx="12" fill="#fee7d9"/>
+<text x="833.0" y="413" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">Settle actual results</text>
+<text x="833.0" y="446" fill="#122f45" font-size="20" font-weight="500" text-anchor="middle">Check new run eligibility</text>
+<path d="M302 422h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M635 422h57" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

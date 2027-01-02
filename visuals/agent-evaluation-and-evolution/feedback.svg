@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="532" viewBox="0 0 660 532" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, sans-serif"><title id="title">同一个错误，两种反馈</title><desc id="desc">先修正当前文件，再比较以后如何取数。</desc><defs><marker id="arr" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#122f45"/></marker></defs>
+<rect x="0" y="0" width="660" height="532" rx="20" fill="#f6f8fa"/>
+<text x="25" y="47" fill="#122f45" font-size="30" font-weight="700" text-anchor="start">同一个错误，两种反馈</text>
+<rect x="24" y="74" width="612" height="61" rx="12" fill="#fee7d9"/>
+<text x="330" y="114" fill="#a33e24" font-size="26" font-weight="700" text-anchor="middle">原表 36 元，交付文件 36 万元</text>
+<text x="26" y="183" fill="#122f45" font-size="25" font-weight="700" text-anchor="start">内环 · 核对这一次的交付</text>
+<rect x="24" y="202" width="174" height="92" rx="12" fill="#d8f1e8"/>
+<text x="111.0" y="239" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">核对原页</text>
+<text x="111.0" y="273" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">查单位</text>
+<rect x="243" y="202" width="174" height="92" rx="12" fill="#d8f1e8"/>
+<text x="330.0" y="239" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">更正交付件</text>
+<text x="330.0" y="273" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">替换错格</text>
+<rect x="462" y="202" width="174" height="92" rx="12" fill="#d8f1e8"/>
+<text x="549.0" y="239" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">从链接打开</text>
+<text x="549.0" y="273" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">读到 36 元</text>
+<path d="M198 248h39" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M417 248h39" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M549 294v24H111v-18" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="26" y="366" fill="#122f45" font-size="25" font-weight="700" text-anchor="start">外环 · 检验改动带来的收益</text>
+<rect x="24" y="385" width="174" height="92" rx="12" fill="#dfedfc"/>
+<text x="111.0" y="422" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">对照多次任务</text>
+<text x="111.0" y="456" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">查明错因</text>
+<rect x="243" y="385" width="174" height="92" rx="12" fill="#dfedfc"/>
+<text x="330.0" y="422" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">改回读规则</text>
+<text x="330.0" y="456" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">何时查原页</text>
+<rect x="462" y="385" width="174" height="92" rx="12" fill="#dfedfc"/>
+<text x="549.0" y="422" fill="#122f45" font-size="23" font-weight="700" text-anchor="middle">新旧对照</text>
+<text x="549.0" y="456" fill="#122f45" font-size="21" font-weight="500" text-anchor="middle">再用新题验证</text>
+<path d="M198 431h39" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M417 431h39" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M549 477v24H111v-18" fill="none" stroke="#122f45" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

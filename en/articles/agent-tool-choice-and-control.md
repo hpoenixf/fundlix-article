@@ -155,6 +155,8 @@ There's a further limit. Both the 09:50 and 09:55 readings might be above the li
 
 *Cover both paths and the notification program sees exactly the same two readings.* [Enlarge diagram](../../visuals/en/agent-tool-choice-and-control/sampling-gap.svg)
 
+There’s one more way to miss the alert. Imagine that the feed records the crossing at 09:55 perfectly, but the phone needs a minute to receive a message. If the user needs the alert by 09:57, learning about the crossing at 09:56:30 is already too late. [Information theory](/en/articles/agent-information-theory) helps explain what the samples preserve. [Control theory](/en/articles/agent-control-theory) adds a question about time. When the signal arrives, can the system still act on it?
+
 ## 4. If I could add just one tool
 
 Give the same assistant four chances to answer “send me fewer alerts.” Change only the tools at its disposal. When does it have a chance of doing what the user wants?
@@ -358,4 +360,4 @@ If no combination of parameters can do that, put the prompt aside for a moment. 
 
 ---
 
-[Agent architecture](/en/panorama) 04/13 · [← Intent](/en/articles/runtime-model-protocol-boundary-agent-article-v2) · [Control theory II · Memory and order →](/en/articles/agent-memory-and-control-order)
+[Agent architecture](/en/panorama) 12/24 · [← Intent and facts](/en/articles/runtime-model-protocol-boundary-agent-article-v2) · [Memory and order →](/en/articles/agent-memory-and-control-order)

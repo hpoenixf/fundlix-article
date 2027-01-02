@@ -207,7 +207,7 @@ test('architecture and product series are separate, visible homepage sections wi
     const html=await renderToString(createSSRApp(Component))
     assert.match(html,/aria-labelledby="architecture-series-heading"/)
     assert.match(html,/aria-labelledby="product-series-heading"/)
-    for(const route of ['/principles','/articles/agent-architecture-uncertainty-and-complexity','/articles/what-engineers-add-to-capable-models']){
+    for(const route of ['/principles','/articles/agent-engineering-overview','/articles/agent-architecture-uncertainty-and-complexity','/articles/what-engineers-add-to-capable-models']){
       assert.ok(existsSync('.'+prefix+route+'.md'))
       assert.ok(html.includes('href="/article'+prefix+route+'"'))
     }

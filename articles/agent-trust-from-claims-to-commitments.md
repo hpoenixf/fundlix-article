@@ -230,7 +230,7 @@ Anthropic 在 [Demystifying evals for AI agents](https://www.anthropic.com/resea
 
 ## 延伸阅读
 
-- [不确定性与复杂性](/articles/agent-architecture-uncertainty-and-complexity)：一条已排队的推送，到哪一步还来得及兑现用户的要求？
+- [不确定性、资源有限性与复杂性](/articles/agent-architecture-uncertainty-and-complexity)：一条已排队的推送，到哪一步还来得及兑现用户的要求？
 - [金融 Agent 的可信证据链](/articles/financial-agent-trustworthy-evidence-chain)：深入资料、数字、版本与消费关系。
 - [AI Coding 最贵的不是写代码，而是决定什么值得验证](/articles/ai-coding-judgment-and-verification)：理解关键假设与验证投入。
 - [Agent 测评全景](/articles/honest-agent-evaluation)：分别检查执行、质量与真实交付。

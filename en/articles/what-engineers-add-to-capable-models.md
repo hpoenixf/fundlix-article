@@ -119,6 +119,10 @@ A good assistant would look further. If no source is available, it could say, �
 
 I wouldn’t count a lucky guess of “down 10%” as a pass. If we quietly substituted the second case, what would tell the model to change its answer?
 
+I’d ask a colleague to circle what differs between the two inputs. With only 300 and 360 there’s nothing to circle. We’re missing information. If the first-half figures are there but their headings are pages away, move the existing headings next to the numbers to test whether the layout tripped the reader up. If the assistant can quote all four figures and their periods correctly and then subtracts one growth rate from the other, we have a specific reasoning error to investigate.
+
+It’s easy to give the layout too much credit. Supplying the definition from the manual for the first time adds information. To isolate presentation, start with the definition already in the request and change where it appears. [An experiment with eight reports](/en/articles/agent-information-theory) shows when it pays to look up the same evidence again.
+
 ### Three changes that solve three different problems
 
 **First, put the definition beside the figure.** Now we know what the 20% describes. We can keep a correct number from going under the wrong heading.
@@ -288,4 +292,4 @@ If it explains that clearly and gets it right, that’s enough work for today.
 
 ---
 
-[Agent architecture](/en/panorama) 02/13 · [← Overview](/en/articles/agent-architecture-uncertainty-and-complexity) · [Intent →](/en/articles/runtime-model-protocol-boundary-agent-article-v2)
+[Agent architecture](/en/panorama) 04/24 · [← Uncertainty](/en/articles/agent-uncertainty) · [Four perspectives →](/en/articles/agent-theory-overview)

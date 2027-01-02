@@ -199,6 +199,8 @@ import { withBase } from 'vitepress'
 
 我会给负责控制工具调用的程序，也就是 Harness，留一道很小的算术题。剩余时间减去查证、生成和交付必需的时间，还够不够再试一次？额度和轮次各算一遍。时间只能估计，就拿历史上的慢请求试一试，最后一轮也超时时，还能否把已核实的材料和未完成的部分交给用户？
 
+试着从交接单上划掉一句话。划掉“刷新会覆盖旧版”，接手的人可能亲手抹掉唯一的证据。两版明细都在时，划掉“第二项少了 12 万”，接手的人还可以自己减一次。决定一条信息值不值得留，也得看看[下一位拿到它还能做什么](/articles/agent-control-theory)。
+
 ## 六、交给下一位同事试试
 
 找一段真实任务记录，在中间截断。把原始对话收起来，只给接手的人看系统准备留给下一轮的摘要。
@@ -238,4 +240,4 @@ python3 -c "import run; print(run.compare(('refresh','read'), True, True, budget
 
 ---
 
-[Agent 架构全景](/panorama) 05/13 · [← 控制论上篇](/articles/agent-tool-choice-and-control) · [上下文 →](/articles/agent-context-governance-principles)
+[Agent 架构全景](/panorama) 13/24 · [← 工具与选择](/articles/agent-tool-choice-and-control) · [上下文 →](/articles/agent-context-governance-principles)
