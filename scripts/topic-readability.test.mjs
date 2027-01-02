@@ -145,7 +145,8 @@ test('topic cleanup preserves article-tag sources and every original heading anc
       for (const slug of entry.slugs) {
         assert.ok(slugs.includes(slug) || panoramaSeriesSlugs.includes(slug), entry.path + ': ' + slug)
       }
-      assert.equal((text.match(/^\*\*.+\*\*$/gm) || []).length, 4)
+      assert.equal((text.match(/^\*\*.+\*\*$/gm) || []).length, 5)
+      assert.ok(slugs.includes('agent-meeting-brief'), 'Direct entry into the six-part meeting practice')
     }
     const html = md.render(text)
     const expected = ids(md.render(entry.headings.join('\n\n')))

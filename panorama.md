@@ -1,5 +1,6 @@
 ---
 title: 全景系列 · 系统、业务与工程全景
+aside: false
 description: 从一张 Agent 工程全景图出发，按入门、架构评审、交付排障或金融投研选读。七篇总论串起工程骨架，六篇应用用同一次会议演示怎样把原则用起来。
 ---
 
@@ -28,6 +29,10 @@ description: 从一张 Agent 工程全景图出发，按入门、架构评审、
 **设计金融投研产品**
 从报告里的数字追到原始数据，核对日期和计算口径。\
 [金融业务](/articles/financial-agent-system-panorama) → [数据到报告](/articles/fundlix-data-source-to-report-panorama)
+
+**一个完整案例走完六步 · 会议变待办**
+从散会、回听和确认，到避免重复建卡、恢复与评测，六篇沿同一次会议连读。\
+[从第一篇开始：散会十分钟，Agent 该交出什么？](/articles/agent-meeting-brief)
 
 </div>
 

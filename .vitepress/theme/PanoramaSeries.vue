@@ -221,11 +221,11 @@ const cards = computed(() => panoramaSeriesSlugs.map((slug: string) => {
   const copy = descriptions[slug][english.value ? 'en' : 'zh']
   return {
     slug,
-    type: copy[0],
+    type: copy[2] ? `${copy[0]} · ${copy[2]}` : copy[0],
     summary: copy[1],
-    title: copy[2] ?? (english.value
+    title: english.value
       ? (englishTitles as Record<string, string>)[slug]
-      : chineseTitles.get(slug)),
+      : chineseTitles.get(slug),
     href: english.value ? englishArticlePath(slug) : '/articles/' + slug
   }
 }))
