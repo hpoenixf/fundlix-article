@@ -326,6 +326,8 @@ test('every panorama card server-renders with authored bilingual copy and canoni
       globalThis.__panoramaTestLanguage = english ? 'en-US' : 'zh-CN'
       const html = await renderToString(createSSRApp(Component))
       assert.equal((html.match(/class="panorama-series-card"/g) || []).length, panoramaSeriesSlugs.length)
+      assert.equal((html.match(/<details\b/g) || []).length, 4)
+      assert.equal((html.split('<details')[0].match(/class="panorama-series-card"/g) || []).length, 7)
       for (const slug of panoramaSeriesSlugs) {
         const href = english ? englishArticlePath(slug) : '/articles/' + slug
         assert.ok(html.includes('href="/fundlix-article' + href + '"'), slug)

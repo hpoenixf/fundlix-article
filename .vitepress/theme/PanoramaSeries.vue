@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { chapters, panoramaSeriesSlugs } from '../../book.mjs'
+import { chapters, panoramaSeriesSlugs, architectureSeriesSlugs } from '../../book.mjs'
 import { englishArticlePath, englishTitles } from '../../book.en.mjs'
 
 const { lang } = useData()
@@ -217,11 +217,10 @@ const descriptions: Record<string, { zh: [string, string, string?]; en: [string,
     en: ['CLIENT INTERACTION', 'Follow requests, early reading, amendments, stopping, evidence inspection and reopening to design understandable, controllable research.']
   }
 }
-const cards = computed(() => panoramaSeriesSlugs.map((slug: string, index: number) => {
+const cards = computed(() => panoramaSeriesSlugs.map((slug: string) => {
   const copy = descriptions[slug][english.value ? 'en' : 'zh']
   return {
     slug,
-    ordinal: String(index + 1).padStart(2, '0'),
     type: copy[0],
     summary: copy[1],
     title: copy[2] ?? (english.value
@@ -230,17 +229,65 @@ const cards = computed(() => panoramaSeriesSlugs.map((slug: string, index: numbe
     href: english.value ? englishArticlePath(slug) : '/articles/' + slug
   }
 }))
+const core = new Map([
+  ['agent-engineering-overview', 13],
+  ['agent-architecture-uncertainty-and-complexity', 34],
+  ['agent-theory-overview', 9],
+  ['agent-architecture-principles', 11],
+  ['agent-six-by-six-engineering-panorama', 39],
+  ['agent-capability-overview', 8],
+  ['agent-evaluation-and-evolution', 11]
+])
+const quality = new Set([
+  '032-ai-development-from-bug-loop-to-task-convergence', 'local-improvement-is-not-system-progress',
+  'agent-spec-driven-development-panorama', 'ai-coding-quality-panorama',
+  '025-agent-langfuse-from-trace-to-trustworthy-observability', 'honest-agent-evaluation',
+  'fundlix-eval-release-evidence-panorama', 'fundlix-operations-panorama', 'private-to-open-agent-rebuild-retrospective'
+])
+function section(slug: string) {
+  if (core.has(slug)) return 0
+  if (quality.has(slug)) return 4
+  if (architectureSeriesSlugs.includes(slug)) return 1
+  if (slug.includes('financial-') || slug === 'fundlix-data-source-to-report-panorama' || slug === 'etf-agent-framework-comparison-panorama') return 3
+  return 2
+}
+const headings = [
+  ['七篇总论', 'Seven overviews'],
+  ['理论与八条原则', 'Theory and the eight principles'],
+  ['运行时与核心能力', 'Runtime and capabilities'],
+  ['金融研究与业务落地', 'Financial research and applications'],
+  ['质量、评测与运维演进', 'Quality, evaluation and operations']
+]
+const sections = computed(() => headings.map(([zh, en], i) => ({
+  heading: english.value ? en : zh,
+  items: cards.value.filter(card => section(card.slug) === i)
+})))
 </script>
 
 <template>
-  <section class="panorama-series-grid" :aria-label="english ? 'Panorama series articles' : '全景系列文章'">
-    <article v-for="card in cards" :key="card.slug" class="panorama-series-card">
-      <p class="panorama-series-card__category">{{ card.ordinal }} / {{ card.type }}</p>
-      <h2><a :href="withBase(card.href)">{{ card.title }}</a></h2>
-      <p>{{ card.summary }}</p>
-      <a class="panorama-series-card__read" :href="withBase(card.href)">
-        {{ english ? 'Read full essay' : '阅读全景正文' }} <span aria-hidden="true">↗</span>
-      </a>
-    </article>
+  <section v-for="({heading, items}, i) in sections" :key="heading" :aria-label="heading">
+    <component :is="i ? 'details' : 'div'" class="panorama-group">
+      <summary v-if="i">{{ heading }} <small>{{ items.length }}</small></summary>
+      <div class="panorama-series-grid">
+        <article v-for="card in items" :key="card.slug" class="panorama-series-card">
+          <p class="panorama-series-card__category">{{ card.type }}<span v-if="!i && !english"> · 约 {{ core.get(card.slug) }} 分钟</span></p>
+          <h3><a :href="withBase(card.href)">{{ card.title }}</a></h3>
+          <p v-if="i">{{ card.summary }}</p>
+        </article>
+      </div>
+    </component>
   </section>
 </template>
+
+<style scoped>
+.panorama-group summary { cursor:pointer; padding:18px 0; font-weight:650; border-top:1px solid var(--vp-c-divider); }
+.panorama-group summary small { float:right; color:var(--vp-c-text-2); }
+.panorama-group summary:focus-visible { outline:2px solid var(--vp-c-brand-1); }
+.panorama-group .panorama-series-grid { grid-template-columns:1fr; gap:8px; }
+.panorama-group .panorama-series-card { position:relative; padding:14px 18px; border-radius:10px; }
+.panorama-group .panorama-series-card p { margin:0; }
+.panorama-group h3 { font-size:1rem; line-height:1.5; margin:4px 0; }
+.panorama-group h3 a { text-decoration:none; color:var(--vp-c-text-1); }
+.panorama-group h3 a::after { content:''; position:absolute; inset:0; }
+.panorama-group h3 a:hover { color:var(--vp-c-brand-1); }
+</style>
