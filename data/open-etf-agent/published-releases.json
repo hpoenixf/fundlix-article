@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v2.4.1",
+    "commit": "256081361abf9242a1b36fab603bbf79e572585a",
+    "publishedAt": "2027-01-02T11:58:24Z",
+    "title": "Retirement savings catch-up, household cash floor and historical preview snapshots",
+    "zh": "养老补存测算、家庭现金底线与历史试算记录"
+  },
+  {
     "tag": "v2.4.0",
     "commit": "6a835e947db57cf855c30d1558a39d297e27c0b9",
     "publishedAt": "2027-01-02T08:09:25Z",
