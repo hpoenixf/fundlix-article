@@ -304,6 +304,20 @@ When a new version appears, check the source change and retention rights, then p
 
 ETF Agent's knowledge lifecycle separates read-only change checks from reviewed synchronization writes. Checks discover changes; synchronization updates indexes. A failure at one source leaves unrelated valid material intact. Older versions follow their lawful retention and readback rules, while version identity continues through search, context and citations.
 
+Rebuilding an index after a source changes is different from answering a newly worded question. **Reuse page embeddings rather than the last financial answer.** A question about Class A management fees followed by one about Class C may use unchanged documents while asking for a different fact. Check the selected-source manifest and its versions, the completed encoding result, the encoder identity, provider revision and vector dimensions. When these match, the system can reuse page embeddings, encode the new question and retrieve again. When a corrected notice or a narrower source selection changes the manifest, the system rejects that reuse; in the experiment, the caller then starts a separate full encoding against the current sources. The refusal concerns embedding reuse, not the user's question.
+
+[A public offline experiment](https://github.com/hpoenixf/fundlix/blob/ea9d968d9b904b1b72031331b6c36ead82e797b6/test/knowledge-query-reuse-experiment.test.mjs) tests this choice with fictional fund management fees: 0.50% for Class A in January, 0.60% for Class C in January, 0.50% for Class C in February, revised to 0.45%. Each scenario has its own full-encoding baseline. Reuse requires already-completed page embeddings; the initial encoding is not free. The observed simulated encoding counts are:
+
+| Scenario | Full encoding (pages / query) | Reuse attempt (pages / query) | Independent recomputation after refusal |
+| --- | --- | --- | --- |
+| Paraphrase, change share class, change month (one scenario each, same manifest) | 3 / 1 each | 0 / 1 each | Not needed |
+| Corrected notice | 3 / 1 | Refused, 0 / 0 | 3 / 1 |
+| Narrower source selection, January documents only | 2 / 1 | Refused, 0 / 0 | 2 / 1 |
+
+All four scenarios with prelabeled supporting sources matched their independent full-retrieval results and found the labeled source at rank one. In the fifth, a similar January passage might still be retrieved, but no admitted source supports the February question. A paper counterfactual that assumes all five similar questions hit a previously cached answer would instead return the wrong basis, stale values or an out-of-scope conclusion in four of five cases. This is not a real answer-cache experiment. The experiment has been merged into the public 2.4.2 development branch and post-merge CI passed, but it has not shipped in a formal release. It uses assigned vectors and synthetic documents to observe encoding counts and retrieval candidates, not real model answers, actual costs or the live account-authorization lifecycle.
+
+Page-encoding reuse is worth considering for a fixed corpus with repeated queries; direct recomputation may be simpler for a small corpus that changes frequently. Even when old page embeddings are reusable, the new question still needs retrieval, original-source readback within the current scope, and claim checking. Less repeated vectorization does not establish one less inference round or more accurate financial answers.
+
 <span id="_6-divide-responsibilities-rather-than-invent-a-rag-manager-for-everything"></span>
 
 <span id="_7-the-architectural-trap-inventing-a-rag-manager-that-owns-everything"></span>
