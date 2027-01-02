@@ -3,16 +3,17 @@ title: "Does Software Engineering Still Matter in the Age of Vibe Coding?"
 description: "A running club prints bibs from a sorted list. One late entry later, two people cross the finish line wearing 003. How could every test pass?"
 readingBrief:
   takeaways:
-    - "Use a prototype to discover what people need and notice when they start relying on its output."
-    - "Distinguish display order, registration identity and assigned bibs. Test changes against records from an earlier version."
-    - "Choose how much engineering to invest based on who relies on the result, what can be undone and the cost of a mistake."
+    - "Two clubs can have identical rosters and need different rules depending on whether anyone took a bib home."
+    - "Keep the printed number fixed and change the record you check it against to see how a bad reprint can pass."
+    - "Before retiring a test, find out what it protected and how you will check that now."
   appliesTo:
     - "People using AI to make prototypes, internal tools or software that other people will rely on."
   notFor:
-    - "The running club is a hypothetical example. The exercise tests numbering rules and leaves out the rest of a race management system."
+    - "The club and the AI edits are hypothetical. The Python exercise covers numbering and verification only."
 ---
 
 <script setup>
+import BibCheck from "../../.vitepress/theme/BibCheck.vue"
 import RaceBibs from "../../.vitepress/theme/RaceBibs.vue"
 </script>
 
@@ -27,6 +28,10 @@ At nine, a timekeeper sends you a photo. Two runners have crossed the line a few
 Where would you start looking?
 
 I'd ask for the file that went to the printer last night. Chances are there's only one 003 in the database today.
+
+But suppose AI can fix this bug too, add the missing tests and hand you the finished version. What's left for a software engineer to do?
+
+I'd like you to review one change. AI merged two similar pieces of code and every test passes. Would you approve it?
 
 ## For a one-off job, I'd let AI write it too
 
@@ -57,7 +62,7 @@ Suppose there are only three runners. An Ran signs up on Sunday and sorts ahead 
 | Li Xiang | 002 | 003 | 002 |
 | Wang Ning | 003 | 004 | 003 |
 
-If An Ran gets a bib from the new list, he and Chen Chen will both have 001. Let's look at the two runners in the photo. Wang Ning is wearing the 003 he picked up last night. Li Xiang picked up his bib too, but he left it at home. A volunteer prints him a replacement from the new list. He now has 003 as well.
+Using the new list would give both An Ran and Chen Chen 001. Let's look at the two runners in the photo. Wang Ning is wearing the 003 he picked up last night. Li Xiang picked up his bib too, but he left it at home. A volunteer prints him a replacement from the new list. He now has 003 as well.
 
 <RaceBibs english />
 
@@ -71,9 +76,59 @@ All three pass. A second engineer could review the sorting implementation carefu
 
 The missing requirement spans two moments in time. **Once a runner has been issued a bib for this race, another runner signing up must leave that assignment intact.**
 
-Give the model only today's list and it cannot see this counterexample. Give it last night's issue record as well and ask whose reprint would be wrong. Now it can point straight to Li Xiang.
+You might reasonably ask what any of this has to do with AI. I could have made the same mistake writing the code by hand ten years ago.
 
-Making the sort faster wouldn't help.
+I agree. So let's give AI more of the job. We'll ask it to write both the reprint feature and the test that tells us whether it works.
+
+## Why look up Li Xiang's number twice?
+
+When a volunteer clicks Reprint, the program needs to know which number to print for Li Xiang. The test needs to know which number to expect.
+
+Suppose the first draft has two ways to look it up. The printer uses today's roster. The test reads Saturday's handout log. As soon as An Ran registers, the test fails.
+
+> Expected 002 for Li Xiang. Printed 003.
+
+You paste the failure back into the chat and ask AI to fix it and tidy up any duplicate code. It spots two places that look up a bib number. It extracts one shared function that reads the latest roster.
+
+The test passes. Li Xiang's replacement bib still says 003.
+
+Leave that bib alone. Switch just the record you check it against.
+
+<BibCheck english />
+
+A few minutes ago the failure message told us exactly which number to reprint and for whom. We've just removed the one check that could catch the error.
+
+**The printer needs to decide what to print. The test needs a way to establish what Li Xiang picked up last night.** Read the two functions on a good day and they look like two ways of finding the same number. The day something breaks, you want them to be capable of disagreeing.
+
+I'd happily share a lookup function between the reprint button and the timekeeper's export. Both should read the same record of assignments. But if I'm testing whether that function finds the right runner, I need an independent source for the expected answer. Even a sheet signed by the volunteer will tell me more than a second call to the function under test.
+
+Should we forbid AI from changing the tests, then? Here's another test from the prototype.
+
+> Sort the names by pinyin. The first row of the printed list should start with 001.
+
+A perfectly sensible check on the row numbers. Today An Ran comes first and the bib should read 004. If that test still dictates what goes on the fabric, I'd change it. The volunteers still want numbered rows on screen, so I'd keep the check on the roster page.
+
+So here's my answer to the review question. I'd send back the change that merged the two lookups and ask AI to revise the test that expects 001 on the first row.
+
+What if I want to stick with vibe coding and spend more time trying things than reading code? I'd keep that bad 003. Whenever AI changes the checker, I'd give it the record showing that Li Xiang picked up 002. Then I'd try two reprints, 003 and 002. One should fail and the other should pass. If the verdicts ever match, I know which code I want to read.
+
+## Two identical copies of Saturday's list
+
+I said I'd start by finding last night's print file. Here it is. You're now taking over the software for two running clubs. Their code, registration lists and print files are identical. Both clubs agreed to assign the first batch of bibs in pinyin order. An Ran sorts first in both.
+
+The first club printed a sample, decided the type was too small and threw it away. Three runners at the second club took their bibs home.
+
+Which number should An Ran get?
+
+The first club can give An Ran 001. At the second club, 001 is at Chen Chen's house. An Ran gets 004.
+
+Take away those two sentences from the volunteers. Which line of code tells you that Chen Chen took a bib home?
+
+This is the step I'd find easiest to miss when building a little tool with AI. After dozens of exchanges, the chat has a detailed history of every field we changed and why we tried a different sort order. The volunteer who called out “Let's go with this one. Start handing them out” never typed that into the chat.
+
+**We can have an unusually detailed record of how the software was built and still be missing the one fact that determines what the next version should do.**
+
+I'd ask the volunteer on duty how far they got. If they handed out half the bibs, I'd ask whether any of the other runners had already received a text with their number. Someone may be using it to collect a race bag while their bib is still sitting on the table.
 
 ## One column had three jobs
 
@@ -89,7 +144,7 @@ For this race, let's agree to retire withdrawn numbers until the event is over. 
 | Registration ID | Which entry are we editing? | Stays the same through name and nickname changes |
 | Bib number | Who gets the time recorded for 003? | Fixed once issued for this race, including reprints |
 
-If the race is tomorrow and there's one laptop with one volunteer issuing bibs, I'd protect last night's issue record and enter bib numbers explicitly for late arrivals. The volunteers can still sort by name. Only the bib column goes to the printer. If we run out of numbers, the organizer decides whether registration can stay open.
+If the race starts in an hour and there's one laptop with one volunteer issuing bibs, I'd protect last night's issue record and enter bib numbers explicitly for late arrivals. The volunteers can still sort by name. Only the bib column goes to the printer. If we run out of numbers, the organizer decides whether registration can stay open.
 
 A spreadsheet could be plenty.
 
@@ -99,43 +154,42 @@ In a relational database, you could enforce uniqueness for each race and bib pai
 
 Why wait this long to discuss databases? We can finally say **which two events could coincide and who must never be allocated a second number**.
 
-## Give AI yesterday's list
+## How did the printer get it right without a code change?
 
-Try this in Python 3. Letters stand for registration IDs and double as sort keys for this exercise. The late entry deliberately sorts first.
+C, L, W and A stand for the four registrations. The letters sort in the same order as the names. This Python 3 example runs twice. First we use the assignments from the finish-line story. Then we change just one thing. Imagine Li Xiang and Wang Ning swapped bibs at pickup on Saturday and the volunteer recorded the swap.
 
 ```python
-def number(ids):
-    return {person: i for i, person in enumerate(sorted(ids), 1)}
+def check(issued):
+    names = sorted([*issued, "A"])
+    rows = {name: i for i, name in enumerate(names, 1)}
+    printed = rows["L"]
+    print("Li", printed, "vs export", printed == rows["L"],
+          "vs log", printed == issued["L"])
+    changed = [k for k in issued if rows[k] != issued[k]]
+    print("Changed", changed)
+
+    ledger = issued.copy()
+    ledger["A"] = max(ledger.values()) + 1
+    assert ledger["A"] == 4
+    assert all(ledger[k] == n for k, n in issued.items())
+    assert len(ledger) == len(set(ledger.values()))
 
 
-issued = {"C": 1, "L": 2, "W": 3}
-today = number(["C", "L", "W", "A"])
-assert len(today) == len(set(today.values()))
-changes = {p: (n, today[p]) for p, n in issued.items() if today[p] != n}
-print("Changed assignments", changes)
-
-def issue(ledger, person):
-    if person not in ledger:
-        ledger[person] = max(ledger.values(), default=0) + 1
-    return ledger[person]
-
-
-ledger = issued.copy()
-assert issue(ledger, "A") == 4
-assert issue(ledger, "L") == 2      # reprint
-assert all(ledger[p] == n for p, n in issued.items())
-assert len(ledger) == len(set(ledger.values()))
+check({"C": 1, "L": 2, "W": 3})
+check({"C": 1, "L": 3, "W": 2})
 ```
 
-Three people change numbers. The first assertion passes. It only checks that today's list contains no duplicates.
+The first time, Li Xiang gets 003. Check it against today's export and you get `True`. Check it against the handout log and you get `False`. Drop the second check and you're comparing `rows["L"]` with itself. It looks absurd here. Put the two calls in separate files behind a couple of helper functions and I'm less confident I'd catch it.
 
-The second approach keeps a separate record of issued bibs. Record withdrawals separately and keep the assignments. This in-memory example assumes a single writer and an unlimited supply of numbers. The next time you start the program, it needs access to the same issue record.
+The second time, both checks pass for Li Xiang without a single change to the printer. He picked up 003 in the swap and happens to be third today. Look at the next line of output, `Changed`. Chen Chen and Wang Ning still have the wrong numbers.
 
-Here's the next request I'd give AI.
+I'd keep that second example for another reason. Suppose someone proposes dropping the handout log and reconstructing it by sorting Saturday's names again. Both rosters would give Li Xiang 002. The second example exposes the mistake.
 
-> Keep sorting by pinyin. I'll give you an issue record and the latest registration list. First write a test that fails on the current implementation. Late entries, name changes and reprints must preserve issued numbers. Assume one person at the desk. Before you start, tell me where you'll read the numbers that have already been handed out.
+The last part of the function shows one fix. Copy the verified assignments into `ledger`, give An Ran 004 and check every earlier assignment against the original. This assumes one volunteer and plenty of numbers. In a working system the log also has to survive a restart.
 
-That last sentence matters most. If the system never saved the assignments, we need to establish which list the volunteers actually used. No amount of new code can deduce that history from the current list alone.
+I'd ask AI to look for counterexamples like this. Here's a request I'd try in place of “Give me ten more tests.”
+
+> Someone wants to drop the handout log and recalculate bibs from the roster each time. Give me two histories with identical rosters in which Li Xiang should get different numbers. What original records would distinguish them? If those records are missing, show me both possibilities.
 
 ## The old mistake survives the fix
 
@@ -149,25 +203,37 @@ Rolling back to Saturday's release won't take the extra 003 off Li Xiang's shirt
 
 A successful demo makes this part of engineering easy to miss. Once people act on a program's output, the next version inherits the consequences of those actions along with the code.
 
-## What if the model gets ten times better?
+## What if a rewrite costs nothing tomorrow?
 
-It might spot the risk of printing row numbers on bibs immediately. It might read the historical records, propose three alternatives, write the migration and rehearse recovery. I'd welcome that. Reliable tools may take over work that demands line-by-line human review today.
+Suppose a better model arrives tomorrow morning. It can rebuild the entire tool in ten minutes and comes up with every test I've mentioned on its own. I'd be happy to try its version.
 
-One question still calls for an answer from the club.
+Before I do, there are a few things I'd keep. The roster the volunteers actually used. The note about the two runners who swapped bibs. The test that once accepted the wrong 003. I'd also want to know why we originally allowed a fresh sort to determine the numbers and why we stopped using that list to print bibs.
+
+In his 1985 essay [Programming as Theory Building](https://pages.cs.wisc.edu/~remzi/Naur.pdf#page=6), Peter Naur discusses how someone modifying a program has to recognize the similarities between a new request and the problems the program already solves. Four decades later I think the club could put that ability to the test with one question.
+
+> We're holding another race next month with the same runners. Do they keep their numbers?
+
+If the races are scored separately, Li Xiang can have 003 next month. If the timing company adds up points across a series using the same bib number, we need to talk to them first. Leave the words “in this race” out of our hard-won rule about keeping numbers fixed, and next month it could stop us doing the right thing.
+
+That's one way experience earns its keep. After one collision I'd probably think to lock the numbers. Taking on the next race, I also need to ask how the timekeepers recognize the same person across two sets of results.
+
+Back to Sunday morning. The volunteer is still waiting for an answer in the group chat.
 
 If taking late entries means a volunteer has to stay behind to check the list and the race starts ten minutes late, do we keep registration open?
 
 The club could set an eight o'clock cutoff, add a volunteer or let the friend join for an untimed run. Depending on that choice, we might never need the feature we've just designed.
 
-That's why I think software engineering still matters in the age of vibe coding. It gives us room to experiment when mistakes are cheap and helps us notice when someone else will start paying for them.
+That's my answer to the question in the title. AI lets me defer a lot of technical choices. I might even replace the whole page the night before the race. But once someone walks out the door carrying 003, the next version needs a way to recognize that runner.
 
-Next time you ask AI for a change, try one more question.
+Next time I ask AI for a change, here's what I'll ask myself first.
 
 **Who will still be holding something the previous version gave them?**
 
 Sometimes the answer is “Just me. I can throw it away and start over.” Go right ahead.
 
-Sometimes it's a few hundred people at the starting line. Find last night's list first.
+Sometimes it's a few hundred people at the starting line. Find last night's list first. Then call the volunteer who handed out the bibs.
+
+“Is this the version you used?”
 
 ---
 
